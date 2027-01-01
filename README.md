@@ -23,7 +23,7 @@ sellers need confidentiality (staff/competitors must not find out).
 - **Commission:** customer bookings 5% (3% for Pro), vendor orders 5%,
   staff placement per function, equipment sales small commission.
 
-## Site (v4, multi-page, no build step)
+## Site (v5, multi-page, no build step)
 
 Static HTML/CSS/JS, system fonts only, no external requests, relative links —
 works on GitHub Pages and Hostinger as-is.
@@ -41,7 +41,10 @@ works on GitHub Pages and Hostinger as-is.
 | `how-to-sell-a-banquet-hall.html` | Confidential sale guide: pricing, documents, verified buyers, mistakes (Article JSON-LD) |
 | `banquet-hall-valuation-guide.html` | EBITDA multiple, lease years, licences, illustrative worked example (₹1.5 Cr rev, 25% → ₹1.50–2.25 Cr) |
 | `buy-vs-lease-banquet-hall.html` | Buy vs lease comparison + illustrative worked numbers |
-| `banquet-halls-for-sale-delhi-ncr.html` / `-mumbai.html` / `-bengaluru.html` | City SEO pages: market checks, confidential process, no inventory counts or fake listings |
+| `banquet-halls-for-sale-delhi-ncr.html` / `-mumbai.html` / `-bengaluru.html` / `-pune.html` / `-hyderabad.html` / `-chennai.html` / `-kolkata.html` / `-jaipur.html` / `-lucknow.html` | City SEO pages (9 cities): market-specific checks, confidential process, no inventory counts or fake listings |
+| `partner.html` | Partner/invest entry: sleeping, operating, revenue-share, lease-to-own, minority equity, management contract; risks, verification, no return promises; register-interest form → copy-ready message |
+| `founding-members.html` | Founding offer: first 30 halls, 3 months free then ₹999/month locked first year; honest limited-launch framing, no fake scarcity counts/dates; apply form → copy-ready message |
+| `how-banquetwala-works.html` | Trust & process: written mandate, confidentiality/NDA concept, buyer verification, discreet visits, negotiation/documentation support, success fee in writing, no-deal-no-fee; what Banquetwala does NOT do (no title/price/return guarantee) |
 | `list-your-hall.html` | Seller intake form (deal, city, capacity, owned/leased, lease left, licences, revenue/price range, timeline, confidentiality) → copy-ready message, required-field validation |
 | `buyer-requirement.html` | Buyer requirement form (budget, city, capacity, buy/lease/partner, timeline, funds readiness) → copy-ready message, validation |
 | `roi.html` | ROI / lease-vs-buy calculator: price, annual profit, rent, years, escalation, resale → payback, simple ROI, total rent, buy-vs-lease difference |
@@ -52,7 +55,7 @@ works on GitHub Pages and Hostinger as-is.
 | `licences-required-for-banquet-hall.html` | General licences guide (fire NOC, FSSAI, trade, excise, music, pollution) with verify-locally disclaimer |
 | `banquet-hall-lease-agreement-checklist.html` | Lease checklist: term, escalation, deposit, licence consent, exit/renewal |
 | `how-to-price-banquet-hall-for-sale.html` | Pricing guide: property vs business, EBITDA multiple, asking-range discipline |
-| `404.html`, `sitemap.xml`, `robots.txt` | Branded 404; sitemap lists all 25 indexable URLs; robots point at banquetwala.in (canonical placeholder until domain is live) |
+| `404.html`, `sitemap.xml`, `robots.txt` | Branded 404; sitemap lists all 34 indexable URLs; robots point at banquetwala.in (canonical placeholder until domain is live) |
 | `styles.css`, `app.js` | Deep maroon + gold design, responsive mobile nav, listings/valuation/enquiry logic with element guards per page |
 
 Sample listings are clearly labelled samples everywhere — not real halls/offers.
@@ -60,6 +63,60 @@ Real listings stay confidential; city pages claim no inventory counts. Guide
 figures are labelled illustrative, not market statistics. Enquiry/intake forms
 build copy-ready messages in the browser with required-field validation
 (no backend yet, no contact details published yet).
+
+## INTERNAL ONLY — outreach templates (do NOT publish on the site)
+
+> These scripts live in this README only, for chacha's network outreach.
+> Do not copy them onto any public page. Personalise the [brackets], keep it
+> short, one message at a time, and never promise a price, buyer, booking or
+> return. Stop if someone says no.
+
+### WhatsApp — seller (hall owner thinking of selling/leasing)
+
+> Namaste [Name] ji, main [Chacha's name] ji ki taraf se bol raha hoon.
+> Humne banquet hall owners ke liye ek confidential service shuru ki hai —
+> agar kabhi hall bechna, lease par dena ya partner lena ho, to hum verified
+> buyers se introduction karate hain, bina hall ka naam public kiye.
+> Fee sirf deal close hone par, pehle likhit mein tay hoti hai.
+> 2 minute baat kar sakte hain is hafte?
+
+### WhatsApp — buyer / operator
+
+> Namaste [Name] ji, [Chacha's name] ji ne aapka number diya.
+> Hum banquet hall khareedne/lease lene walon ko confidential listings se
+> milate hain — pehle aapki requirement (city, capacity, budget) samajhte
+> hain, phir matching halls privately share karte hain.
+> Aap kis city mein aur kis budget mein dekh rahe hain?
+
+### WhatsApp — staff (function-day work)
+
+> Namaste [Name], hum banquet halls ke liye function-day staff ki list bana
+> rahe hain — waiter, cook, supervisor, housekeeping. Registration free hai.
+> Aapka kaam, city aur experience bhej dijiye, jab hall ko zarurat hogi to
+> hum aapko call karenge. Koi fees nahi hai.
+
+### WhatsApp — vendor / supplier
+
+> Namaste [Name] ji, hum member banquet halls ko verified vendors se jod
+> rahe hain — catering, decor, sound, furniture, supplies.
+> Aap apni service, city aur rate range bhej dijiye; halls ko comparison mein
+> aapka naam aayega. Shuruaat mein baat karke details samjha dete hain.
+
+### Mandate checklist (internal, before any introduction)
+
+- [ ] Seller identity + authority to sell/lease confirmed (owner/partner/director)
+- [ ] Deal type, asking range, confidentiality level agreed
+- [ ] Success fee %, who pays, trigger event — in writing, signed/dated
+- [ ] Property: owned/leased, title or lease copy seen, lease years + landlord consent position
+- [ ] Licences status: fire NOC, FSSAI, trade, excise (if any) — copies or gaps noted
+- [ ] Revenue range + how it will be proved to a verified buyer (books/GST/bank)
+- [ ] Bookings pipeline + advances: how handover will work
+- [ ] Equipment inventory basis (included/excluded)
+- [ ] Buyer verification before identifying details: budget, funds readiness, timeline
+- [ ] Confidentiality undertaking/NDA before detailed pack for large deals
+- [ ] Visit protocol agreed with seller (timing, who attends, staff cover)
+- [ ] Token/agreement only through parties' lawyers; no informal cash handling
+- [ ] Introduction log kept (who was introduced, when, seller approval) — protects the fee
 
 ## Hosting
 
@@ -81,7 +138,8 @@ build copy-ready messages in the browser with required-field validation
 3. **Pushing** — v3 was pushed to `mnijhara/banquetwala` main
    (commit 25c060a, 2027-01-01). Per Mitesh's standing instruction that night
    ("don't ask push always"), tested improvements are pushed directly to main
-   without asking each time; v4 is built locally for the parent to push.
+   without asking each time; v5 is built locally for the parent to push
+   (v4 was pushed as commit 979362296bb2eece16e8ff29b765a795b7870338, 31 files).
 4. **First real listings** — 5–10 confidential seller/lease listings or buyer
    requirements via chacha's network (city, capacity, owned/leased, expected
    price/rent, revenue range) to replace/augment the sample format.

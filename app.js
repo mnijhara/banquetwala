@@ -1,4 +1,4 @@
-// Banquetwala v4 — static site, no backend, no external requests.
+// Banquetwala v5 — static site, no backend, no external requests.
 // Sample listings illustrate format only; real listings are confidential.
 (function () {
   "use strict";
@@ -380,6 +380,32 @@
     ["eqName", "Name", true],
     ["eqPhone", "Mobile", true],
     ["eqNotes", "Item details", false]
+  ]);
+
+  intakeForm("partnerForm", "partnerResult", "Banquetwala — partner/investor interest", [
+    ["ptModel", "Looking to", true],
+    ["ptCity", "Preferred city/areas", true],
+    ["ptCapital", "Capital available/needed", true],
+    ["ptCapacity", "Capacity preference", false, " guests"],
+    ["ptExperience", "Experience", true],
+    ["ptFunds", "Funds readiness", true],
+    ["ptTimeline", "Timeline", false],
+    ["ptName", "Name", true],
+    ["ptPhone", "Mobile", true],
+    ["ptNotes", "Details", false]
+  ]);
+
+  intakeForm("foundingForm", "foundingResult", "Banquetwala — founding hall application", [
+    ["fmHall", "Hall name", true],
+    ["fmCity", "City/area", true],
+    ["fmCapacity", "Capacity", true, " guests"],
+    ["fmOwnership", "Property", true],
+    ["fmYears", "Years running", false],
+    ["fmLicences", "Licences status", false],
+    ["fmGoal", "Wants most", true],
+    ["fmName", "Name", true],
+    ["fmPhone", "Mobile", true],
+    ["fmNotes", "Details", false]
   ]);
 
   // ---- ROI / lease-vs-buy ----
