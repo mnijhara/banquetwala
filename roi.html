@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banquet Hall ROI & Lease-vs-Buy Calculator | Banquetwala</title>
+<meta name="description" content="Indicative banquet hall ROI calculator: purchase price, annual profit, rent alternative and years → payback, simple ROI, total rent and buy-vs-lease difference.">
+<link rel="canonical" href="https://banquetwala.in/roi.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Banquetwala">
+<meta property="og:title" content="Banquet Hall ROI & Lease-vs-Buy Calculator | Banquetwala">
+<meta property="og:description" content="Indicative banquet hall ROI calculator: purchase price, annual profit, rent alternative and years → payback, simple ROI, total rent and buy-vs-lease difference.">
+<meta property="og:url" content="https://banquetwala.in/roi.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232b0f14'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23d4a017' font-family='Georgia'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="mark" aria-hidden="true">B</span> Banquet<span>wala</span></a>
+  <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">☰</button>
+  <nav id="siteNav" aria-label="Main">
+      <a href="sell.html">Sell / Lease</a>
+      <a href="buy.html">Buy</a>
+      <a href="valuation.html">Valuation</a>
+      <a href="guides.html">Guides</a>
+      <a href="membership.html">Membership</a>
+      <a href="faq.html">FAQ</a>
+  </nav>
+  <a class="btn btn-gold small top-cta" href="list-your-hall.html">List your hall</a>
+</header>
+<main id="main">
+<section class="page-hero">
+  <p class="eyebrow">Calculator</p>
+  <h1>ROI: buy the hall, or lease it?</h1>
+  <p class="sub">Enter a purchase price, the yearly operating profit you expect, and the rent you would otherwise pay. You get payback, simple ROI, total rent over the period, and the buy-vs-lease difference — indicative only.</p>
+</section>
+<section class="section">
+<form id="roiForm" class="calc" novalidate>
+<label>Purchase price (₹ lakh) *<input type="number" id="roiPrice" min="1" step="1" value="400" required></label>
+<label>Expected annual operating profit before rent/loan (₹ lakh) *<input type="number" id="roiProfit" min="0" step="1" value="80" required></label>
+<label>Rent alternative (₹ lakh / month) *<input type="number" id="roiRent" min="0" step="0.1" value="3" required></label>
+<label>Years you will operate *<input type="number" id="roiYears" min="1" max="40" step="1" value="5" required></label>
+<label>Annual rent increase (%)<input type="number" id="roiEscalation" min="0" max="30" step="0.5" value="5"></label>
+<label>Expected resale value at end (₹ lakh)<input type="number" id="roiResale" min="0" step="1" value="400"></label>
+<button class="btn btn-gold" type="submit">Calculate ROI</button>
+<div id="roiResult" class="result wide" aria-live="polite"></div>
+</form>
+<p class="muted small">Indicative only — excludes loan interest, taxes, renovation, deposits, working capital and off-season cash flow. Profit is before rent/loan costs so buy and lease are compared on the same operating business. Not financial advice; verify with your own accountant.</p>
+</section>
+<section class="section alt prose"><h2>How to read the result</h2>
+<p><strong>Payback</strong> is purchase price divided by yearly profit. <strong>Simple ROI</strong> is yearly profit as a percentage of purchase price. <strong>Total rent</strong> adds the monthly rent over your operating years with the yearly increase you entered. The <strong>buy-vs-lease difference</strong> compares the two routes over the same period: rent saved, minus purchase price, plus expected resale value. A positive number favours buying on these inputs; negative favours leasing — before interest, tax and risk.</p>
+<p>Worked example with the default inputs: ₹4 crore price and ₹80 lakh yearly profit gives 5-year payback and 20% simple ROI. Rent of ₹3 lakh/month rising 5% a year totals about ₹1.99 crore over 5 years. Read the full comparison in <a href="buy-vs-lease-banquet-hall.html">buy vs lease</a>, and value the business itself with the <a href="valuation.html">valuation calculator</a>.</p>
+</section><section class="section alt"><h2>Looking for a hall?</h2><p class="lead">Real listings are confidential and shared with verified buyers — we do not publish inventory or counts. Send your requirement and budget; matching halls are shared privately.</p><div class="cta-row" style="justify-content:flex-start"><a class="btn btn-gold" href="buyer-requirement.html">Send buyer requirement</a><a class="btn btn-ghost" href="roi.html">Run ROI numbers</a></div></section>
+</main>
+<footer>
+  <nav class="foot-nav" aria-label="Footer">
+    <a href="sell.html">Sell / Lease</a><a href="buy.html">Buy</a><a href="list-your-hall.html">List your hall</a><a href="buyer-requirement.html">Buyer requirement</a><a href="valuation.html">Valuation</a><a href="roi.html">ROI calculator</a><a href="guides.html">Guides</a><a href="membership.html">Membership</a><a href="faq.html">FAQ</a>
+  </nav>
+  <nav class="foot-nav" aria-label="Cities">
+    <a href="banquet-halls-for-sale-delhi-ncr.html">Delhi NCR</a><a href="banquet-halls-for-sale-mumbai.html">Mumbai</a><a href="banquet-halls-for-sale-bengaluru.html">Bengaluru</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
+  </nav>
+  <p><strong>Banquetwala</strong> — banquet halls ka apna wala. Buy, sell, lease and run banquet halls in India.</p>
+  <p class="muted small">Sample listings illustrate format only and are not real offers. Real listings are confidential and shared only with verified buyers. Valuations and calculators are indicative, not a formal valuation, offer or legal advice. Verify title, licences and lease terms with your own lawyer before any transaction. Success fees are agreed in writing before work starts; no deal, no fee on sale/lease mandates.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
