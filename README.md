@@ -2,33 +2,72 @@
 
 India's banquet hall marketplace — buy, sell, lease or partner in banquet halls,
 marriage halls, lawns and wedding venues, plus a one-stop marketplace for halls:
-customers, staff, vendors and supplies.
+customers, staff, vendors and supplies. Tagline: *Banquet halls ka apna wala.*
 
 ## Why this exists
 
 General business-sale platforms (SMERGERS, IndiaBizForSale) list banquet halls as
 one category among hundreds, and venue-booking sites (WedMeGood, VenueMonk,
 VenueLook) only bring customers. There is no banquet-hall-focused sale/purchase
-platform in India. Deals are in crores and mostly happen by word of mouth.
+platform in India. Deals are in crores and mostly happen by word of mouth, and
+sellers need confidentiality (staff/competitors must not find out).
 
 ## Business model
 
-- **Sale / lease / partnership deals (main money):** success fee agreed upfront,
-  typically 1–2% of deal value, paid only on closing. Confidential listings,
-  verified buyers.
+- **Sale / lease / partnership deals (main money):** success fee agreed in
+  writing upfront, typically 1–2% of deal value, paid only on closing.
+  Confidential listings, verified buyers, seller approves every introduction.
 - **Membership:** halls ₹999/month (Member) / ₹1,999/month (Pro);
-  vendors/sellers ₹499–₹999/month. Customers and staff free.
+  vendors/sellers ₹499/month, Pro ₹999/month. Customers and staff free.
+  Founding halls: first 3 months free.
 - **Commission:** customer bookings 5% (3% for Pro), vendor orders 5%,
-  staff placement per function, equipment sales.
+  staff placement per function, equipment sales small commission.
 
-## Site
+## Site (v2, multi-page, no build step)
 
-Static site — `index.html`, `styles.css`, `app.js`. No build step.
-Sample listings are labelled as samples; real listings are confidential.
-The enquiry form prepares a copy-ready message in the browser (no backend yet).
+Static HTML/CSS/JS, system fonts only, no external requests, relative links —
+works on GitHub Pages and Hostinger as-is.
+
+| File | What it does |
+|---|---|
+| `index.html` | Home: hero, 4 deal types, how it works (seller + buyer), sample listings with type/city filters, marketplace layers, pricing summary, enquiry form, FAQ |
+| `sell.html` | Confidential sale/lease/partner guide, process, documents & licences checklist, what moves price up |
+| `buy.html` | Buyer/operator/investor process + due-diligence checklist (money, property/lease, licences, operations) |
+| `valuation.html` | Indicative calculator: revenue, margin, owned/leased, lease years, capacity, city type → value range, per-guest value, 1–2% fee estimate; what moves value |
+| `membership.html` | Plans + full commission table + why membership + commission |
+| `faq.html` | Full FAQ (with FAQPage JSON-LD) |
+| `privacy.html` / `terms.html` | Plain-language privacy (form runs in-browser, nothing uploaded) and terms (fees in writing, no guarantees, verify title/licences) |
+| `404.html`, `sitemap.xml`, `robots.txt` | Branded 404; sitemap/robots point at banquetwala.in (canonical placeholder until domain is live) |
+| `styles.css`, `app.js` | Deep maroon + gold design, responsive mobile nav, listings/valuation/enquiry logic with element guards per page |
+
+Sample listings are clearly labelled samples everywhere — not real halls/offers.
+Real listings stay confidential. The enquiry form builds a copy-ready message in
+the browser (no backend yet, no contact details published yet).
 
 ## Hosting
 
-GitHub Pages from the `main` branch root (Settings → Pages → Deploy from branch).
-Planned domain: banquetwala.in — availability checked on Hostinger
-2027-01-01, not yet purchased. (banquetwala.com is parked/for sale.)
+- Repo: `mnijhara/banquetwala` (made public by Mitesh on 2027-01-01).
+- Planned route: Hostinger website with Git auto-deploy from `main`
+  (hPanel → Websites → Git), domain banquetwala.in once purchased/added.
+  GitHub Pages (Settings → Pages → Deploy from branch `main`, root) also works
+  unchanged as a fallback.
+- Canonical/OG/sitemap URLs already use `https://banquetwala.in/` — correct
+  once that domain points at the site; update if a different domain is chosen.
+
+## Open inputs needed from Mitesh
+
+1. **Public contact** — WhatsApp number and/or email to publish and wire the
+   enquiry form to (currently copy-only, no fake contact on the site).
+2. **Domain** — approve purchase of banquetwala.in (available on Hostinger when
+   checked 2027-01-01; .online/.co.in also available, .com is parked/for sale),
+   then add it in Hostinger and connect Git auto-deploy.
+3. **Push approval** — v2 is built locally only; one approval to push to
+   `mnijhara/banquetwala` main.
+4. **First real listings** — 5–10 confidential seller/lease listings or buyer
+   requirements via chacha's network (city, capacity, owned/leased, expected
+   price/rent, revenue range) to replace/augment the sample format.
+5. **Trademark** — formal IP India search/filing for BANQUETWALA still pending
+   (classes 35/36/43 at minimum); MCA name was clear when checked 2027-01-01.
+6. **Legal entity + fee agreement template** — who signs mandates and invoices
+   the success fee (company/LLP/proprietorship), GST status, and a written
+   mandate/confidentiality template before the first deal.

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banquet Hall Valuation Calculator — Banquetwala</title>
+<meta name="description" content="Indicative banquet hall valuation from revenue, margin, owned/leased property, lease years, capacity and city type. See the value range, success-fee estimate and what moves the price.">
+<link rel="canonical" href="https://banquetwala.in/valuation.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Banquetwala">
+<meta property="og:title" content="Banquet Hall Valuation Calculator — Banquetwala">
+<meta property="og:description" content="Indicative banquet hall valuation from revenue, margin, owned/leased property, lease years, capacity and city type. See the value range, success-fee estimate and what moves the price.">
+<meta property="og:url" content="https://banquetwala.in/valuation.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232b0f14'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23d4a017' font-family='Georgia'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="mark" aria-hidden="true">B</span> Banquet<span>wala</span></a>
+  <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">☰</button>
+  <nav id="siteNav" aria-label="Main">
+      <a href="sell.html">Sell / Lease</a>
+      <a href="buy.html">Buy</a>
+      <a href="valuation.html">Valuation</a>
+      <a href="membership.html">Membership</a>
+      <a href="faq.html">FAQ</a>
+  </nav>
+  <a class="btn btn-gold small top-cta" href="index.html#enquiry">List your hall</a>
+</header>
+<main id="main">
+
+<section class="page-hero">
+  <p class="eyebrow">Valuation</p>
+  <h1>What's your banquet hall worth?</h1>
+  <p class="sub">A running banquet business is usually valued as a multiple of its yearly profit (EBITDA). Owned property is valued separately, on top. This calculator gives an indicative range — the real number depends on location, licences, lease and provable books.</p>
+</section>
+
+<section class="section">
+  <form id="valuationForm" class="calc">
+    <label>Annual revenue (₹ lakh)
+      <input type="number" id="rev" min="0" step="1" value="150" required>
+    </label>
+    <label>Profit margin / EBITDA (%)
+      <input type="number" id="margin" min="0" max="80" step="1" value="25" required>
+    </label>
+    <label>Property
+      <select id="ownership">
+        <option value="leased">Leased property</option>
+        <option value="owned">Owned property</option>
+      </select>
+    </label>
+    <label>Years of lease remaining (if leased)
+      <input type="number" id="leaseYears" min="0" max="50" step="1" value="7">
+    </label>
+    <label>Capacity (guests)
+      <input type="number" id="valCapacity" min="0" step="50" value="600">
+    </label>
+    <label>City type
+      <select id="cityTier">
+        <option value="metro">Metro / Delhi NCR, Mumbai, Bengaluru…</option>
+        <option value="tier1" selected>Large city (Lucknow, Jaipur, Indore…)</option>
+        <option value="tier2">Smaller city / town</option>
+      </select>
+    </label>
+    <button class="btn btn-gold" type="submit">Estimate value</button>
+    <div id="valuationResult" class="result wide" aria-live="polite"></div>
+  </form>
+  <p class="muted small">Indicative only — not a formal valuation, offer or legal advice. Final value depends on location, licences, bookings pipeline, property title, lease terms and how much profit you can prove on paper.</p>
+</section>
+
+<section class="section alt">
+  <h2>What moves the value</h2>
+  <div class="grid3">
+    <article class="card"><h3>Provable profit</h3><p>Buyers pay for profit they can see in bank and GST records. Clean books can be worth more than a bigger hall with cash claims.</p></article>
+    <article class="card"><h3>Lease length</h3><p>Under 5 years left, buyers discount heavily or walk away. 10+ years with transfer rights supports the top of the range.</p></article>
+    <article class="card"><h3>Owned property</h3><p>Land and building are priced on property value, separately from the business multiple. The two together make the headline deal size.</p></article>
+    <article class="card"><h3>Location &amp; capacity</h3><p>Metro catchments, parking and 800+ guest capacity support higher multiples; small halls in thin markets sit lower.</p></article>
+    <article class="card"><h3>Licences in order</h3><p>Fire NOC, FSSAI, trade licence and excise (where relevant) — every missing licence is a price cut or a delay.</p></article>
+    <article class="card"><h3>Bookings pipeline</h3><p>Confirmed wedding-season dates with advances collected are near-cash for the buyer and lift the price.</p></article>
+  </div>
+  <p class="lead center">Want a proper, confidential valuation before quoting a price? <a href="index.html#enquiry">Send an enquiry →</a></p>
+</section>
+
+</main>
+<footer>
+  <nav class="foot-nav" aria-label="Footer">
+    <a href="sell.html">Sell / Lease</a><a href="buy.html">Buy</a><a href="valuation.html">Valuation</a><a href="membership.html">Membership</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
+  </nav>
+  <p><strong>Banquetwala</strong> — banquet halls ka apna wala. Buy, sell, lease and run banquet halls in India.</p>
+  <p class="muted small">Sample listings illustrate format only and are not real offers. Valuations are indicative, not a formal valuation or legal advice. Verify title, licences and lease terms with your own lawyer before any transaction. Success fees are agreed in writing before work starts; no deal, no fee on sale/lease mandates.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
