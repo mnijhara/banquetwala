@@ -1,4 +1,4 @@
-// Banquetwala v3 — static site, no backend, no external requests.
+// Banquetwala v4 — static site, no backend, no external requests.
 // Sample listings illustrate format only; real listings are confidential.
 (function () {
   "use strict";
@@ -16,12 +16,15 @@
 
   // ---- Sample listings (home page only) ----
   var LISTINGS = [
-    { type: "sale", tag: "For sale", title: "Banquet hall + lawn, owned property", city: "Delhi NCR", price: "₹6.5 Cr", points: ["Capacity 800 guests", "12 years running, own catering", "Property + business together"] },
-    { type: "sale", tag: "For sale", title: "Marriage hall business, lease transfer", city: "Lucknow", price: "₹1.8 Cr", points: ["Capacity 500 guests", "9 years lease remaining", "Bookings pipeline included"] },
-    { type: "lease", tag: "For lease", title: "Wedding lawn with hall, ready to operate", city: "Jaipur", price: "₹3.5 lakh/month", points: ["Capacity 1,200 guests", "Kitchen, rooms and parking", "5-year lease, revenue-share possible"] },
-    { type: "lease", tag: "For lease", title: "City banquet hall, two floors", city: "Indore", price: "₹2.2 lakh/month", points: ["Capacity 350 + 250 guests", "In-house decor team available", "Operator wanted before wedding season"] },
-    { type: "partner", tag: "Partner / invest", title: "Resort-cum-banquet seeking working partner", city: "Hyderabad", price: "₹2 Cr for 40%", points: ["Capacity 1,000 guests, 20 rooms", "Owner keeps majority", "Partner to run bookings & operations"] },
-    { type: "equipment", tag: "Equipment", title: "Full banquet kitchen + furniture lot", city: "Delhi NCR", price: "₹28 lakh", points: ["500 chairs, 60 tables, crockery for 800", "Commercial kitchen, 2 generators", "Sold as one lot, hall closing"] }
+    { id: "sample-1", type: "sale", tag: "For sale", title: "Banquet hall + lawn, owned property", city: "Delhi NCR", price: "₹6.5 Cr", capacity: 800, budgetLakh: 650, points: ["Capacity 800 guests", "12 years running, own catering", "Property + business together"], detail: ["Owned property with hall and lawn (sample)", "Licences shown as in order in this sample format", "Revenue range shared only with verified buyers"] },
+    { id: "sample-2", type: "sale", tag: "For sale", title: "Marriage hall business, lease transfer", city: "Lucknow", price: "₹1.8 Cr", capacity: 500, budgetLakh: 180, points: ["Capacity 500 guests", "9 years lease remaining", "Bookings pipeline included"], detail: ["Business sale with lease transfer (sample)", "Landlord consent process explained before introduction", "Equipment inventory listed in the confidential pack"] },
+    { id: "sample-3", type: "lease", tag: "For lease", title: "Wedding lawn with hall, ready to operate", city: "Jaipur", price: "₹3.5 lakh/month", capacity: 1200, budgetLakh: 42, points: ["Capacity 1,200 guests", "Kitchen, rooms and parking", "5-year lease, revenue-share possible"], detail: ["Annual rent equivalent ₹42 lakh in this sample", "Operator wanted before wedding season (sample)", "Deposit and escalation agreed in writing"] },
+    { id: "sample-4", type: "lease", tag: "For lease", title: "City banquet hall, two floors", city: "Indore", price: "₹2.2 lakh/month", capacity: 600, budgetLakh: 26.4, points: ["Capacity 350 + 250 guests", "In-house decor team available", "Operator wanted before wedding season"], detail: ["Annual rent equivalent ₹26.4 lakh in this sample", "Two independent floors for parallel functions", "Existing staff transfer discussed with owner"] },
+    { id: "sample-5", type: "partner", tag: "Partner / invest", title: "Resort-cum-banquet seeking working partner", city: "Hyderabad", price: "₹2 Cr for 40%", capacity: 1000, budgetLakh: 200, points: ["Capacity 1,000 guests, 20 rooms", "Owner keeps majority", "Partner to run bookings & operations"], detail: ["Working partner role, not passive investment (sample)", "Equity and exit terms in a written agreement", "Books shared after budget verification"] },
+    { id: "sample-6", type: "equipment", tag: "Equipment", title: "Full banquet kitchen + furniture lot", city: "Delhi NCR", price: "₹28 lakh", capacity: 800, budgetLakh: 28, points: ["500 chairs, 60 tables, crockery for 800", "Commercial kitchen, 2 generators", "Sold as one lot, hall closing"], detail: ["Lot suits an ~800-guest hall (sample)", "Inspection and quantity count before payment", "Seller identity confidential until serious enquiry"] },
+    { id: "sample-7", type: "sale", tag: "For sale", title: "Compact city hall, business sale", city: "Mumbai", price: "₹3.2 Cr", capacity: 350, budgetLakh: 320, points: ["Capacity 350 guests", "Corporate + birthday demand", "Lease transfer with renewal option"], detail: ["Business value separated from property in this sample", "Licence file checked before buyer introduction", "Handover support through one season discussed"] },
+    { id: "sample-8", type: "lease", tag: "For lease", title: "Convention-style hall with parking", city: "Bengaluru", price: "₹4 lakh/month", capacity: 900, budgetLakh: 48, points: ["Capacity 900 guests", "Large parking, generator backup", "Long lease preferred"], detail: ["Annual rent equivalent ₹48 lakh in this sample", "Suits weddings and corporate events", "Renovation scope agreed before signing"] },
+    { id: "sample-9", type: "equipment", tag: "Equipment", title: "Crockery, linen and decor inventory", city: "Jaipur", price: "₹9 lakh", capacity: 500, budgetLakh: 9, points: ["Crockery for 500 guests", "Chair covers, linen, stage decor", "Renovation clearance lot"], detail: ["Lot suits a ~500-guest hall (sample)", "Mixed condition stated honestly in the pack", "Part-lots considered by seller"] }
   ];
 
   var grid = document.getElementById("listingGrid");
@@ -43,7 +46,7 @@
           "<p>" + l.city + "</p><ul>" +
           l.points.map(function (p) { return "<li>" + p + "</li>"; }).join("") +
           '</ul><p class="sample">Sample listing — not a real offer. Real listings are confidential.</p>' +
-          '<a class="btn btn-ghost small" href="#enquiry">Ask about similar halls</a></article>';
+          '<a class="btn btn-ghost small" href="listings.html">See sample listing details</a></article>';
       }).join("");
       if (noListings) noListings.hidden = items.length > 0;
     };
@@ -61,6 +64,100 @@
     });
     if (cityFilter) cityFilter.addEventListener("change", renderListings);
     renderListings();
+  }
+
+
+  // ---- Sample listings page: filters + detail modal ----
+  var pageGrid = document.getElementById("listingPageGrid");
+  if (pageGrid) {
+    var pageType = "all";
+    var citySel = document.getElementById("listingCity");
+    var capSel = document.getElementById("listingCapacity");
+    var budgetSel = document.getElementById("listingBudget");
+    var noPage = document.getElementById("noPageListings");
+    var modal = document.getElementById("listingModal");
+    var modalBody = document.getElementById("modalBody");
+    var lastFocus = null;
+
+    function capacityMatch(l, v) {
+      if (v === "upto500") return l.capacity <= 500;
+      if (v === "501to800") return l.capacity >= 501 && l.capacity <= 800;
+      if (v === "801plus") return l.capacity >= 801;
+      return true;
+    }
+    function budgetMatch(l, v) {
+      if (v === "upto50") return l.budgetLakh <= 50;
+      if (v === "50to200") return l.budgetLakh > 50 && l.budgetLakh <= 200;
+      if (v === "200to500") return l.budgetLakh > 200 && l.budgetLakh <= 500;
+      if (v === "500plus") return l.budgetLakh > 500;
+      return true;
+    }
+    function filteredListings() {
+      return LISTINGS.filter(function (l) {
+        return (pageType === "all" || l.type === pageType) &&
+          (citySel.value === "all" || l.city === citySel.value) &&
+          capacityMatch(l, capSel.value) && budgetMatch(l, budgetSel.value);
+      });
+    }
+    function renderPageListings() {
+      var items = filteredListings();
+      pageGrid.innerHTML = items.map(function (l) {
+        return '<article class="card listing">' +
+          '<span class="tag">' + l.tag + '</span> <span class="tag sample-tag">Sample</span>' +
+          "<h3>" + l.title + "</h3>" +
+          '<p class="price-line">' + l.price + "</p>" +
+          "<p>" + l.city + " · Capacity " + l.capacity + " guests</p><ul>" +
+          l.points.map(function (pt) { return "<li>" + pt + "</li>"; }).join("") +
+          '</ul><p class="sample">Sample listing — not a real offer. Real listings are confidential.</p>' +
+          '<button type="button" class="btn btn-ghost small" data-detail="' + l.id + '">View sample details</button></article>';
+      }).join("");
+      if (noPage) noPage.hidden = items.length > 0;
+      pageGrid.querySelectorAll("[data-detail]").forEach(function (btn) {
+        btn.addEventListener("click", function () { openDetail(btn.dataset.detail, btn); });
+      });
+    }
+    function openDetail(id, trigger) {
+      var l = LISTINGS.filter(function (x) { return x.id === id; })[0];
+      if (!l || !modal) return;
+      lastFocus = trigger || document.activeElement;
+      modalBody.innerHTML =
+        '<span class="tag">' + l.tag + '</span> <span class="tag sample-tag">Sample listing</span>' +
+        '<h2 id="modalTitle">' + l.title + "</h2>" +
+        '<p class="price-line">' + l.price + "</p>" +
+        "<p><strong>" + l.city + "</strong> · Capacity " + l.capacity + " guests</p><ul>" +
+        l.points.concat(l.detail).map(function (pt) { return "<li>" + pt + "</li>"; }).join("") +
+        '</ul><p class="sample"><strong>Sample only:</strong> this is not a real hall, price or offer, and no name or address exists for it. Real listings are confidential and shared only with verified buyers after seller approval.</p>' +
+        '<p><a class="btn btn-gold" href="buyer-requirement.html">I want halls like this</a> ' +
+        '<a class="btn btn-ghost" href="list-your-hall.html">List my hall</a></p>';
+      modal.hidden = false;
+      document.getElementById("modalClose").focus();
+    }
+    function closeDetail() {
+      if (modal) modal.hidden = true;
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    document.querySelectorAll("#sampleListings .chip").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        document.querySelectorAll("#sampleListings .chip").forEach(function (c) {
+          c.classList.remove("active"); c.setAttribute("aria-pressed", "false");
+        });
+        chip.classList.add("active"); chip.setAttribute("aria-pressed", "true");
+        pageType = chip.dataset.filter;
+        renderPageListings();
+      });
+    });
+    [citySel, capSel, budgetSel].forEach(function (sel) {
+      if (sel) sel.addEventListener("change", renderPageListings);
+    });
+    var closeBtn = document.getElementById("modalClose");
+    if (closeBtn) closeBtn.addEventListener("click", closeDetail);
+    if (modal) {
+      modal.querySelector("[data-close]").addEventListener("click", closeDetail);
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !modal.hidden) closeDetail();
+      });
+    }
+    renderPageListings();
   }
 
   // ---- Indicative valuation ----
@@ -244,6 +341,45 @@
     ["brName", "Name", true],
     ["brPhone", "Mobile", true],
     ["brNotes", "Must-haves/details", false]
+  ]);
+
+
+  intakeForm("staffForm", "staffResult", "Banquetwala — staff marketplace registration", [
+    ["stRole", "I am", true],
+    ["stCategory", "Staff category", true],
+    ["stCity", "City/area", true],
+    ["stType", "Need/availability", true],
+    ["stCount", "Headcount", false],
+    ["stExperience", "Experience", false],
+    ["stName", "Name", true],
+    ["stPhone", "Mobile", true],
+    ["stNotes", "Details", false]
+  ]);
+
+  intakeForm("vendorForm", "vendorResult", "Banquetwala — vendor marketplace registration", [
+    ["vdType", "Business type", true],
+    ["vdBusiness", "Business name", true],
+    ["vdCity", "City/service area", true],
+    ["vdYears", "Years in business", false],
+    ["vdPlan", "Plan interest", true],
+    ["vdSize", "Typical function size", false],
+    ["vdName", "Name", true],
+    ["vdPhone", "Mobile", true],
+    ["vdNotes", "Services/rate range", false]
+  ]);
+
+  intakeForm("equipmentForm", "equipmentResult", "Banquetwala — equipment enquiry", [
+    ["eqIntent", "I want to", true],
+    ["eqCategory", "Category", true],
+    ["eqCity", "City/area", true],
+    ["eqQuantity", "Quantity/lot size", false],
+    ["eqCondition", "Condition", false],
+    ["eqPrice", "Expected price/budget", true],
+    ["eqTimeline", "Timeline", false],
+    ["eqConfidentiality", "Confidentiality", false],
+    ["eqName", "Name", true],
+    ["eqPhone", "Mobile", true],
+    ["eqNotes", "Item details", false]
   ]);
 
   // ---- ROI / lease-vs-buy ----

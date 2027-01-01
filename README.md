@@ -23,7 +23,7 @@ sellers need confidentiality (staff/competitors must not find out).
 - **Commission:** customer bookings 5% (3% for Pro), vendor orders 5%,
   staff placement per function, equipment sales small commission.
 
-## Site (v3, multi-page, no build step)
+## Site (v4, multi-page, no build step)
 
 Static HTML/CSS/JS, system fonts only, no external requests, relative links —
 works on GitHub Pages and Hostinger as-is.
@@ -45,7 +45,14 @@ works on GitHub Pages and Hostinger as-is.
 | `list-your-hall.html` | Seller intake form (deal, city, capacity, owned/leased, lease left, licences, revenue/price range, timeline, confidentiality) → copy-ready message, required-field validation |
 | `buyer-requirement.html` | Buyer requirement form (budget, city, capacity, buy/lease/partner, timeline, funds readiness) → copy-ready message, validation |
 | `roi.html` | ROI / lease-vs-buy calculator: price, annual profit, rent, years, escalation, resale → payback, simple ROI, total rent, buy-vs-lease difference |
-| `404.html`, `sitemap.xml`, `robots.txt` | Branded 404; sitemap lists all 18 indexable URLs; robots point at banquetwala.in (canonical placeholder until domain is live) |
+| `listings.html` | Sample listings page: 9 labelled samples, JS filters by deal type/city/capacity/budget, detail modal with sample disclaimer + buyer CTA |
+| `staff.html` | Staff marketplace (launching soon, register interest): categories, booking/replacement-support model, copy-ready form |
+| `vendors.html` | Vendor marketplace (launching soon): categories, verification/reviews model, ₹499/₹999 plans, register form |
+| `equipment.html` | Used equipment/assets buy-sell: categories, confidential enquiry process, list/buy form |
+| `licences-required-for-banquet-hall.html` | General licences guide (fire NOC, FSSAI, trade, excise, music, pollution) with verify-locally disclaimer |
+| `banquet-hall-lease-agreement-checklist.html` | Lease checklist: term, escalation, deposit, licence consent, exit/renewal |
+| `how-to-price-banquet-hall-for-sale.html` | Pricing guide: property vs business, EBITDA multiple, asking-range discipline |
+| `404.html`, `sitemap.xml`, `robots.txt` | Branded 404; sitemap lists all 25 indexable URLs; robots point at banquetwala.in (canonical placeholder until domain is live) |
 | `styles.css`, `app.js` | Deep maroon + gold design, responsive mobile nav, listings/valuation/enquiry logic with element guards per page |
 
 Sample listings are clearly labelled samples everywhere — not real halls/offers.
@@ -71,9 +78,10 @@ build copy-ready messages in the browser with required-field validation
 2. **Domain** — approve purchase of banquetwala.in (available on Hostinger when
    checked 2027-01-01; .online/.co.in also available, .com is parked/for sale),
    then add it in Hostinger and connect Git auto-deploy.
-3. **Push approval** — v2 was pushed to `mnijhara/banquetwala` main
-   (commit 188b7b3, 2027-01-01). v3 is built locally only; one approval to
-   push it to main (Hostinger auto-deploy then takes it live once connected).
+3. **Pushing** — v3 was pushed to `mnijhara/banquetwala` main
+   (commit 25c060a, 2027-01-01). Per Mitesh's standing instruction that night
+   ("don't ask push always"), tested improvements are pushed directly to main
+   without asking each time; v4 is built locally for the parent to push.
 4. **First real listings** — 5–10 confidential seller/lease listings or buyer
    requirements via chacha's network (city, capacity, owned/leased, expected
    price/rent, revenue range) to replace/augment the sample format.

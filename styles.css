@@ -133,3 +133,16 @@ footer{padding:2.3rem 5vw;border-top:2px solid var(--gold);text-align:center;bac
   .section{padding:2.3rem 5vw}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* v4: listings modal, sample tag, hinglish */
+.sample-tag{background:var(--maroon);color:var(--gold-bright);border-color:var(--maroon)}
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:1rem}
+.modal[hidden]{display:none}
+.modal-backdrop{position:absolute;inset:0;background:rgba(28,9,14,.62)}
+.modal-panel{position:relative;background:#fff;border:2px solid var(--gold);border-radius:1rem;max-width:38rem;width:100%;max-height:88vh;overflow:auto;padding:1.6rem}
+.modal-panel h2{margin:.5rem 0 .2rem}
+.modal-panel ul{padding-left:1.15rem;color:#43302a}
+.modal-close{position:absolute;top:.6rem;right:.8rem;background:none;border:none;font-size:1.7rem;line-height:1;cursor:pointer;color:var(--maroon);padding:.2rem .5rem}
+.hinglish{background:var(--cream);border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);max-width:none}
+.hinglish>*{max-width:74rem;margin-left:auto;margin-right:auto}
+.topbar nav{flex-wrap:wrap;justify-content:flex-end}
