@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banquet Hall Occupancy &amp; Revenue Calculator | Banquetwala</title>
+<meta name="description" content="Owner calculator: functions per month, guests, price per plate, other income and fixed costs to monthly/annual revenue, occupancy and break-even functions.">
+<link rel="canonical" href="https://banquetwala.online/owner-revenue-calculator.html">
+<meta name="theme-color" content="#2b0f14">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Banquetwala">
+<meta property="og:title" content="Banquet Hall Occupancy &amp; Revenue Calculator | Banquetwala">
+<meta property="og:description" content="Owner calculator: functions per month, guests, price per plate, other income and fixed costs to monthly/annual revenue, occupancy and break-even functions.">
+<meta property="og:url" content="https://banquetwala.online/owner-revenue-calculator.html">
+<meta property="og:image" content="https://banquetwala.online/og-image.svg">
+<meta property="og:image:type" content="image/svg+xml">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Banquetwala — banquet halls ka apna wala">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232b0f14'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23d4a017' font-family='Georgia'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json" data-v19="breadcrumb">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://banquetwala.online/"}, {"@type": "ListItem", "position": 2, "name": "Banquet Hall Occupancy & Revenue Calculator", "item": "https://banquetwala.online/owner-revenue-calculator.html"}]}</script><script type="application/ld+json" data-v19="faq">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many functions a month does a banquet hall need to break even?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on contribution per function versus fixed costs. This calculator divides your fixed monthly costs (minus other monthly income) by contribution per function and rounds up."}}, {"@type": "Question", "name": "What counts as variable cost for a banquet hall?", "acceptedAnswer": {"@type": "Answer", "text": "Costs that rise with each function: food and beverage, casual/function-day staff, power and generator fuel, laundry and consumables. Rent, permanent salaries and licences are fixed."}}, {"@type": "Question", "name": "Should I run peak and lean months separately?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Wedding-season and off-season function counts differ sharply; a single average hides lean-month cash stress."}}]}</script></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="mark" aria-hidden="true">B</span> Banquet<span>wala</span></a>
+  <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">☰</button>
+  <nav id="siteNav" aria-label="Main">
+      <a href="sell.html">Sell / Lease</a>
+      <a href="buy.html">Buy</a>
+      <a href="book-a-hall.html">Book a hall</a><a href="explore.html">Explore venues</a><a href="services.html">Explore services</a>
+      <a href="explore.html">Explore</a>
+      <a href="services.html">Services</a>
+      <a href="partner.html">Partner</a>
+      <a href="listings.html">Listings</a>
+      <a href="market-listings.html">Market</a>
+      <a href="staff.html">Staff</a>
+      <a href="vendors.html">Vendors</a>
+      <a href="guides.html">Guides</a>
+      <a href="membership.html">Membership</a>
+      <a href="hindi.html" lang="hi-Latn">Hindi</a>
+      <a href="search.html">Search</a>
+      <a href="faq.html">FAQ</a>
+  </nav>
+  <a class="btn btn-gold small top-cta" href="list-your-hall.html">List your hall</a>
+</header>
+<main id="main">
+<section class="page-hero">
+  <p class="eyebrow">Owner tool</p>
+  <h1>Banquet hall occupancy &amp; revenue calculator.</h1>
+  <p class="sub">How many functions a month does your hall need to break even? Enter functions, average guests, price per plate, other income and fixed costs — see monthly and annual revenue, occupancy and the break-even function count. Illustrative maths on your own numbers, nothing is sent anywhere.</p>
+  <div class="cta-row"><a class="btn btn-gold" href="#calculator">Calculate my break-even</a><a class="btn btn-ghost" href="owner-pl-tracker.html">Monthly P&amp;L tracker</a></div>
+</section>
+<section class="section" id="calculator">
+<form id="ownerRevForm" class="calc" novalidate>
+<label>Functions per month *<input type="number" id="orFunctions" min="0" step="1" value="8" required></label>
+<label>Bookable slots per month<input type="number" id="orSlots" min="1" step="1" value="30"></label>
+<label>Average guests per function *<input type="number" id="orGuests" min="1" step="10" value="400" required></label>
+<label>Average price per plate (₹) *<input type="number" id="orPlate" min="0" step="50" value="1200" required></label>
+<label>Other income per function — decor, rooms, add-ons (₹)<input type="number" id="orOtherFn" min="0" step="1000" value="50000"></label>
+<label>Other monthly income — retainers, rentals (₹)<input type="number" id="orOtherMonth" min="0" step="1000" value="0"></label>
+<label>Variable cost (% of function revenue — food, casual staff, power)<input type="number" id="orVarPct" min="0" max="95" step="1" value="45"></label>
+<label>Fixed monthly costs — rent/EMI, salaries, licences, marketing (₹)<input type="number" id="orFixed" min="0" step="5000" value="600000"></label>
+<button class="btn btn-gold" type="submit">Calculate revenue &amp; break-even</button>
+<div id="ownerRevResult" class="result wide" role="status" aria-live="polite"></div>
+</form>
+<p class="muted small">Illustrative only. Real months are seasonal — wedding-season and off-season function counts differ sharply, so run this for a peak month and a lean month separately. Taxes, commissions and one-off repairs are not included unless you put them in fixed/variable costs. Track actuals in the <a href="owner-pl-tracker.html">owner P&amp;L tracker</a> and fill lean dates with <a href="empty-date-offers.html">empty-date offers</a>.</p>
+</section>
+<section class="section alt prose"><h2>How to read the result</h2>
+<p><strong>Revenue per function</strong> is guests × plate price plus other per-function income. <strong>Contribution</strong> is what remains after variable costs — that is the money available for fixed costs. <strong>Break-even functions</strong> is fixed costs (minus other monthly income) divided by contribution per function, rounded up. If break-even needs more functions than your bookable slots, the levers are price per plate, guests per function, other income per function, variable-cost control, or fixed-cost reduction — in that order of pain.</p>
+<p>Thinking of selling or leasing instead? See the <a href="banquet-hall-valuation-guide.html">valuation guide</a>, run the <a href="valuation.html">valuation calculator</a>, or read <a href="how-to-increase-banquet-hall-bookings.html">how to increase bookings</a> first.</p>
+</section>
+<section class="section prose"><h2>Common questions</h2><div class="faq"><details><summary>How many functions a month does a banquet hall need to break even?</summary><p>It depends on contribution per function versus fixed costs. This calculator divides your fixed monthly costs (minus other monthly income) by contribution per function and rounds up.</p></details><details><summary>What counts as variable cost for a banquet hall?</summary><p>Costs that rise with each function: food and beverage, casual/function-day staff, power and generator fuel, laundry and consumables. Rent, permanent salaries and licences are fixed.</p></details><details><summary>Should I run peak and lean months separately?</summary><p>Yes. Wedding-season and off-season function counts differ sharply; a single average hides lean-month cash stress.</p></details></div></section>
+</main>
+<footer>
+  <nav class="foot-nav" aria-label="Footer">
+    <a href="sell.html">Sell / Lease</a><a href="buy.html">Buy</a><a href="book-a-hall.html">Book a hall</a><a href="partner.html">Partner / Invest</a><a href="listings.html">Sample listings</a><a href="market-listings.html">Market listings</a><a href="list-your-hall.html">List your hall</a><a href="buyer-requirement.html">Buyer requirement</a><a href="how-banquetwala-works.html">How Banquetwala works</a><a href="valuation.html">Valuation</a><a href="roi.html">ROI calculator</a><a href="guides.html">Guides</a><a href="membership.html">Membership</a><a href="founding-members.html">Founding members</a><a href="owner-dashboard.html">Owner dashboard (demo)</a><a href="hindi.html" lang="hi-Latn">Hindi mein</a><a href="hindi-sell.html" lang="hi-Latn">Hall bechna (Hindi)</a><a href="hindi-book.html" lang="hi-Latn">Hall book karna (Hindi)</a><a href="hindi-tools.html" lang="hi-Latn">Tools Hindi mein</a><a href="faq.html">FAQ</a>
+  </nav>
+  <nav class="foot-nav" aria-label="Marketplace">
+    <a href="staff.html">Staff</a><a href="vendors.html">Vendors</a><a href="equipment.html">Equipment</a><a href="licences-required-for-banquet-hall.html">Licences guide</a><a href="banquet-hall-lease-agreement-checklist.html">Lease checklist</a><a href="how-to-price-banquet-hall-for-sale.html">Pricing guide</a><a href="wedding-season-planning-for-hall-owners.html">Wedding-season planning</a><a href="cost-calculator.html">Function cost calculator</a><a href="empty-date-offers.html">Empty-date offers</a><a href="price-per-plate-benchmarks.html">Price benchmarks</a><a href="questions-to-ask-before-booking-banquet-hall.html">Booking questions</a><a href="banquet-hall-advance-payment-safety.html">Advance safety</a><a href="gst-on-banquet-hall-billing.html">GST billing</a><a href="fssai-food-licence-checklist-banquet-hall.html">FSSAI checklist</a><a href="how-to-hire-function-staff-banquet-hall.html">Hiring staff</a><a href="how-to-increase-banquet-hall-bookings.html">Increase bookings</a><a href="corporate-events-guide-for-banquet-halls.html">Corporate events</a><a href="search.html">Search</a><a href="wedding-muhurat-dates-2027.html">Muhurat 2027</a><a href="guest-count-estimator.html">Guest estimator</a><a href="menu-planner-checklist.html">Menu planner</a><a href="free-valuation-report.html">Free valuation report</a><a href="buyer-alerts.html">Buyer alerts</a><a href="wedding-checklist-timeline.html">Wedding checklist</a><a href="vendor-join.html">Vendor join</a><a href="staff-join.html">Staff join</a><a href="banquet-hall-vs-hotel-vs-lawn-vs-farmhouse.html">Hall vs hotel vs lawn</a><a href="destination-wedding-venues-india.html">Destination weddings</a><a href="pitch.html">Owner pitch (print)</a><a href="banquet-hall-cost-for-50-100-200-500-guests.html">Cost by guest count</a><a href="small-wedding-hall-guide.html">Small wedding halls</a><a href="birthday-party-hall-guide.html">Birthday halls</a><a href="corporate-offsite-party-guide.html">Corporate offsite</a><a href="how-to-negotiate-banquet-hall-price.html">Negotiate price</a><a href="wedding-budget-split-guide.html">Budget split</a><a href="banquet-hall-licence-renewal-checklist.html">Licence renewals</a><a href="budget-tracker.html">Budget tracker</a><a href="banquet-hall-insurance-guide.html">Insurance guide</a><a href="banquet-hall-fire-safety-checklist.html">Fire safety</a><a href="banquet-hall-parking-valet-planning.html">Parking & valet</a><a href="dj-sound-permissions-banquet-hall.html">DJ/sound permissions</a><a href="hindi-membership.html" lang="hi-Latn">Membership Hindi mein</a>
+  </nav>
+  <nav class="foot-nav" aria-label="Cities">
+    <a href="banquet-halls-for-sale-delhi-ncr.html">Delhi NCR</a><a href="banquet-halls-for-sale-mumbai.html">Mumbai</a><a href="banquet-halls-for-sale-bengaluru.html">Bengaluru</a><a href="banquet-halls-for-sale-pune.html">Pune</a><a href="banquet-halls-for-sale-hyderabad.html">Hyderabad</a><a href="banquet-halls-for-sale-chennai.html">Chennai</a><a href="banquet-halls-for-sale-kolkata.html">Kolkata</a><a href="banquet-halls-for-sale-jaipur.html">Jaipur</a><a href="banquet-halls-for-sale-lucknow.html">Lucknow</a><a href="explore-delhi-ncr.html">Explore Delhi NCR</a><a href="explore-mumbai.html">Explore Mumbai</a><a href="explore-bengaluru.html">Explore Bengaluru</a><a href="explore-hyderabad.html">Explore Hyderabad</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
+  </nav>
+  <nav class="foot-nav" aria-label="All explore cities"><a href="explore-agra.html">Agra</a><a href="explore-ahmedabad.html">Ahmedabad</a><a href="explore-amritsar.html">Amritsar</a><a href="explore-bengaluru.html">Bengaluru</a><a href="explore-bhopal.html">Bhopal</a><a href="explore-bhubaneswar.html">Bhubaneswar</a><a href="explore-chandigarh.html">Chandigarh</a><a href="explore-coimbatore.html">Coimbatore</a><a href="explore-dehradun.html">Dehradun</a><a href="explore-faridabad.html">Faridabad</a><a href="explore-ghaziabad.html">Ghaziabad</a><a href="explore-goa.html">Goa</a><a href="explore-guwahati.html">Guwahati</a><a href="explore-gwalior.html">Gwalior</a><a href="explore-hyderabad.html">Hyderabad</a><a href="explore-indore.html">Indore</a><a href="explore-jabalpur.html">Jabalpur</a><a href="explore-jalandhar.html">Jalandhar</a><a href="explore-jodhpur.html">Jodhpur</a><a href="explore-kanpur.html">Kanpur</a><a href="explore-kochi.html">Kochi</a><a href="explore-ludhiana.html">Ludhiana</a><a href="explore-madurai.html">Madurai</a><a href="explore-meerut.html">Meerut</a><a href="explore-mumbai.html">Mumbai</a><a href="explore-mysuru.html">Mysuru</a><a href="explore-nagpur.html">Nagpur</a><a href="explore-patna.html">Patna</a><a href="explore-pune.html">Pune</a><a href="explore-prayagraj.html">Prayagraj</a><a href="explore-raipur.html">Raipur</a><a href="explore-rajkot.html">Rajkot</a><a href="explore-ranchi.html">Ranchi</a><a href="explore-surat.html">Surat</a><a href="explore-thiruvananthapuram.html">Thiruvananthapuram</a><a href="explore-udaipur.html">Udaipur</a><a href="explore-vadodara.html">Vadodara</a><a href="explore-varanasi.html">Varanasi</a><a href="explore-visakhapatnam.html">Visakhapatnam</a><a href="wedding-photography-shot-list.html">Photography shot list</a><a href="baraat-planning-guide.html">Baraat planning</a><a href="haldi-mehendi-home-vs-hall.html">Haldi &amp; mehendi home vs hall</a><a href="explore-chennai.html">Chennai</a><a href="explore-jaipur.html">Jaipur</a><a href="explore-kolkata.html">Kolkata</a><a href="explore-lucknow.html">Lucknow</a><a href="explore-greater-noida.html">Greater Noida</a><a href="explore-palwal.html">Palwal</a><a href="explore-rewari.html">Rewari</a><a href="explore-karnal.html">Karnal</a><a href="explore-panipat.html">Panipat</a><a href="explore-hisar.html">Hisar</a><a href="explore-rohtak.html">Rohtak</a><a href="sangeet-planning-guide.html">Sangeet planning</a><a href="reception-planning-guide.html">Reception planning</a><a href="wedding-day-emergency-kit.html">Emergency kit</a><a href="vendor-payment-schedule-guide.html">Vendor payments</a><a href="owner-pl-tracker.html">Owner P&amp;L tracker</a><a href="owner-revenue-calculator.html">Owner revenue calculator</a><a href="hindi-guides.html" lang="hi-Latn">Hindi guides</a><a href="ring-ceremony-engagement-hall-guide.html">Ring ceremony</a><a href="anniversary-party-hall-guide.html">Anniversary parties</a><a href="baby-shower-god-bharai-hall-guide.html">God bharai</a><a href="retirement-farewell-party-hall-guide.html">Farewell parties</a><a href="kitty-party-hall-guide.html">Kitty parties</a></nav>
+  <p><strong>Banquetwala</strong> — banquet halls ka apna wala. Buy, sell, lease and run banquet halls in India.</p>
+  <p class="muted small">Sample listings illustrate format only and are not real offers. Real listings are confidential and shared only with verified buyers. Valuations, calculators and guides are general, indicative information, not a formal valuation, offer or legal advice. Verify title, licences and lease terms with your own lawyer before any transaction. Success fees are agreed in writing before work starts; no deal, no fee on sale/lease mandates.</p>
+</footer>
+<nav class="mobile-cta" aria-label="Quick actions"><a href="list-your-hall.html">List your hall</a><a href="buyer-requirement.html">Buyer requirement</a></nav>
+<script src="app.js" defer></script>
+</body>
+</html>

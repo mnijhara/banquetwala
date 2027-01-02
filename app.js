@@ -1,4 +1,4 @@
-// Banquetwala v18 — static site, no backend, no external requests.
+// Banquetwala v19 — static site, no backend, no external requests.
 // Sample listings illustrate format only; real listings are confidential.
 // ============================================================
 // CONTACT CONFIG — EDIT ONLY THIS BLOCK when contact details are ready.
@@ -1432,5 +1432,66 @@ var CONFIG = {
     });
     render();
   })();
+
+  // ---- Owner occupancy / revenue / break-even calculator ----
+  function ownerRevCalc(fns, slots, guests, plate, otherFn, otherMonth, varPct, fixed) {
+    var revPerFn = guests * plate + otherFn;
+    var contribPerFn = revPerFn * (1 - varPct / 100);
+    var monthlyRev = fns * revPerFn + otherMonth;
+    var monthlyContrib = fns * contribPerFn + otherMonth;
+    var surplus = monthlyContrib - fixed;
+    var need = fixed - otherMonth;
+    var breakEven = contribPerFn > 0 ? (need <= 0 ? 0 : Math.ceil(need / contribPerFn)) : null;
+    return { revPerFn: revPerFn, contribPerFn: contribPerFn, monthlyRev: monthlyRev,
+             annualRev: monthlyRev * 12, monthlyContrib: monthlyContrib, surplus: surplus,
+             breakEven: breakEven, occupancy: slots > 0 ? (fns / slots) * 100 : 0,
+             breakEvenOccupancy: (breakEven !== null && slots > 0) ? (breakEven / slots) * 100 : null };
+  }
+  var ownerRevForm = document.getElementById("ownerRevForm");
+  if (ownerRevForm) {
+    ownerRevForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var num = function (id) { var el = document.getElementById(id); return el ? parseFloat(el.value) : NaN; };
+      var fns = num("orFunctions"), guests = num("orGuests"), plate = num("orPlate");
+      var box = document.getElementById("ownerRevResult");
+      if (!(fns >= 0) || !(guests >= 1) || !(plate >= 0)) {
+        box.innerHTML = "<strong>Please enter</strong> functions per month, average guests (1 or more) and price per plate.";
+        box.classList.add("show"); return;
+      }
+      var slots = num("orSlots") > 0 ? num("orSlots") : 30;
+      var varPct = Math.min(95, Math.max(0, num("orVarPct") || 0));
+      var r = ownerRevCalc(fns, slots, guests, plate, num("orOtherFn") || 0,
+                           num("orOtherMonth") || 0, varPct, num("orFixed") || 0);
+      var inr = function (x) { return (x < 0 ? "−₹" : "₹") + Math.round(Math.abs(x)).toLocaleString("en-IN"); };
+      var beText = r.breakEven === null ? "not reachable at this contribution per function"
+        : r.breakEven + " functions/month (" + r.breakEvenOccupancy.toFixed(0) + "% of " + slots + " slots)";
+      var lines = ["Banquetwala — owner revenue estimate (illustrative)",
+        "Functions/month: " + fns + " of " + slots + " slots (" + r.occupancy.toFixed(0) + "% occupancy)",
+        "Revenue per function: " + inr(r.revPerFn) + " · Contribution per function: " + inr(r.contribPerFn),
+        "Monthly revenue: " + inr(r.monthlyRev) + " · Annualised: " + inr(r.annualRev),
+        "Monthly contribution: " + inr(r.monthlyContrib),
+        "Surplus after fixed costs: " + inr(r.surplus) + "/month",
+        "Break-even: " + beText];
+      var text = lines.join("\n");
+      box.innerHTML = '<span class="big">Monthly revenue: ' + inr(r.monthlyRev) + " · Annualised: " + inr(r.annualRev) +
+        " · Break-even: " + beText + "</span><ul>" +
+        "<li>Occupancy: <strong>" + fns + " of " + slots + " slots (" + r.occupancy.toFixed(0) + "%)</strong></li>" +
+        "<li>Revenue per function: <strong>" + inr(r.revPerFn) + "</strong> · contribution after variable costs: <strong>" + inr(r.contribPerFn) + "</strong></li>" +
+        "<li>Monthly contribution: <strong>" + inr(r.monthlyContrib) + "</strong></li>" +
+        "<li>Surplus after fixed costs: <strong>" + inr(r.surplus) + "/month</strong></li></ul>" +
+        (r.surplus < 0 ? "<p>At these numbers fixed costs are not covered — more functions, higher plate price, more other income per function, or lower costs are needed. Run peak and lean months separately.</p>" : "") +
+        '<button type="button" class="btn btn-gold small" id="copyOwnerRev">Copy estimate</button>' +
+        contactButtons(text, "Banquetwala — owner revenue estimate") +
+        '<br><span class="muted">Illustrative only, on your inputs. Track actuals in the P&amp;L tracker.</span>';
+      box.classList.add("show");
+      document.getElementById("copyOwnerRev").addEventListener("click", function (ev) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            function () { ev.target.textContent = "Copied ✓"; },
+            function () { ev.target.textContent = "Copy failed — note the figures above"; });
+        }
+      });
+    });
+  }
 
 })();
