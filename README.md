@@ -23,7 +23,7 @@ sellers need confidentiality (staff/competitors must not find out).
 - **Commission:** customer bookings 5% (3% for Pro), vendor orders 5%,
   staff placement per function, equipment sales small commission.
 
-## Site (v19, multi-page, no build step)
+## Site (v20, LIVE at https://banquetwala.online, multi-page, no build step)
 
 Static HTML/CSS/JS, system fonts only, no external requests, relative links —
 works on GitHub Pages and Hostinger as-is.
@@ -56,7 +56,7 @@ works on GitHub Pages and Hostinger as-is.
 | `vendor-join.html` / `staff-join.html` | Dedicated joining pages: vendor ₹499/₹999 + 5% routed commission explained; staff free, halls pay per-function placement; intake forms |
 | `banquet-hall-vs-hotel-vs-lawn-vs-farmhouse.html` | Venue-type comparison guide (Article JSON-LD) |
 | `destination-wedding-venues-india.html` | Udaipur/Jaipur/Goa destination guide: venue types, logistics, permissions (Article JSON-LD) |
-| `search.html` + `search-index.js` | On-device site search over pages, guides, 246 venues, 119 services, 47 market listings (557 entries); ?q= deep link |
+| `search.html` + `search-index.js` | On-device site search over pages, guides, 258 venues, 119 services, 53 market listings (581 entries); ?q= deep link |
 | `owner-pl-tracker.html` | Owner monthly P&L tracker: editable revenue/cost lines, operating profit, margin, revenue per function/guest, copy-ready summary; localStorage only |
 | `explore-chennai.html` / `-jaipur` / `-kolkata` / `-lucknow` / `-greater-noida.html` | v18 city explore landings from listed cards, deep-linking to explore.html?city=… |
 | `sangeet-planning-guide.html` / `reception-planning-guide.html` / `wedding-day-emergency-kit.html` / `vendor-payment-schedule-guide.html` | v18 wedding guides (Article+FAQ JSON-LD) |
@@ -87,17 +87,17 @@ works on GitHub Pages and Hostinger as-is.
 | `hindi.html` | Full Hinglish/Hindi (Roman script) landing page for hall owners: sell/lease/buy/partner/equipment, process, staff/vendors/customers, membership + founding offer, FAQ; linked from nav/footer/home |
 | `wedding-season-planning-for-hall-owners.html` | Owner guide: empty dates, weekday corporate events, pricing discipline, staffing/licences, cash-flow basics; auspicious dates vary by year/community (Article JSON-LD) |
 | `market-listings.html` | Market watch: 47 factual summary cards (45 individual + 2 category; v16 +10 Delhi NCR/Mumbai/Bengaluru depth) of banquet halls publicly listed on SMERGERS/IndiaBizForSale/99acres/Makaan24/Instagram, checked 2 Jan 2027, with source links and city/type/budget filters. Facts only — no copied descriptions/photos/contact numbers; clearly third-party, not Banquetwala mandates; sample listings kept separate |
-| `explore.html` | Customer venue explorer: 246 factual venue cards across 53 cities (v14 Delhi NCR depth + budget top cities; v15 +14 verified budget venues Mumbai/Bengaluru/Hyderabad/Pune) (mostly WedMeGood/Shaadiwaale) with capacity, indicative price/plate, rooms, source links; filters, search, sort, shortlist/compare; Enquire prefills book-a-hall. Discovery only — no copied photos/descriptions/reviews/phones |
+| `explore.html` | Customer venue explorer: 258 factual venue cards across 57 cities (v14 Delhi NCR depth + budget top cities; v15 +14 verified budget venues Mumbai/Bengaluru/Hyderabad/Pune) (mostly WedMeGood/Shaadiwaale) with capacity, indicative price/plate, rooms, source links; filters, search, sort, shortlist/compare; Enquire prefills book-a-hall. Discovery only — no copied photos/descriptions/reviews/phones |
 | `services.html` | Services directory: 119 factual cards (v16 +9 Mumbai/Bengaluru/Hyderabad staff agencies & caterers) — caterers, decor/planners, photography/film, staff agencies, used equipment/supplies, makeup, mehendi, DJs, tent/furniture rental, valet/parking, plus v10 dhol & band, bartenders, live counters/chaat, LED & sound rental, generator/power rental, cleaning and v12 wedding cars, ghodi/baggi, fireworks/cold pyro, paan, hookah (legal-restriction notes on cards), kids entertainment, pandit, astrology/muhurat (3 each) — indicative prices, source links, category/city/budget filters + search, ?cat= deep links; Enquire prefills form. List your service" CTA (vendors ₹499/₹999, staff free) |
 | `cost-calculator.html` | Wedding/function cost calculator: guests, price/plate, decor, photo, DJ, makeup, mehendi, misc, GST toggle → itemised estimate, per-guest cost, budget band; illustrative presets; copy-ready summary |
 | `explore-delhi-ncr.html` / `-mumbai.html` / `-bengaluru.html` / `-hyderabad.html` | City explore landing pages (SEO intro + listed-card range) deep-linking to `explore.html?city=…` (comma list supported for Delhi NCR) — single source of truth stays on explore.html |
 | `empty-date-offers.html` | Owner tool: submit off-peak empty-date offers (dates, capacity, offer price, minimum guests, confidentiality) → copy-ready message |
-| `price-per-plate-benchmarks.html` | Min/median/max starting price per plate by city computed from the 234 priced Explore cards checked 2 Jan 2027 — summary of listed cards, not market statistics |
+| `price-per-plate-benchmarks.html` | Min/median/max starting price per plate by city computed from the 246 priced Explore cards checked 2 Jan 2027 — summary of listed cards, not market statistics |
 | `questions-to-ask-before-booking-banquet-hall.html` | Booking checklist guide: inclusions, taxes, minimum guests, timings, advance/cancellation (Article JSON-LD) |
 | `banquet-hall-advance-payment-safety.html` | Advance safety guide: written confirmation, receipts, staged payments, red flags (Article JSON-LD) |
-| `manifest.webmanifest`, `icon.svg` | PWA basics: manifest (standalone, maroon theme) + SVG icon; theme-color meta on every page; consistent inline SVG favicon. **No service worker by design pre-launch** — avoids stale-cache serving old pages/fees before the domain and contact details are final; add one after launch with a versioned cache |
-| `.htaccess` | Hostinger/Apache: HTTPS + non-www redirect, gzip, asset cache, custom 404, security headers (HSTS commented until SSL verified) |
-| `404.html`, `sitemap.xml`, `robots.txt` | Branded 404; sitemap lists all 145 indexable URLs; robots point at banquetwala.online |
+| `manifest.webmanifest`, `icon.svg` | PWA basics: manifest (standalone, maroon theme) + SVG icon; theme-color meta on every page; consistent inline SVG favicon. v20: versioned service worker (`sw.js`, CACHE_VERSION v20) + `offline.html`; HTML network-first, static cache-first. Bump CACHE_VERSION in sw.js on every release that changes css/js/index/icons |
+| `.htaccess` | Hostinger/Apache: HTTPS + non-www redirect, gzip, asset cache, custom 404, security headers incl. HSTS enabled v20 after SSL verified live (escape hatch noted in file) |
+| `404.html`, `sitemap.xml`, `robots.txt` | Branded 404; sitemap lists all 151 indexable URLs; robots point at banquetwala.online |
 | `styles.css`, `app.js` | Deep maroon + gold design, responsive mobile nav, listings/valuation/enquiry logic with element guards per page |
 
 Sample listings are clearly labelled samples everywhere — not real halls/offers.
@@ -117,6 +117,88 @@ cards rather than copying new listing content. Same rule for Explore venues
 and Explore services discovery cards: facts + source link only, prices
 indicative/starting, booking confirmed only after venue/provider
 confirmation; member inventory replaces discovery cards over time.
+
+
+## v20 — LIVE + homepage redesign + post-launch hardening
+
+Site is **live at https://banquetwala.online** (Hostinger auto-deploy from
+`main`; v19 commit 443104f verified live: canonical .online, www/http 301
+to apex, branded 404). CONFIG still empty — forms copy-only until a public
+WhatsApp/email is supplied.
+
+- **White redesign + canvas hero (Mitesh: "keep the background as white
+  and use canvas to redesign"):** site-wide white background — dark hero/
+  footer/section/table-header backgrounds removed, brand maroon/gold kept
+  for text, buttons and borders only, cards white with light border/shadow,
+  theme-color/manifest white. Homepage hero has a decorative HTML5 canvas
+  (banquet arches + marigold garland/petals in brand colours on white,
+  aria-hidden, pointer-events none, absolute-fill so no layout shift,
+  static frame under prefers-reduced-motion, pauses off-screen/hidden,
+  hero fully usable with JS off). Contrast on white verified: ink 18.1:1,
+  maroon 17.8:1, gold-dark 6.3:1, muted 8.3:1 (all AA); gold border
+  token darkened to #9a7200 (4.4:1).
+- **Homepage redesign (Mitesh feedback: "too clustered, show everything
+  not only sell and purchase"):** Before — sell/lease hero, 13 dense
+  sections (audience router, 4 deal types, how-it-works, Hindi block,
+  sample listings grid, marketplace layers, pricing, guides/cities,
+  partners/trust, enquiry form, owner FAQ, function CTA), 17-link nav.
+  After — full-marketplace hero ("Banquet halls ka apna wala — book karo,
+  chalao, khareedo, becho"), site search box, live counts, 8 category
+  tiles (Explore & book 258 venues · Services 119 · Buy/Sell/Lease 53 ·
+  Staff · Vendors · Equipment · Empty-date offers · Membership), then
+  clean sections: featured venues (6 real listed cards), popular service
+  chips, buy/sell/lease strip, free tools, city chips, how-it-works (3
+  cards), membership in short, 3 FAQs. Sample listings and dense guide
+  lists reduced to links. Title/meta now lead with book/run/buy/sell
+  (sale keywords secondary). Sticky nav simplified site-wide to Explore,
+  Services, Buy/Sell/Lease, Staff, Membership, Search (+ List your hall).
+  Larger type, tile/card shadows, mobile 2-column tiles.
+- **HSTS enabled** in `.htaccess` (max-age=31536000; includeSubDomains,
+  no preload) after SSL verified live; escape hatch documented in file.
+  `sw.js` served no-cache so version bumps land fast.
+- **Service worker:** `sw.js` versioned cache (CACHE_VERSION `v20`),
+  precaches home/offline/css/js/icon/manifest, HTML network-first with
+  cached-page then `offline.html` fallback, static cache-first,
+  cross-origin untouched. Registered in `app.js` guarded to
+  https/localhost. **Bump CACHE_VERSION on every release that changes
+  styles.css / app.js / search-index.js / icons.**
+- **SVG share image:** `og-image.svg` 1200×630 (maroon/gold) is the
+  og:image and manifest icon site-wide (`image/svg+xml`). A PNG version
+  was removed because the GitHub push tool is UTF-8 text only and cannot
+  push binary files.
+- **Venues +12 (258 total, 57 cities):** Aligarh, Mathura,
+  Muzaffarnagar, Saharanpur × 3 budget discovery cards + 4 city
+  landings; all 12 with stated per-plate rates (₹200–₹600), conflicts
+  flagged (Mukund Palace/Radiant Inn capacity-rooms, Silver Spoon and
+  Green Park rate).
+- **Market +6 (53 total):** Ghaziabad 50% stake ₹2.25 Cr, Amritsar
+  marriage palace ₹4.50 Cr, Morinda ₹65 Cr, Jaipur hotel+hall ₹5 Cr,
+  Gurugram 3-hall lease (₹25 lakh stated, terms to confirm), Lucknow
+  Indira Nagar hotel+hall ₹6 Cr / lease ₹2.3 lakh/month. Ashok Vihar
+  research duplicate excluded (already listed).
+- **Guides:** `wedding-venue-contract-clauses.html` and
+  `banquet-hall-advance-refund-disputes.html` (Article+FAQ JSON-LD),
+  linked from guides index + footer site-wide.
+- Regenerated ItemList JSON-LD (Explore 258 / Services 119 / Market 53),
+  benchmarks (246 priced cards, 57 cities, Delhi NCR aggregate 34),
+  search index 581, sitemap 151 (offline.html + 404 noindex/excluded).
+- 164 files, 153 HTML pages (151 indexable + 404 + offline).
+
+### Search Console / Bing verification (owner steps, no codes in repo)
+
+No verification codes are committed — do not invent or paste placeholder
+codes into pages. When ready:
+1. **Google Search Console** (search.google.com/search-console): add
+   Domain property `banquetwala.online`, verify with the DNS TXT record
+   Google gives you (hPanel → Domains → DNS), then Sitemaps → submit
+   `https://banquetwala.online/sitemap.xml`. Request indexing for home,
+   Explore, Services, Market listings. (Alternative: URL-prefix property
+   + HTML file upload — commit that exact file only, then keep it.)
+2. **Bing Webmaster Tools** (bing.com/webmasters): import from Search
+   Console, or verify via DNS CNAME/TXT / XML file the same way, submit
+   the same sitemap.
+3. After verification, check Coverage/Pages for the 151 sitemap URLs and
+   fix any canonical/redirect warnings against `.htaccess` behaviour.
 
 
 ## v19 — domain switch to banquetwala.online + owner calculator + Haryana depth
@@ -413,7 +495,7 @@ Test on the live site after pushing: submit one form and tap each button.
 
 ### Launch checklist
 
-1. **Domain** — Mitesh is buying `banquetwala.online` on Hostinger
+1. **Domain — DONE (live)** — `banquetwala.online` bought on Hostinger
    (spelling verified, available when checked; `.com` is parked/for sale;
    consider `.in`/`.co.in` defensively later). Since v19 every canonical,
    OG, sitemap, robots and JSON-LD URL and the `.htaccess` redirect use
@@ -424,9 +506,7 @@ Test on the live site after pushing: submit one form and tap each button.
    (`public_html`, no subfolder, no build command — static files deploy
    as-is, including `.htaccess`). Enable auto-deploy on push if offered.
    Confirm the first deploy completes and the homepage loads.
-3. **SSL** — hPanel → SSL: install/activate the free certificate for
-   `banquetwala.online` **and** `www`, force HTTPS if hPanel offers it, then
-   run the `.htaccess` verification above. Only then uncomment HSTS.
+3. **SSL — DONE** — verified live apex+www, http→https 301; HSTS enabled in v20 `.htaccess`.
 4. **Contact config** — paste WhatsApp number/email into `CONFIG` in
    `app.js` (above), push, and test one enquiry end-to-end on a phone.
 5. **Google Search Console** — add property `banquetwala.online` (domain
@@ -527,8 +607,7 @@ Test on the live site after pushing: submit one form and tap each button.
 
 1. **Public contact** — WhatsApp number and/or email to publish and wire the
    enquiry form to (currently copy-only, no fake contact on the site).
-2. **Domain** — banquetwala.online purchase in progress by Mitesh on
-   Hostinger; add it there and connect Git auto-deploy, then SSL for apex+www.
+2. **Domain/hosting — DONE** — banquetwala.online live on Hostinger with Git auto-deploy from main, SSL verified (v19/v20).
 3. **Pushing** — v3 was pushed to `mnijhara/banquetwala` main
    (commit 25c060a, 2027-01-01). Per Mitesh's standing instruction that night
    ("don't ask push always"), tested improvements are pushed directly to main

@@ -1,4 +1,4 @@
-// Banquetwala v19 — static site, no backend, no external requests.
+// Banquetwala v20 — static site, no backend, no external requests.
 // Sample listings illustrate format only; real listings are confidential.
 // ============================================================
 // CONTACT CONFIG — EDIT ONLY THIS BLOCK when contact details are ready.
@@ -1494,4 +1494,103 @@ var CONFIG = {
     });
   }
 
+})();
+
+// Service worker (v20, post-launch): offline fallback + fast static assets.
+// Guarded: only on https (or localhost) and only where supported, so
+// file:// previews and older browsers are unaffected. Bump
+// CACHE_VERSION in sw.js whenever static assets change.
+if ("serviceWorker" in navigator &&
+    (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () { /* offline support is optional */ });
+  });
+}
+
+// Homepage canvas hero (v20): decorative banquet arches + marigold
+// petals in brand colours on white. aria-hidden, pointer-events none,
+// no layout shift (absolute fill). Static single frame when the user
+// prefers reduced motion; animation pauses off-screen / tab hidden.
+(function () {
+  var canvas = document.getElementById("heroCanvas");
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var W = 0, H = 0, petals = [], raf = null, running = false;
+  var COLORS = ["#e3b505", "#c99700", "#d97706", "#471a24"];
+
+  function resize() {
+    var r = canvas.parentElement.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(320, Math.round(r.width)); H = Math.max(240, Math.round(r.height));
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    seed(); draw(0);
+  }
+  function seed() {
+    petals = [];
+    var n = Math.min(46, Math.round(W / 28));
+    for (var i = 0; i < n; i++) {
+      petals.push({ x: Math.random() * W, y: Math.random() * H,
+        r: 2.5 + Math.random() * 4, s: 0.25 + Math.random() * 0.6,
+        drift: Math.random() * Math.PI * 2, c: COLORS[i % COLORS.length] });
+    }
+  }
+  function arch(cx, base, w, h, alpha) {
+    ctx.beginPath();
+    ctx.moveTo(cx - w / 2, base);
+    ctx.lineTo(cx - w / 2, base - h + w / 2);
+    ctx.arc(cx, base - h + w / 2, w / 2, Math.PI, 0);
+    ctx.lineTo(cx + w / 2, base);
+    ctx.strokeStyle = "rgba(201,151,0," + alpha + ")";
+    ctx.lineWidth = 2; ctx.stroke();
+  }
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    // Row of banquet arches along the bottom, fading at edges
+    var base = H + 6, step = Math.max(120, W / 7);
+    for (var x = step / 2; x < W + step; x += step) {
+      var edge = Math.min(1, Math.min(x, W - x) / (W * 0.28) + 0.25);
+      arch(x, base, step * 0.72, H * 0.52, 0.20 * edge);
+      arch(x, base, step * 0.52, H * 0.42, 0.13 * edge);
+    }
+    // Marigold garland dots across the top
+    for (var gx = 18; gx < W; gx += 34) {
+      var gy = 16 + Math.sin(gx / 90) * 7;
+      ctx.beginPath(); ctx.arc(gx, gy, 4.2, 0, Math.PI * 2);
+      ctx.fillStyle = (Math.round(gx / 34) % 2) ? "rgba(227,181,5,.55)" : "rgba(217,119,6,.5)";
+      ctx.fill();
+    }
+    // Falling petals
+    for (var i = 0; i < petals.length; i++) {
+      var p = petals[i];
+      if (!reduced && t) {
+        p.y += p.s; p.x += Math.sin(t / 900 + p.drift) * 0.35;
+        if (p.y > H + 8) { p.y = -8; p.x = Math.random() * W; }
+      }
+      ctx.beginPath();
+      ctx.ellipse(p.x, p.y, p.r, p.r * 0.62, p.drift, 0, Math.PI * 2);
+      ctx.fillStyle = p.c; ctx.globalAlpha = 0.38; ctx.fill(); ctx.globalAlpha = 1;
+    }
+  }
+  function loop(t) { draw(t); if (running) raf = requestAnimationFrame(loop); }
+  function start() { if (!reduced && !running) { running = true; raf = requestAnimationFrame(loop); } }
+  function stop() { running = false; if (raf) cancelAnimationFrame(raf); raf = null; }
+
+  resize();
+  var resizeTimer = null;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer); resizeTimer = setTimeout(resize, 180);
+  });
+  if (!reduced) {
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        entries[0].isIntersecting ? start() : stop();
+      }).observe(canvas);
+    } else { start(); }
+    document.addEventListener("visibilitychange", function () {
+      document.hidden ? stop() : start();
+    });
+  }
 })();

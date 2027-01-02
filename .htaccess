@@ -1,4 +1,4 @@
-# Banquetwala — Hostinger / Apache launch config (v19)
+# Banquetwala — Hostinger / Apache config (v20, live at banquetwala.online)
 # Canonical host: https://banquetwala.online (non-www). Verify after deploy:
 # http://, https://www. and http://www. should all land on https://banquetwala.online/
 
@@ -30,11 +30,12 @@ ErrorDocument 404 /404.html
   ExpiresByType application/javascript "access plus 30 days"
   ExpiresByType text/javascript "access plus 30 days"
   ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
   ExpiresByType application/manifest+json "access plus 7 days"
   ExpiresByType text/html "access plus 0 seconds"
 </IfModule>
 <IfModule mod_headers.c>
-  <FilesMatch "\.(css|js|svg)$">
+  <FilesMatch "\.(css|js|svg|png)$">
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
   <FilesMatch "\.html$">
@@ -46,13 +47,22 @@ ErrorDocument 404 /404.html
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
   Header set X-Frame-Options "SAMEORIGIN"
-  # HSTS: enable only AFTER https://banquetwala.online is verified working
-  # with a valid certificate — uncomment the next line then.
-  # Header set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  # HSTS enabled in v20 after SSL verified live on banquetwala.online
+  # (apex + www, http->https 301). Escape hatch: if SSL ever breaks,
+  # comment the next line AND note browsers that already saw HSTS will
+  # keep forcing HTTPS for up to max-age — fix the certificate first,
+  # do not rely on removing this header. Start value is deliberately
+  # one year without preload; add preload only as a separate decision.
+  Header set Strict-Transport-Security "max-age=31536000; includeSubDomains"
 </IfModule>
 
 # Don't list directories; block dotfiles except ACME/SSL validation
 Options -Indexes
 <FilesMatch "^\.(?!well-known)">
   Require all denied
+</FilesMatch>
+
+# Service worker: always revalidate so cache-version bumps land fast
+<FilesMatch "^sw\.js$">
+  Header set Cache-Control "no-cache"
 </FilesMatch>
