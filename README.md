@@ -23,7 +23,7 @@ sellers need confidentiality (staff/competitors must not find out).
 - **Commission:** customer bookings 5% (3% for Pro), vendor orders 5%,
   staff placement per function, equipment sales small commission.
 
-## Site (v8, multi-page, no build step)
+## Site (v9, multi-page, no build step)
 
 Static HTML/CSS/JS, system fonts only, no external requests, relative links —
 works on GitHub Pages and Hostinger as-is.
@@ -61,9 +61,15 @@ works on GitHub Pages and Hostinger as-is.
 | `market-listings.html` | Market watch: 11 factual summary cards (9 individual + 2 category) of banquet halls publicly listed on SMERGERS/Makaan24/99acres/Instagram, checked 2 Jan 2027, with source links and city/type/budget filters. Facts only — no copied descriptions/photos/contact numbers; clearly third-party, not Banquetwala mandates; sample listings kept separate |
 | `explore.html` | Customer venue explorer: 56 factual venue cards — Delhi NCR 21 (12 Tivoli-group, 6 WedMeGood, 2 Sea of Seats, 1 Instagram) + Mumbai 5, Pune 5, Kolkata 5, Bengaluru 4, Hyderabad 4, Chennai 4, Jaipur 4, Lucknow 4 (mostly WedMeGood; Chowmahalla Palace omitted — ceremony permission/capacity/rent conflicted across sources) with capacity, indicative price/plate, rooms, source links; filters city/guests/budget/type, search, sort price/capacity; "Enquire to book" prefills book-a-hall form via ?venue= (copy-ready, no fake instant booking). Discovery only — no copied photos/descriptions/reviews/phones |
 | `services.html` | Services directory for every category: 50 factual cards — caterers 3, decor/planners 2 (DJ included in packages, labelled), photography/film 5, staff agencies 4, used equipment/supplies 6, makeup artists 6, mehendi artists 6, standalone DJs 6, tent/furniture rental 6, valet/parking 6 — indicative prices, source links, category/city/budget filters + search, ?cat= deep links from staff/vendors/equipment pages; "Enquire" prefills the relevant form via ?service=. "List your service" CTA (vendors ₹499/₹999, staff free) |
+| `cost-calculator.html` | Wedding/function cost calculator: guests, price/plate, decor, photo, DJ, makeup, mehendi, misc, GST toggle → itemised estimate, per-guest cost, budget band; illustrative presets; copy-ready summary |
+| `explore-delhi-ncr.html` / `-mumbai.html` / `-bengaluru.html` / `-hyderabad.html` | City explore landing pages (SEO intro + listed-card range) deep-linking to `explore.html?city=…` (comma list supported for Delhi NCR) — single source of truth stays on explore.html |
+| `empty-date-offers.html` | Owner tool: submit off-peak empty-date offers (dates, capacity, offer price, minimum guests, confidentiality) → copy-ready message |
+| `price-per-plate-benchmarks.html` | Min/median/max starting price per plate by city computed from the 53 priced Explore cards checked 2 Jan 2027 — summary of listed cards, not market statistics |
+| `questions-to-ask-before-booking-banquet-hall.html` | Booking checklist guide: inclusions, taxes, minimum guests, timings, advance/cancellation (Article JSON-LD) |
+| `banquet-hall-advance-payment-safety.html` | Advance safety guide: written confirmation, receipts, staged payments, red flags (Article JSON-LD) |
 | `manifest.webmanifest`, `icon.svg` | PWA basics: manifest (standalone, maroon theme) + SVG icon; theme-color meta on every page; consistent inline SVG favicon. **No service worker by design pre-launch** — avoids stale-cache serving old pages/fees before the domain and contact details are final; add one after launch with a versioned cache |
 | `.htaccess` | Hostinger/Apache: HTTPS + non-www redirect, gzip, asset cache, custom 404, security headers (HSTS commented until SSL verified) |
-| `404.html`, `sitemap.xml`, `robots.txt` | Branded 404; sitemap lists all 40 indexable URLs; robots point at banquetwala.in (canonical placeholder until domain is live) |
+| `404.html`, `sitemap.xml`, `robots.txt` | Branded 404; sitemap lists all 49 indexable URLs; robots point at banquetwala.in (canonical placeholder until domain is live) |
 | `styles.css`, `app.js` | Deep maroon + gold design, responsive mobile nav, listings/valuation/enquiry logic with element guards per page |
 
 Sample listings are clearly labelled samples everywhere — not real halls/offers.
@@ -83,6 +89,30 @@ cards rather than copying new listing content. Same rule for Explore venues
 and Explore services discovery cards: facts + source link only, prices
 indicative/starting, booking confirmed only after venue/provider
 confirmation; member inventory replaces discovery cards over time.
+
+## v9 — calculator, venue details, city landings, owner tools
+
+- Function cost calculator + booking guides (above).
+- Venue detail modal on Explore: all known card facts, source link,
+  shortlist toggle (syncs with shortlist box), enquire prefill, similar
+  venues (same city or within ₹500/plate); unknown amenities/rooms/
+  availability shown as "confirm with venue" — nothing invented.
+- City explore landings deep-link into Explore filters (`?city=` single
+  or comma list); no duplicate card data.
+- Owner tools: empty-date offer form + price-per-plate benchmarks from
+  listed cards only.
+
+## Roadmap (next)
+
+1. Real member inventory (halls/vendors/staff via chacha's network)
+   replacing discovery cards; venue photos only with owner permission.
+2. WhatsApp/email contact config filled + phone-tested enquiry flow.
+3. Analytics decision (none / privacy-friendly / GA4) + privacy update.
+4. Refresh discovery cards monthly (re-check prices/availability,
+   remove stale cards); update benchmarks from refreshed cards.
+5. Online payments/booking deposits only after legal entity, GST,
+   written terms and refund policy exist.
+6. Trademark search/filing when Mitesh lifts the park.
 
 ## v8 — launch readiness (site goes live before it is "finished")
 
@@ -235,8 +265,9 @@ Test on the live site after pushing: submit one form and tap each button.
 3. **Pushing** — v3 was pushed to `mnijhara/banquetwala` main
    (commit 25c060a, 2027-01-01). Per Mitesh's standing instruction that night
    ("don't ask push always"), tested improvements are pushed directly to main
-   without asking each time; v8 is built locally for the parent to push
-   (v7 was pushed as commit 85fcb7e6124234c27801b144891bb540a5114405, 48 files).
+   without asking each time; v9 is built locally for the parent to push — include `.htaccess`
+   explicitly in the push manifest (dotfile; `ls -1` misses it).
+   (v8 was pushed as commit fe03f59900ed6efabd705fcc498b74cd9b569439, 49 files.)
 4. **First real listings** — 5–10 confidential seller/lease listings or buyer
    requirements via chacha's network (city, capacity, owned/leased, expected
    price/rent, revenue range) to replace/augment the sample format.

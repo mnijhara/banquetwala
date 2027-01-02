@@ -1,4 +1,4 @@
-// Banquetwala v8 — static site, no backend, no external requests.
+// Banquetwala v9 — static site, no backend, no external requests.
 // Sample listings illustrate format only; real listings are confidential.
 // ============================================================
 // CONTACT CONFIG — EDIT ONLY THIS BLOCK when contact details are ready.
@@ -270,7 +270,23 @@ var CONFIG = {
     [vSearch, vCity, vGuests, vBudget, vType, vSort].forEach(function (el) {
       if (el) { el.addEventListener("input", renderVenues); el.addEventListener("change", renderVenues); }
     });
-    renderVenues();
+    // Deep link: explore.html?city=Mumbai or ?city=Delhi,Noida,Gurugram,Greater%20Noida
+    var cityParam = null;
+    try { cityParam = new URLSearchParams(window.location.search).get("city"); } catch (e) { cityParam = null; }
+    if (cityParam) {
+      var wanted = cityParam.split(",").map(function (c) { return c.trim(); }).filter(Boolean);
+      if (wanted.length === 1) {
+        var opt = Array.prototype.slice.call(vCity.options).some(function (o) { return o.value === wanted[0]; });
+        if (opt) vCity.value = wanted[0];
+        renderVenues();
+      } else if (wanted.length > 1) {
+        venueCards.forEach(function (card) { card.hidden = wanted.indexOf(card.dataset.city) === -1; });
+        var shown = venueCards.filter(function (c) { return !c.hidden; }).length;
+        if (noVenues) noVenues.hidden = shown > 0;
+        if (venueCount) venueCount.textContent = shown + (shown === 1 ? " venue" : " venues") + " shown for " + wanted.join(", ") + " — prices indicative, confirm with the venue. Change the city filter to see all.";
+        vCity.addEventListener("change", renderVenues);
+      } else { renderVenues(); }
+    } else { renderVenues(); }
   }
 
   // ---- Explore services: category / city / budget / search ----
@@ -791,7 +807,215 @@ var CONFIG = {
         }
       }
     } catch (e) {}
+    window.__bwRenderShortlist = render;
     render();
+  })();
+
+  // ---- Wedding / function cost calculator ----
+  function costCalc(guests, plate, decor, photo, dj, makeup, mehendi, misc, gstPct) {
+    var items = [
+      ["Hall + food (" + guests + " guests × ₹" + plate.toLocaleString("en-IN") + ")", guests * plate],
+      ["Decor", decor], ["Photography / film", photo], ["DJ & sound", dj],
+      ["Makeup", makeup], ["Mehendi", mehendi], ["Other / misc", misc]
+    ];
+    var subtotal = items.reduce(function (a, i) { return a + i[1]; }, 0);
+    var gst = Math.round(subtotal * gstPct / 100);
+    var total = subtotal + gst;
+    var band = total <= 500000 ? "Budget" : total <= 1500000 ? "Mid" : total <= 4000000 ? "Premium" : "Luxury";
+    return { items: items, subtotal: subtotal, gst: gst, total: total,
+             perGuest: guests > 0 ? Math.round(total / guests) : 0, band: band };
+  }
+  var costForm = document.getElementById("costForm");
+  if (costForm) {
+    var PRESETS = {
+      budget:  { ccPlate: 900,  ccDecor: 50000,  ccPhoto: 30000,  ccDj: 15000, ccMakeup: 10000, ccMehendi: 5000,  ccMisc: 25000 },
+      mid:     { ccPlate: 1500, ccDecor: 150000, ccPhoto: 75000,  ccDj: 25000, ccMakeup: 25000, ccMehendi: 11000, ccMisc: 50000 },
+      premium: { ccPlate: 3500, ccDecor: 400000, ccPhoto: 200000, ccDj: 60000, ccMakeup: 60000, ccMehendi: 21000, ccMisc: 150000 }
+    };
+    document.querySelectorAll("[data-preset]").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        document.querySelectorAll("[data-preset]").forEach(function (c) {
+          c.classList.remove("active"); c.setAttribute("aria-pressed", "false");
+        });
+        chip.classList.add("active"); chip.setAttribute("aria-pressed", "true");
+        var preset = PRESETS[chip.dataset.preset];
+        Object.keys(preset).forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.value = preset[id];
+        });
+      });
+    });
+    costForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var num = function (id) {
+        var el = document.getElementById(id);
+        return el ? parseFloat(el.value) : NaN;
+      };
+      var guests = Math.round(num("ccGuests"));
+      var plate = num("ccPlate");
+      var box = document.getElementById("costResult");
+      if (!(guests >= 1) || !(plate >= 0)) {
+        box.innerHTML = "<strong>Please enter</strong> guests (1 or more) and price per plate.";
+        box.classList.add("show");
+        return;
+      }
+      var gstPct = parseFloat(document.getElementById("ccGst").value) || 0;
+      var r = costCalc(guests, plate, num("ccDecor") || 0, num("ccPhoto") || 0, num("ccDj") || 0,
+                       num("ccMakeup") || 0, num("ccMehendi") || 0, num("ccMisc") || 0, gstPct);
+      var inr = function (x) { return "₹" + Math.round(x).toLocaleString("en-IN"); };
+      var lines = ["Banquetwala — function cost estimate (illustrative)"];
+      var html = '<span class="big">Estimated total: ' + inr(r.total) + " · " + r.band + " band · " + inr(r.perGuest) + " per guest</span><ul>";
+      r.items.forEach(function (i) {
+        if (i[1] > 0) { html += "<li>" + i[0] + ": <strong>" + inr(i[1]) + "</strong></li>"; lines.push(i[0] + ": " + inr(i[1])); }
+      });
+      html += "<li>Subtotal: <strong>" + inr(r.subtotal) + "</strong></li>";
+      lines.push("Subtotal: " + inr(r.subtotal));
+      if (gstPct > 0) { html += "<li>GST (" + gstPct + "%): <strong>" + inr(r.gst) + "</strong></li>"; lines.push("GST (" + gstPct + "%): " + inr(r.gst)); }
+      html += "</ul>";
+      lines.push("Estimated total: " + inr(r.total) + " (" + r.band + " band, " + inr(r.perGuest) + " per guest, " + guests + " guests)");
+      var text = lines.join("\n");
+      html += '<button type="button" class="btn btn-gold small" id="copyCost">Copy estimate</button>' +
+        contactButtons(text, "Banquetwala — function cost estimate") +
+        '<br><span class="muted">Illustrative only — confirm inclusions, taxes and minimum-guarantee guests with the venue in writing.</span>';
+      box.innerHTML = html;
+      box.classList.add("show");
+      document.getElementById("copyCost").addEventListener("click", function (ev) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            function () { ev.target.textContent = "Copied ✓"; },
+            function () { ev.target.textContent = "Copy failed — note the figures above"; });
+        }
+      });
+    });
+  }
+
+  // ---- Empty-date offer intake ----
+  intakeForm("emptyDateForm", "emptyDateResult", "Banquetwala — empty-date offer", [
+    ["edHall", "Hall name", true],
+    ["edCity", "City/area", true],
+    ["edDates", "Empty date(s)", true],
+    ["edCapacity", "Capacity", true, " guests"],
+    ["edOffer", "Offer price", true],
+    ["edMinGuests", "Minimum guests", false],
+    ["edValid", "Offer valid till", false],
+    ["edConfidentiality", "Hall name visibility", true],
+    ["edName", "Name", true],
+    ["edPhone", "Mobile", true],
+    ["edNotes", "Included/terms", false]
+  ]);
+
+  // ---- Venue detail modal (Explore) ----
+  (function () {
+    var grid = document.getElementById("venueGrid");
+    if (!grid) return;
+    var cards = Array.prototype.slice.call(grid.querySelectorAll(".venue-card"));
+    var modal = document.createElement("div");
+    modal.className = "modal"; modal.id = "venueModal"; modal.hidden = true;
+    modal.innerHTML = '<div class="modal-backdrop" data-vclose></div>' +
+      '<div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="venueModalTitle">' +
+      '<button type="button" class="modal-close" id="venueModalClose" aria-label="Close venue details">×</button>' +
+      '<div id="venueModalBody"></div></div>';
+    document.body.appendChild(modal);
+    var body = modal.querySelector("#venueModalBody");
+    var lastFocus = null;
+    function esc(t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function facts(card) {
+      var h = card.querySelector("h3"), pr = card.querySelector(".price-line");
+      var areaP = pr ? pr.nextElementSibling : null;
+      var lis = Array.prototype.slice.call(card.querySelectorAll("li")).map(function (li) { return li.textContent.trim(); });
+      var src = card.querySelector(".source a");
+      var srcP = card.querySelector(".source");
+      var enquire = card.querySelector('a[href^="book-a-hall.html"]');
+      return { name: h ? h.textContent.trim() : "", price: pr ? pr.textContent.trim() : "Price on request",
+        priceNum: card.dataset.price === "" ? null : parseFloat(card.dataset.price),
+        area: areaP ? areaP.textContent.trim() : "", city: card.dataset.city, type: card.dataset.type,
+        mincap: card.dataset.mincap, maxcap: card.dataset.maxcap, lis: lis,
+        sourceName: srcP ? srcP.textContent.replace(/\s*—.*$/, "").replace(/^Source:\s*/, "").trim() : "",
+        sourceUrl: src ? src.href : "", enquireHref: enquire ? enquire.getAttribute("href") : "book-a-hall.html",
+        card: card };
+    }
+    function shortlistItem(f) {
+      var rooms = "";
+      f.lis.forEach(function (li) { if (/rooms/i.test(li)) rooms = li; });
+      return { kind: "venue", name: f.name, city: f.city, price: f.price,
+               priceNum: f.card.dataset.price || "", capacity: f.mincap + "–" + f.maxcap + " guests",
+               rooms: rooms, cat: f.type };
+    }
+    function isShortlisted(f) {
+      try {
+        var list = JSON.parse(localStorage.getItem("banquetwalaShortlist")) || [];
+        return list.some(function (x) { return x.kind === "venue" && x.name === f.name && x.city === f.city; });
+      } catch (e) { return false; }
+    }
+    function openVenue(card, trigger) {
+      var f = facts(card);
+      lastFocus = trigger || document.activeElement;
+      var roomsKnown = f.lis.some(function (li) { return /rooms/i.test(li); });
+      var similar = cards.filter(function (c) { return c !== card; }).map(facts).filter(function (o) {
+        return o.city === f.city || (f.priceNum !== null && o.priceNum !== null && Math.abs(o.priceNum - f.priceNum) <= 500);
+      }).slice(0, 3);
+      body.innerHTML =
+        '<span class="tag">Discovery listing</span>' +
+        '<h2 id="venueModalTitle">' + esc(f.name) + "</h2>" +
+        '<p class="price-line">' + esc(f.price) + "</p>" +
+        "<p><strong>" + esc(f.area) + "</strong> · " + esc(f.city) + " · " + esc(f.type) + "</p><ul>" +
+        "<li>Capacity: " + esc(f.mincap) + "–" + esc(f.maxcap) + " guests</li>" +
+        f.lis.map(function (li) { return "<li>" + esc(li) + "</li>"; }).join("") +
+        (roomsKnown ? "" : "<li>Rooms: confirm with venue</li>") +
+        "<li>Food, decor, parking, generator and other amenities: confirm with venue</li>" +
+        "<li>Availability for your date: confirm with venue</li></ul>" +
+        '<p class="checked">Checked 2 Jan 2027. Factual summary from a public source' +
+        (f.sourceName ? " (" + esc(f.sourceName) + ")" : "") +
+        (f.sourceUrl ? ' — <a href="' + esc(f.sourceUrl) + '" target="_blank" rel="noopener noreferrer">view at source</a>' : "") +
+        ". Prices indicative/starting; booking is confirmed only after the venue confirms your date and final quote. Not a Banquetwala mandate.</p>" +
+        '<p><a class="btn btn-gold" href="' + esc(f.enquireHref) + '">Enquire to book</a> ' +
+        '<button type="button" class="btn btn-ghost" id="venueModalShortlist" aria-pressed="' + String(isShortlisted(f)) + '">' +
+        (isShortlisted(f) ? "★ Shortlisted" : "☆ Shortlist") + "</button> " +
+        '<a class="btn btn-ghost" href="cost-calculator.html">Estimate full cost</a></p>' +
+        (similar.length ? "<h3>Similar venues</h3><ul>" + similar.map(function (o) {
+          return "<li><strong>" + esc(o.name) + "</strong> (" + esc(o.city) + ") — " + esc(o.price) +
+            ' <button type="button" class="chip" data-similar="' + esc(o.name) + '">View</button></li>';
+        }).join("") + "</ul>" : "");
+      modal.hidden = false;
+      modal.querySelector("#venueModalClose").focus();
+      body.querySelector("#venueModalShortlist").addEventListener("click", function (ev) {
+        var item = shortlistItem(f), list = [];
+        try { list = JSON.parse(localStorage.getItem("banquetwalaShortlist")) || []; } catch (e) {}
+        if (isShortlisted(f)) {
+          list = list.filter(function (x) { return !(x.kind === "venue" && x.name === f.name && x.city === f.city); });
+        } else { list.push(item); }
+        try { localStorage.setItem("banquetwalaShortlist", JSON.stringify(list)); } catch (e) {}
+        var on = isShortlisted(f);
+        ev.target.textContent = on ? "★ Shortlisted" : "☆ Shortlist";
+        ev.target.setAttribute("aria-pressed", String(on));
+        if (window.__bwRenderShortlist) window.__bwRenderShortlist();
+      });
+      body.querySelectorAll("[data-similar]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var target = cards.filter(function (c) { return facts(c).name === btn.dataset.similar; })[0];
+          if (target) openVenue(target, btn);
+        });
+      });
+    }
+    function closeVenue() {
+      modal.hidden = true;
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    cards.forEach(function (card) {
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "btn btn-ghost small venue-detail-btn";
+      btn.textContent = "View details";
+      var h = card.querySelector("h3");
+      btn.setAttribute("aria-label", "View details for " + (h ? h.textContent.trim() : "venue"));
+      btn.addEventListener("click", function () { openVenue(card, btn); });
+      var lastP = card.querySelector("p:last-of-type");
+      if (lastP) { lastP.appendChild(document.createTextNode(" ")); lastP.appendChild(btn); }
+    });
+    modal.querySelector("#venueModalClose").addEventListener("click", closeVenue);
+    modal.querySelector("[data-vclose]").addEventListener("click", closeVenue);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !modal.hidden) closeVenue();
+    });
   })();
 
 })();
