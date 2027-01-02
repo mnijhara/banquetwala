@@ -1,18 +1,18 @@
-// Banquetwala service worker — v22 (post-launch, banquetwala.online)
+// Banquetwala service worker — v24 (post-launch, banquetwala.online)
 // Versioned cache: bump CACHE_VERSION on every release that changes
 // styles.css / app.js / search-index.js / icons, otherwise returning
 // visitors keep the old static assets until the cache expires.
 // HTML is network-first, so page/content edits show immediately when
 // online; the cache is only an offline fallback.
-var CACHE_VERSION = "v23";
+var CACHE_VERSION = "v24";
 var STATIC_CACHE = "banquetwala-static-" + CACHE_VERSION;
 var PAGE_CACHE = "banquetwala-pages-" + CACHE_VERSION;
 var PRECACHE = [
   "./",
   "index.html",
   "offline.html",
-  "styles.css?v=23",
-  "app.js?v=23",
+  "styles.css?v=24",
+  "app.js?v=24",
   "icon.svg",
   "manifest.webmanifest"
 ];

@@ -39,7 +39,7 @@ ErrorDocument 404 /404.html
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
   # v22: CSS/JS always revalidate so redesigns never serve stale styles
-  # (asset URLs are also versioned ?v=23 in HTML; bump both together)
+  # (asset URLs are also versioned ?v=24 in HTML; bump both together)
   <FilesMatch "\.(css|js)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>

@@ -212,8 +212,8 @@ var CONFIG = {
       marketGrid.querySelectorAll(".market-card").forEach(function (card) {
         var budget = card.dataset.budget === "" ? null : parseFloat(card.dataset.budget);
         var show = (mType === "all" || card.dataset.type === mType) &&
-          (mCity.value === "all" || card.dataset.city === mCity.value) &&
-          (mBudget.value === "all" || (budget !== null && budget <= parseFloat(mBudget.value)));
+          (!mCity || mCity.value === "all" || card.dataset.city === mCity.value) &&
+          (!mBudget || mBudget.value === "all" || (budget !== null && budget <= parseFloat(mBudget.value)));
         if (show) matched.push(card);
         card.hidden = true;
       });
@@ -280,24 +280,24 @@ var CONFIG = {
     }
     function renderVenues(reset) {
       if (reset !== false) { venueLimit = VENUE_PAGE; multiCities = null; }
-      var q = vSearch.value.trim().toLowerCase();
+      var q = vSearch ? vSearch.value.trim().toLowerCase() : "";
       var visible = venueCards.filter(function (card) {
         var price = card.dataset.price === "" ? null : parseFloat(card.dataset.price);
-        var guests = vGuests.value === "all" ? null : parseFloat(vGuests.value);
-        return (!q || card.dataset.search.indexOf(q) !== -1) &&
-          (vCity.value === "all" || card.dataset.city === vCity.value) &&
-          (vType.value === "all" || card.dataset.type === vType.value) &&
+        var guests = (!vGuests || vGuests.value === "all") ? null : parseFloat(vGuests.value);
+        return (!q || (card.dataset.search || "").indexOf(q) !== -1) &&
+          (!vCity || vCity.value === "all" || card.dataset.city === vCity.value) &&
+          (!vType || vType.value === "all" || card.dataset.type === vType.value) &&
           (guests === null || (parseFloat(card.dataset.mincap) <= guests && guests <= parseFloat(card.dataset.maxcap))) &&
-          (vBudget.value === "all" || (price !== null && price <= parseFloat(vBudget.value)));
+          (!vBudget || vBudget.value === "all" || (price !== null && price <= parseFloat(vBudget.value)));
       });
       var sorted = visible.slice();
-      if (vSort.value === "priceAsc" || vSort.value === "priceDesc") {
+      if (vSort && vSort.value === "priceAsc" || vSort.value === "priceDesc") {
         sorted.sort(function (a, b) {
           var pa = a.dataset.price === "" ? Infinity : parseFloat(a.dataset.price);
           var pb = b.dataset.price === "" ? Infinity : parseFloat(b.dataset.price);
           return vSort.value === "priceAsc" ? pa - pb : (pb === Infinity ? -1 : pa === Infinity ? 1 : pb - pa);
         });
-      } else if (vSort.value === "capacityDesc") {
+      } else if (vSort && vSort.value === "capacityDesc") {
         sorted.sort(function (a, b) { return parseFloat(b.dataset.maxcap) - parseFloat(a.dataset.maxcap); });
       }
       applyVenueBatch(sorted, "");
@@ -343,15 +343,15 @@ var CONFIG = {
     var serviceLimit = SERVICE_PAGE;
     function renderServices(reset) {
       if (reset !== false) serviceLimit = SERVICE_PAGE;
-      var q = sSearch.value.trim().toLowerCase();
+      var q = sSearch ? sSearch.value.trim().toLowerCase() : "";
       var matched = [];
       serviceGrid.querySelectorAll(".service-card").forEach(function (card) {
         var price = card.dataset.price === "" ? null : parseFloat(card.dataset.price);
-        var cats = card.dataset.cat.split(" ");
+        var cats = (card.dataset.cat || "").split(" ");
         var show = (sType === "all" || cats.indexOf(sType) !== -1) &&
-          (!q || card.dataset.search.indexOf(q) !== -1) &&
-          (sCity.value === "all" || card.dataset.city === sCity.value) &&
-          (sBudget.value === "all" || (price !== null && price <= parseFloat(sBudget.value)));
+          (!q || (card.dataset.search || "").indexOf(q) !== -1) &&
+          (!sCity || sCity.value === "all" || card.dataset.city === sCity.value) &&
+          (!sBudget || sBudget.value === "all" || (price !== null && price <= parseFloat(sBudget.value)));
         if (show) matched.push(card);
         card.hidden = true;
       });
@@ -449,13 +449,13 @@ var CONFIG = {
       };
       var rev = num("rev");            // ₹ lakh / year
       var margin = num("margin");      // %
-      var owned = document.getElementById("ownership").value === "owned";
+      var ownEl = document.getElementById("ownership"); var owned = !!ownEl && ownEl.value === "owned";
       var leaseYears = num("leaseYears");
       var capacity = num("valCapacity");
       var tierEl = document.getElementById("cityTier");
       var tier = tierEl ? tierEl.value : "tier1";
       var ebitda = rev * margin / 100; // ₹ lakh / year
-      var box = document.getElementById("valuationResult");
+      var box = document.getElementById("valuationResult"); if (!box) return;
 
       if (ebitda <= 0) {
         box.innerHTML = "<strong>Enter annual revenue and profit margin</strong> to see an indicative business value.";
@@ -508,7 +508,7 @@ var CONFIG = {
         v("notes") ? "Details: " + v("notes") : ""
       ].filter(Boolean);
       var text = lines.join("\n");
-      var box = document.getElementById("enquiryResult");
+      var box = document.getElementById("enquiryResult"); if (!box) return;
       box.innerHTML = "<strong>Your enquiry is ready.</strong> " +
         readyIntro("Copy it and send it to us on WhatsApp/email once our contact details are published here — founding enquiries are handled personally and kept confidential.",
                    "Send it to us using a button below, or copy it — founding enquiries are handled personally and kept confidential.") +
@@ -538,6 +538,7 @@ var CONFIG = {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var box = document.getElementById(resultId);
+      if (!box) return;
       var missing = [];
       var lines = [heading];
       fields.forEach(function (f) {
@@ -733,7 +734,7 @@ var CONFIG = {
       var years = Math.round(num("roiYears"));
       var escalation = num("roiEscalation") || 0;
       var resale = num("roiResale") || 0;
-      var box = document.getElementById("roiResult");
+      var box = document.getElementById("roiResult"); if (!box) return;
       if (!(price > 0) || !(profit >= 0) || !(rent >= 0) || !(years >= 1)) {
         box.innerHTML = "<strong>Please enter</strong> a purchase price above zero, expected profit, rent alternative and years (1 or more).";
         box.classList.add("show");
@@ -777,7 +778,7 @@ var CONFIG = {
     function render() {
       var list = load(KEY);
       document.querySelectorAll(".shortlist-btn").forEach(function (b) {
-        var item = JSON.parse(b.dataset.item);
+        var item; try { item = JSON.parse(b.dataset.item); } catch (e) { return; }
         var on = inList(list, item);
         b.textContent = on ? "★ Shortlisted" : "☆ Shortlist";
         b.setAttribute("aria-pressed", String(on));
@@ -907,13 +908,13 @@ var CONFIG = {
       };
       var guests = Math.round(num("ccGuests"));
       var plate = num("ccPlate");
-      var box = document.getElementById("costResult");
+      var box = document.getElementById("costResult"); if (!box) return;
       if (!(guests >= 1) || !(plate >= 0)) {
         box.innerHTML = "<strong>Please enter</strong> guests (1 or more) and price per plate.";
         box.classList.add("show");
         return;
       }
-      var gstPct = parseFloat(document.getElementById("ccGst").value) || 0;
+      var gstEl = document.getElementById("ccGst"); var gstPct = gstEl ? (parseFloat(gstEl.value) || 0) : 0;
       var r = costCalc(guests, plate, num("ccDecor") || 0, num("ccPhoto") || 0, num("ccDj") || 0,
                        num("ccMakeup") || 0, num("ccMehendi") || 0, num("ccMisc") || 0, gstPct);
       var inr = function (x) { return "₹" + Math.round(x).toLocaleString("en-IN"); };
@@ -1073,35 +1074,6 @@ var CONFIG = {
   })();
 
 
-  // Site search (search.html + search-index.js, runs on-device)
-  (function () {
-    var input = document.getElementById("siteSearch");
-    var grid = document.getElementById("searchResults");
-    var count = document.getElementById("searchCount");
-    if (!input || !grid || !window.BW_SEARCH_INDEX) return;
-    function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-    function render(q) {
-      q = (q || "").trim().toLowerCase();
-      var terms = q.split(/\s+/).filter(Boolean);
-      var hits = window.BW_SEARCH_INDEX.filter(function (item) {
-        if (!terms.length) return item.featured;
-        var hay = (item.title + " " + item.kind + " " + item.text).toLowerCase();
-        return terms.every(function (t) { return hay.indexOf(t) !== -1; });
-      }).slice(0, 60);
-      count.textContent = terms.length
-        ? hits.length + " result" + (hits.length === 1 ? "" : "s") + " for \u201C" + q + "\u201D"
-        : "Popular pages — start typing to search " + window.BW_SEARCH_INDEX.length + " pages, venues, services and listings.";
-      grid.innerHTML = hits.length ? hits.map(function (item) {
-        return '<article class="card"><span class="tag">' + esc(item.kind) + '</span><h3><a href="' + esc(item.url) + '">' + esc(item.title) + '</a></h3><p>' + esc(item.text) + '</p></article>';
-      }).join("") : '<p class="muted">No matches. Try a city (Noida), a service (caterer) or a topic (lease, GST, valuation).</p>';
-    }
-    var initial = new URLSearchParams(window.location.search).get("q") || "";
-    if (initial) input.value = initial;
-    render(initial);
-    input.addEventListener("input", function () { render(input.value); });
-  })();
-
-
   // ---- v12 lead magnets ----
   intakeForm("valuationReportForm", "valuationReportResult", "Banquetwala — free valuation report request", [
     ["vrCity", "City/area", true], ["vrCapacity", "Capacity", true, " guests"],
@@ -1125,9 +1097,9 @@ var CONFIG = {
       e.preventDefault();
       var num = function (id) { var el = document.getElementById(id); return el ? parseFloat(el.value) : NaN; };
       var invites = num("geInvites"), per = num("gePerInvite");
-      var turnout = parseFloat(document.getElementById("geTurnout").value) || 0.75;
+      var turnEl = document.getElementById("geTurnout"); var turnout = (turnEl && parseFloat(turnEl.value)) || 0.75;
       var buffer = num("geBuffer"); if (!(buffer >= 0)) buffer = 0;
-      var box = document.getElementById("guestResult");
+      var box = document.getElementById("guestResult"); if (!box) return;
       if (!(invites > 0) || !(per > 0)) {
         box.innerHTML = "<strong>Please enter</strong> invitations sent and average people per invitation.";
         box.classList.add("show"); return;
@@ -1153,7 +1125,7 @@ var CONFIG = {
       e.preventDefault();
       var v = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; };
       var picked = Array.prototype.slice.call(document.querySelectorAll(".menu-check:checked")).map(function (c) { return c.value; });
-      var box = document.getElementById("menuResult");
+      var box = document.getElementById("menuResult"); if (!box) return;
       if (!picked.length) {
         box.innerHTML = "<strong>Tick at least one menu section</strong> above to build your brief.";
         box.classList.add("show"); return;
@@ -1220,7 +1192,7 @@ var CONFIG = {
       if (left.length) { lines.push("Remaining:"); left.forEach(function (c) { lines.push("- [" + c.dataset.phase + "] " + c.value); }); }
       else lines.push("All tasks done.");
       var text = lines.join("\n");
-      var box = document.getElementById("weddingCheckResult");
+      var box = document.getElementById("weddingCheckResult"); if (!box) return;
       box.innerHTML = "<strong>Your checklist status is ready.</strong> Copy it to share with family." +
         "<pre></pre>" + '<button type="button" class="btn btn-gold small" id="copyWeddingCheck">Copy checklist</button>' +
         contactButtons(text, "Banquetwala wedding checklist");
@@ -1497,6 +1469,58 @@ var CONFIG = {
 })();
 
 // Service worker (v20, post-launch): offline fallback + fast static assets.
+
+// Site search — INDEPENDENT of the main IIFE above (v24 fix: Mitesh reported
+// search not working; previously any error earlier in the one big IIFE, or a
+// stale/missing search-index.js from cache, silently killed search).
+// Binds immediately, loads the index itself if it is missing/late, and
+// shows a visible loading/error state instead of a dead box.
+(function () {
+  "use strict";
+  var input = document.getElementById("siteSearch");
+  var grid = document.getElementById("searchResults");
+  var count = document.getElementById("searchCount");
+  if (!input || !grid) return;
+  var form = document.getElementById("siteSearchForm");
+  if (form) form.addEventListener("submit", function (e) { e.preventDefault(); render(input.value); });
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function index() { return (window.BW_SEARCH_INDEX && window.BW_SEARCH_INDEX.length) ? window.BW_SEARCH_INDEX : null; }
+  function render(q) {
+    var idx = index();
+    if (!idx) { if (count) count.textContent = "Loading search…"; return; }
+    q = (q || "").trim().toLowerCase();
+    var terms = q.split(/\s+/).filter(Boolean);
+    var hits = idx.filter(function (item) {
+      if (!terms.length) return item.featured;
+      var hay = (item.title + " " + item.kind + " " + item.text).toLowerCase();
+      return terms.every(function (t) { return hay.indexOf(t) !== -1; });
+    }).slice(0, 60);
+    if (count) count.textContent = terms.length
+      ? hits.length + " result" + (hits.length === 1 ? "" : "s") + " for \u201C" + q + "\u201D"
+      : "Popular pages — start typing to search " + idx.length + " pages, venues, services and listings.";
+    grid.innerHTML = hits.length ? hits.map(function (item) {
+      return '<article class="card"><span class="tag">' + esc(item.kind) + '</span><h3><a href="' + esc(item.url) + '">' + esc(item.title) + '</a></h3><p>' + esc(item.text) + '</p></article>';
+    }).join("") : '<p class="muted">No matches. Try a city (Noida), a service (caterer) or a topic (lease, GST, valuation).</p>';
+  }
+  var initial = "";
+  try { initial = new URLSearchParams(window.location.search).get("q") || ""; } catch (e) {}
+  if (initial) input.value = initial;
+  input.addEventListener("input", function () { render(input.value); });
+  if (index()) { render(initial); return; }
+  render(initial);
+  var tries = 0;
+  (function loadIndex() {
+    var s = document.createElement("script");
+    s.src = "search-index.js?v=24";
+    s.onload = function () { render(input.value); };
+    s.onerror = function () {
+      if (++tries < 2) { setTimeout(loadIndex, 800); return; }
+      if (count) count.textContent = "Search could not load. Check your connection and refresh, or browse Explore / Services / Guides from the menu.";
+    };
+    document.head.appendChild(s);
+  })();
+})();
+
 // Guarded: only on https (or localhost) and only where supported, so
 // file:// previews and older browsers are unaffected. Bump
 // CACHE_VERSION in sw.js whenever static assets change.

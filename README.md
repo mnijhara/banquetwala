@@ -2,7 +2,7 @@
 
 India's banquet hall marketplace — buy, sell, lease or partner in banquet halls,
 marriage halls, lawns and wedding venues, plus a one-stop marketplace for halls:
-customers, staff, vendors and supplies. Tagline: *Hall book karo, chalao, khareedo ya becho.*
+customers, staff, vendors and supplies. Tagline: *Banquet ka pura bazaar, ek hi jagah.*
 
 ## Why this exists
 
@@ -142,7 +142,7 @@ WhatsApp/email is supplied.
   sections (audience router, 4 deal types, how-it-works, Hindi block,
   sample listings grid, marketplace layers, pricing, guides/cities,
   partners/trust, enquiry form, owner FAQ, function CTA), 17-link nav.
-  After — full-marketplace hero ("Hall book karo, chalao, khareedo ya becho —
+  After — full-marketplace hero ("Banquet ka pura bazaar, ek hi jagah —
   chalao, khareedo, becho"), site search box, live counts, 8 category
   tiles (Explore & book 258 venues · Services 119 · Buy/Sell/Lease 53 ·
   Staff · Vendors · Equipment · Empty-date offers · Membership), then
@@ -670,6 +670,37 @@ Test on the live site after pushing: submit one form and tap each button.
   34), search index 674, sitemap 169 (offline.html + 404 excluded).
 - Cache-bust ?v=23 and SW CACHE_VERSION v23 bumped together.
 - 182 files, 171 HTML pages (169 indexable + 404 + offline).
+
+## v24 (locked headline + search fix + customer/mobile audit)
+
+- Headline locked by Mitesh: hero H1 "Banquet ka pura bazaar, ek hi
+  jagah." site-wide tagline; plain-English subline.
+- Customer audit found a major pre-existing bug: stray </div> closed
+  the card grids early on Explore (only 21/308 cards inside), Services
+  (26/134) and Market (53/75), so filters/batch/detail applied only to
+  the first batch and every other card always showed. Grids fixed;
+  now 36 shown per batch on all three.
+- Search fix: site search moved out of the one big app.js IIFE into an
+  independent block that binds immediately, loads search-index.js itself
+  if missing/late (stale cache), and shows loading/error states instead
+  of a dead box. Search input wrapped in a form (Enter works) +
+  noscript fallback. Null guards added across filters/forms.
+- Mobile compact redesign (<=820px, tighter <=480px): body 15.5/15px,
+  hero H1 1.6/1.5rem, sub 0.95rem clamped, hero secondary buttons
+  hidden, section padding reduced, filters 2-column compact grid,
+  cards compact (title 1.05rem, price 1.1rem, body 0.9rem), disclaimer
+  notices collapsed into tap-to-open details on Explore/Services/
+  Market, sticky mobile CTA smaller and hidden on listing pages,
+  overflow-x hidden, tables scroll in wrapper, tap targets >=44px.
+- Venues +8 (308 total, 77 cities): Gorakhpur, Ayodhya, Bulandshahr,
+  Hapur, Raebareli, Mirzapur, Unnao, Jaunpur + 8 city landings.
+  Market +4 (75 total): Dhir Khera lease, Bareilly sale, Hyderabad
+  Nagole sale/lease, Patiala lease — third-party, flags on cards.
+- Regenerated ItemList JSON-LD (308/134/75), benchmarks (279 priced
+  cards, 76 cities, Delhi NCR aggregate 34, median Rs2,000), search
+  index 694, sitemap 177 (404 + offline excluded).
+- Cache-bust ?v=24 and SW CACHE_VERSION v24 bumped together.
+- 190 files, 179 HTML pages (177 indexable + 404 + offline).
 
 ## Hosting
 
