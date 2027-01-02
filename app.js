@@ -1124,4 +1124,61 @@ var CONFIG = {
     });
   }
 
+
+  // ---- v13 vendor/staff join ----
+  intakeForm("vendorJoinForm", "vendorJoinResult", "Banquetwala — vendor join", [
+    ["vjType","Business type",true],["vjBusiness","Business name",true],["vjCity","City/service area",true],
+    ["vjYears","Years in business",false],["vjPlan","Plan interest",true],["vjSize","Typical function size",false],
+    ["vjRates","Rate range (starting)",false],["vjName","Name",true],["vjPhone","Mobile",true],["vjNotes","Services/details",false]
+  ]);
+  intakeForm("staffJoinForm", "staffJoinResult", "Banquetwala — staff join", [
+    ["sjRole","I am",true],["sjCategory","Staff category",true],["sjCity","City/area",true],
+    ["sjType","Availability",true],["sjCount","Headcount",false],["sjExperience","Experience",false],
+    ["sjRate","Expected shift rate",false],["sjName","Name",true],["sjPhone","Mobile",true],["sjNotes","Details",false]
+  ]);
+
+  // ---- Wedding checklist timeline (progress saved on device) ----
+  (function () {
+    var checks = Array.prototype.slice.call(document.querySelectorAll(".wedding-check"));
+    if (!checks.length) return;
+    var KEY = "banquetwalaWeddingChecklist";
+    var saved = [];
+    try { saved = JSON.parse(window.localStorage.getItem(KEY) || "[]"); } catch (e) { saved = []; }
+    checks.forEach(function (c) { if (saved.indexOf(c.value) !== -1) c.checked = true; });
+    var progress = document.getElementById("weddingProgress");
+    function render() {
+      var done = checks.filter(function (c) { return c.checked; });
+      if (progress) progress.innerHTML = "<strong>" + done.length + " of " + checks.length + " done.</strong>" +
+        (done.length === checks.length ? " All set — enjoy the day." : " Keep going, phase by phase.");
+      try { window.localStorage.setItem(KEY, JSON.stringify(done.map(function (c) { return c.value; }))); } catch (e) {}
+    }
+    checks.forEach(function (c) { c.addEventListener("change", render); });
+    render();
+    var form = document.getElementById("weddingCheckForm");
+    if (form) form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; };
+      var done = checks.filter(function (c) { return c.checked; });
+      var left = checks.filter(function (c) { return !c.checked; });
+      var lines = ["Banquetwala — my wedding checklist" + (v("wcName") ? " (" + v("wcName") + ")" : "")];
+      if (v("wcDate")) lines.push("Wedding date: " + v("wcDate"));
+      lines.push("Done: " + done.length + " of " + checks.length);
+      if (left.length) { lines.push("Remaining:"); left.forEach(function (c) { lines.push("- [" + c.dataset.phase + "] " + c.value); }); }
+      else lines.push("All tasks done.");
+      var text = lines.join("\n");
+      var box = document.getElementById("weddingCheckResult");
+      box.innerHTML = "<strong>Your checklist status is ready.</strong> Copy it to share with family." +
+        "<pre></pre>" + '<button type="button" class="btn btn-gold small" id="copyWeddingCheck">Copy checklist</button>' +
+        contactButtons(text, "Banquetwala wedding checklist");
+      box.querySelector("pre").textContent = text;
+      box.classList.add("show");
+      document.getElementById("copyWeddingCheck").addEventListener("click", function (ev) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { ev.target.textContent = "Copied ✓"; },
+            function () { ev.target.textContent = "Select the text above to copy"; });
+        } else { ev.target.textContent = "Select the text above to copy"; }
+      });
+    });
+  })();
+
 })();
