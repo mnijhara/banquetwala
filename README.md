@@ -2,7 +2,7 @@
 
 India's banquet hall marketplace — buy, sell, lease or partner in banquet halls,
 marriage halls, lawns and wedding venues, plus a one-stop marketplace for halls:
-customers, staff, vendors and supplies. Tagline: *Banquet halls ka apna wala.*
+customers, staff, vendors and supplies. Tagline: *Hall book karo, chalao, khareedo ya becho.*
 
 ## Why this exists
 
@@ -142,7 +142,7 @@ WhatsApp/email is supplied.
   sections (audience router, 4 deal types, how-it-works, Hindi block,
   sample listings grid, marketplace layers, pricing, guides/cities,
   partners/trust, enquiry form, owner FAQ, function CTA), 17-link nav.
-  After — full-marketplace hero ("Banquet halls ka apna wala — book karo,
+  After — full-marketplace hero ("Hall book karo, chalao, khareedo ya becho —
   chalao, khareedo, becho"), site search box, live counts, 8 category
   tiles (Explore & book 258 venues · Services 119 · Buy/Sell/Lease 53 ·
   Staff · Vendors · Equipment · Empty-date offers · Membership), then
@@ -645,6 +645,31 @@ Test on the live site after pushing: submit one form and tap each button.
   65), benchmarks (263 priced cards, 65 cities, Delhi NCR aggregate
   34), search index 641, sitemap 163 (offline.html + 404 excluded).
 - 176 files, 165 HTML pages (163 indexable + 404 + offline).
+
+## v23 (clear tagline + UP depth + valet + market)
+
+- Tagline replaced site-wide at Mitesh's direction (old line removed
+  everywhere incl. hero, footer, meta/og alt, pitch, Hindi pages):
+  hero H1 "Hall book karo, chalao, khareedo ya becho." with eyebrow
+  "India's banquet hall marketplace" and plain-English subline for
+  families, owners, staff and vendors. Footer: "book a hall, run a
+  hall, buy or sell a hall."
+- Alternate candidates verified and added: Etawah Shri Krishna Utsav
+  Garden, Shakti Dham; Firozabad SRS Memories Forever, Sangam
+  Marriage Home; Rampur Rang Mahal, Hotel Radiance Park; services
+  Riya Valet (Mumbai), WeePark, ChaabiGo — all source-linked,
+  conflicts flagged on cards.
+- Venues +18 total (300 total, 69 cities): alternates above plus
+  Hardoi, Sitapur, Lakhimpur, Bahraich (3 each) + 4 city landings.
+  Services 134 total. Market +6 (71 total): Bhopal sale, Hajipur
+  stake, Vasanthapuram stake, Dhuri sale, Tumakuru sale,
+  Shahjahanpur sale — third-party, flags on cards.
+- Guides: wedding hashtag & social media; wedding return gifts.
+- Regenerated ItemList JSON-LD (Explore 300 / Services 134 / Market
+  71), benchmarks (272 priced cards, 69 cities, Delhi NCR aggregate
+  34), search index 674, sitemap 169 (offline.html + 404 excluded).
+- Cache-bust ?v=23 and SW CACHE_VERSION v23 bumped together.
+- 182 files, 171 HTML pages (169 indexable + 404 + offline).
 
 ## Hosting
 
