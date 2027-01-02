@@ -1,4 +1,4 @@
-// Banquetwala v6 — static site, no backend, no external requests.
+// Banquetwala v7 — static site, no backend, no external requests.
 // Sample listings illustrate format only; real listings are confidential.
 (function () {
   "use strict";
@@ -281,7 +281,7 @@
     });
     var catParam = null;
     try { catParam = new URLSearchParams(window.location.search).get("cat"); } catch (e) { catParam = null; }
-    if (catParam && ["caterers", "decor", "photography", "dj", "staff", "equipment"].indexOf(catParam) !== -1) {
+    if (catParam && ["caterers", "decor", "photography", "dj", "staff", "equipment", "makeup", "mehendi", "rental", "valet"].indexOf(catParam) !== -1) {
       setServiceFilter(catParam);
     } else {
       renderServices();
@@ -644,4 +644,109 @@
       box.classList.add("show");
     });
   }
+
+  // ---- Shortlist, compare, recently viewed (localStorage, no backend) ----
+  (function () {
+    var KEY = "banquetwalaShortlist", RKEY = "banquetwalaRecent";
+    function load(k) { try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return []; } }
+    function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    function esc(t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function cardData(card, kind) {
+      var h = card.querySelector("h3"), pr = card.querySelector(".price-line");
+      var rooms = card.dataset.rooms || "";
+      if (!rooms) { card.querySelectorAll("li").forEach(function (li) { if (/rooms/i.test(li.textContent)) rooms = li.textContent.trim(); }); }
+      return { kind: kind, name: h ? h.textContent.trim() : "", city: card.dataset.city || "",
+        price: pr ? pr.textContent.trim() : "", priceNum: card.dataset.price || "",
+        capacity: kind === "venue" ? ((card.dataset.mincap || "") + "–" + (card.dataset.maxcap || "") + " guests") : "",
+        rooms: rooms, cat: card.dataset.cat || card.dataset.type || "" };
+    }
+    function inList(list, item) { return list.some(function (x) { return x.kind === item.kind && x.name === item.name && x.city === item.city; }); }
+    var box = document.getElementById("shortlistBox");
+    function render() {
+      var list = load(KEY);
+      document.querySelectorAll(".shortlist-btn").forEach(function (b) {
+        var item = JSON.parse(b.dataset.item);
+        var on = inList(list, item);
+        b.textContent = on ? "★ Shortlisted" : "☆ Shortlist";
+        b.setAttribute("aria-pressed", String(on));
+      });
+      if (!box) return;
+      if (!list.length) {
+        box.innerHTML = "<p class=\"muted\">Nothing shortlisted yet. Tap <strong>☆ Shortlist</strong> on any venue or service — your list is saved on this device only. Shortlist up to 3 venues to compare them side by side, then send one enquiry covering all of them.</p>" + recentHtml();
+        bindRecent(); return;
+      }
+      var venues = list.filter(function (x) { return x.kind === "venue"; }).slice(0, 3);
+      var html = "<ul class=\"shortlist-list\">" + list.map(function (x, i) {
+        return "<li><strong>" + esc(x.name) + "</strong> (" + esc(x.kind) + ", " + esc(x.city) + ") — " + esc(x.price) +
+          " <button type=\"button\" class=\"chip\" data-remove=\"" + i + "\" aria-label=\"Remove " + esc(x.name) + " from shortlist\">Remove</button></li>";
+      }).join("") + "</ul>";
+      if (venues.length > 1) {
+        html += "<h3>Compare venues (first " + venues.length + " shortlisted)</h3><div class=\"table-wrap\"><table class=\"compare-table\"><thead><tr><th scope=\"col\">Venue</th>" +
+          venues.map(function (v) { return "<th scope=\"col\">" + esc(v.name) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+          [["City", "city"], ["Capacity", "capacity"], ["Price", "price"], ["Rooms", "rooms"]].map(function (row) {
+            return "<tr><th scope=\"row\">" + row[0] + "</th>" + venues.map(function (v) { return "<td>" + esc(v[row[1]] || "On request") + "</td>"; }).join("") + "</tr>";
+          }).join("") + "</tbody></table></div><p class=\"muted small\">Prices indicative/starting as publicly stated — confirm with each venue.</p>";
+      }
+      html += "<div class=\"cta-row\"><a class=\"btn btn-gold\" href=\"book-a-hall.html?shortlist=1\">Send one enquiry for my shortlist</a>" +
+        "<button type=\"button\" class=\"btn btn-ghost\" id=\"clearShortlist\">Clear shortlist</button></div>" + recentHtml();
+      box.innerHTML = html;
+      box.querySelectorAll("[data-remove]").forEach(function (b) {
+        b.addEventListener("click", function () { var l = load(KEY); l.splice(parseInt(b.dataset.remove, 10), 1); save(KEY, l); render(); });
+      });
+      var clear = document.getElementById("clearShortlist");
+      if (clear) clear.addEventListener("click", function () { save(KEY, []); render(); });
+      bindRecent();
+    }
+    function recentHtml() {
+      var r = load(RKEY);
+      if (!r.length) return "";
+      return "<h3>Recently viewed</h3><p class=\"muted small\">" + r.slice(0, 6).map(function (x) { return esc(x.name) + " (" + esc(x.city) + ")"; }).join(" · ") +
+        " <button type=\"button\" class=\"chip\" id=\"clearRecent\">Clear</button></p>";
+    }
+    function bindRecent() {
+      var c = document.getElementById("clearRecent");
+      if (c) c.addEventListener("click", function () { save(RKEY, []); render(); });
+    }
+    [["venue", ".venue-card"], ["service", ".service-card"]].forEach(function (pair) {
+      document.querySelectorAll(pair[1]).forEach(function (card) {
+        var item = cardData(card, pair[0]);
+        var btn = document.createElement("button");
+        btn.type = "button"; btn.className = "btn btn-ghost small shortlist-btn";
+        btn.dataset.item = JSON.stringify(item);
+        btn.setAttribute("aria-label", "Shortlist " + item.name);
+        btn.addEventListener("click", function () {
+          var list = load(KEY);
+          if (inList(list, item)) list = list.filter(function (x) { return !(x.kind === item.kind && x.name === item.name && x.city === item.city); });
+          else list.push(item);
+          save(KEY, list); render();
+          if (box) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+        var lastP = card.querySelector("p:last-of-type");
+        if (lastP) lastP.appendChild(document.createTextNode(" ")), lastP.appendChild(btn);
+        card.querySelectorAll("a").forEach(function (a) {
+          a.addEventListener("click", function () {
+            var r = load(RKEY).filter(function (x) { return !(x.name === item.name && x.city === item.city); });
+            r.unshift({ name: item.name, city: item.city }); save(RKEY, r.slice(0, 10));
+          });
+        });
+      });
+    });
+    // One enquiry covering the shortlist on book-a-hall (?shortlist=1)
+    try {
+      if (new URLSearchParams(window.location.search).get("shortlist")) {
+        var list = load(KEY), notes = document.getElementById("bkNotes");
+        if (notes && list.length && !notes.value) {
+          notes.value = "My Banquetwala shortlist — please confirm availability and final quote for each:\n" +
+            list.map(function (x, i) { return (i + 1) + ". " + x.name + " (" + x.kind + ", " + x.city + ") — " + x.price + " [indicative]"; }).join("\n");
+        }
+        var notice = document.getElementById("venuePrefill");
+        if (notice && list.length) {
+          notice.innerHTML = "<strong>Enquiring for your shortlist (" + list.length + " item" + (list.length === 1 ? "" : "s") + ").</strong> Complete the form — one message will cover all of them. Availability and final quotes are confirmed by each venue/provider.";
+          notice.hidden = false;
+        }
+      }
+    } catch (e) {}
+    render();
+  })();
+
 })();

@@ -191,3 +191,12 @@ footer .muted{color:#e8d9b5}
   footer .muted{color:#333}
   a{color:#000;text-decoration:underline}
 }
+
+/* v7 shortlist / compare */
+.shortlist-btn{margin-left:.35rem}
+.shortlist-list{padding-left:1.15rem;color:#43302a}
+.shortlist-list li{margin:.45rem 0}
+.table-wrap{overflow-x:auto}
+.compare-table{border-collapse:collapse;width:100%;background:#fff}
+.compare-table th,.compare-table td{border:1px solid var(--line);padding:.6rem .75rem;text-align:left;vertical-align:top}
+.compare-table thead th{background:var(--maroon);color:#fdf6e0}
