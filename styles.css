@@ -200,3 +200,17 @@ footer .muted{color:#e8d9b5}
 .compare-table{border-collapse:collapse;width:100%;background:#fff}
 .compare-table th,.compare-table td{border:1px solid var(--line);padding:.6rem .75rem;text-align:left;vertical-align:top}
 .compare-table thead th{background:var(--maroon);color:#fdf6e0}
+
+/* v11 a11y / performance / print deep pass */
+.filter-label input,.filter-label select{font-size:1rem} /* prevents iOS focus zoom */
+a{overflow-wrap:break-word}
+.card h3 a{display:inline-flex;align-items:center;min-height:44px}
+.grid3 .card p a,.prose a,.notice a{padding:.15rem 0}
+:focus-visible{outline:3px solid var(--gold-bright);outline-offset:3px}
+@media(max-width:820px){.topbar nav a{padding:.35rem .2rem}}
+@media print{
+  .shortlist-btn,.venue-detail-btn,.mobile-cta{display:none!important}
+  .grid3,.grid4{display:block}
+  .card{margin:0 0 .6rem;border:1px solid #bbb}
+  h1{font-size:20pt} h2{font-size:14pt}
+}

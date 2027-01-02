@@ -1,4 +1,4 @@
-// Banquetwala v9 — static site, no backend, no external requests.
+// Banquetwala v11 — static site, no backend, no external requests.
 // Sample listings illustrate format only; real listings are confidential.
 // ============================================================
 // CONTACT CONFIG — EDIT ONLY THIS BLOCK when contact details are ready.
@@ -1016,6 +1016,35 @@ var CONFIG = {
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && !modal.hidden) closeVenue();
     });
+  })();
+
+
+  // Site search (search.html + search-index.js, runs on-device)
+  (function () {
+    var input = document.getElementById("siteSearch");
+    var grid = document.getElementById("searchResults");
+    var count = document.getElementById("searchCount");
+    if (!input || !grid || !window.BW_SEARCH_INDEX) return;
+    function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+    function render(q) {
+      q = (q || "").trim().toLowerCase();
+      var terms = q.split(/\s+/).filter(Boolean);
+      var hits = window.BW_SEARCH_INDEX.filter(function (item) {
+        if (!terms.length) return item.featured;
+        var hay = (item.title + " " + item.kind + " " + item.text).toLowerCase();
+        return terms.every(function (t) { return hay.indexOf(t) !== -1; });
+      }).slice(0, 60);
+      count.textContent = terms.length
+        ? hits.length + " result" + (hits.length === 1 ? "" : "s") + " for \u201C" + q + "\u201D"
+        : "Popular pages — start typing to search " + window.BW_SEARCH_INDEX.length + " pages, venues, services and listings.";
+      grid.innerHTML = hits.length ? hits.map(function (item) {
+        return '<article class="card"><span class="tag">' + esc(item.kind) + '</span><h3><a href="' + esc(item.url) + '">' + esc(item.title) + '</a></h3><p>' + esc(item.text) + '</p></article>';
+      }).join("") : '<p class="muted">No matches. Try a city (Noida), a service (caterer) or a topic (lease, GST, valuation).</p>';
+    }
+    var initial = new URLSearchParams(window.location.search).get("q") || "";
+    if (initial) input.value = initial;
+    render(initial);
+    input.addEventListener("input", function () { render(input.value); });
   })();
 
 })();
