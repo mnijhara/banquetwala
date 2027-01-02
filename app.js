@@ -385,7 +385,7 @@ var CONFIG = {
     });
     var catParam = null;
     try { catParam = new URLSearchParams(window.location.search).get("cat"); } catch (e) { catParam = null; }
-    if (catParam && ["caterers", "decor", "photography", "dj", "staff", "equipment", "makeup", "mehendi", "rental", "valet"].indexOf(catParam) !== -1) {
+    if (catParam && ["caterers", "decor", "photography", "dj", "staff", "equipment", "makeup", "mehendi", "rental", "valet", "security"].indexOf(catParam) !== -1) {
       setServiceFilter(catParam);
     } else {
       renderServices();

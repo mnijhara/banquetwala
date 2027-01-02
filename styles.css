@@ -318,3 +318,6 @@ select:focus,input:focus,textarea:focus{outline:3px solid rgba(227,181,5,.35);bo
 .trust-strip span{color:var(--muted);font-size:.95rem}
 .print-check{border:1px solid var(--line);border-radius:1rem;padding:1.2rem;background:#fff}
 @media print{.print-check{border:none;padding:0}.filters{display:none!important}}
+
+/* v22 cache-fix: trust strip 2-col on mobile, tiles already 2-col <=640px */
+@media(max-width:640px){.trust-strip{grid-template-columns:1fr 1fr;gap:.8rem}.trust-strip strong{font-size:1.05rem}.trust-strip span{font-size:.88rem}}
