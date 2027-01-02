@@ -23,7 +23,7 @@ sellers need confidentiality (staff/competitors must not find out).
 - **Commission:** customer bookings 5% (3% for Pro), vendor orders 5%,
   staff placement per function, equipment sales small commission.
 
-## Site (v20, LIVE at https://banquetwala.online, multi-page, no build step)
+## Site (v21, LIVE at https://banquetwala.online, multi-page, no build step)
 
 Static HTML/CSS/JS, system fonts only, no external requests, relative links —
 works on GitHub Pages and Hostinger as-is.
@@ -56,7 +56,7 @@ works on GitHub Pages and Hostinger as-is.
 | `vendor-join.html` / `staff-join.html` | Dedicated joining pages: vendor ₹499/₹999 + 5% routed commission explained; staff free, halls pay per-function placement; intake forms |
 | `banquet-hall-vs-hotel-vs-lawn-vs-farmhouse.html` | Venue-type comparison guide (Article JSON-LD) |
 | `destination-wedding-venues-india.html` | Udaipur/Jaipur/Goa destination guide: venue types, logistics, permissions (Article JSON-LD) |
-| `search.html` + `search-index.js` | On-device site search over pages, guides, 258 venues, 119 services, 53 market listings (581 entries); ?q= deep link |
+| `search.html` + `search-index.js` | On-device site search over pages, guides, 270 venues, 125 services, 59 market listings (611 entries); ?q= deep link |
 | `owner-pl-tracker.html` | Owner monthly P&L tracker: editable revenue/cost lines, operating profit, margin, revenue per function/guest, copy-ready summary; localStorage only |
 | `explore-chennai.html` / `-jaipur` / `-kolkata` / `-lucknow` / `-greater-noida.html` | v18 city explore landings from listed cards, deep-linking to explore.html?city=… |
 | `sangeet-planning-guide.html` / `reception-planning-guide.html` / `wedding-day-emergency-kit.html` / `vendor-payment-schedule-guide.html` | v18 wedding guides (Article+FAQ JSON-LD) |
@@ -87,17 +87,17 @@ works on GitHub Pages and Hostinger as-is.
 | `hindi.html` | Full Hinglish/Hindi (Roman script) landing page for hall owners: sell/lease/buy/partner/equipment, process, staff/vendors/customers, membership + founding offer, FAQ; linked from nav/footer/home |
 | `wedding-season-planning-for-hall-owners.html` | Owner guide: empty dates, weekday corporate events, pricing discipline, staffing/licences, cash-flow basics; auspicious dates vary by year/community (Article JSON-LD) |
 | `market-listings.html` | Market watch: 47 factual summary cards (45 individual + 2 category; v16 +10 Delhi NCR/Mumbai/Bengaluru depth) of banquet halls publicly listed on SMERGERS/IndiaBizForSale/99acres/Makaan24/Instagram, checked 2 Jan 2027, with source links and city/type/budget filters. Facts only — no copied descriptions/photos/contact numbers; clearly third-party, not Banquetwala mandates; sample listings kept separate |
-| `explore.html` | Customer venue explorer: 258 factual venue cards across 57 cities (v14 Delhi NCR depth + budget top cities; v15 +14 verified budget venues Mumbai/Bengaluru/Hyderabad/Pune) (mostly WedMeGood/Shaadiwaale) with capacity, indicative price/plate, rooms, source links; filters, search, sort, shortlist/compare; Enquire prefills book-a-hall. Discovery only — no copied photos/descriptions/reviews/phones |
+| `explore.html` | Customer venue explorer: 270 factual venue cards across 61 cities (v14 Delhi NCR depth + budget top cities; v15 +14 verified budget venues Mumbai/Bengaluru/Hyderabad/Pune) (mostly WedMeGood/Shaadiwaale) with capacity, indicative price/plate, rooms, source links; filters, search, sort, shortlist/compare; Enquire prefills book-a-hall. Discovery only — no copied photos/descriptions/reviews/phones |
 | `services.html` | Services directory: 119 factual cards (v16 +9 Mumbai/Bengaluru/Hyderabad staff agencies & caterers) — caterers, decor/planners, photography/film, staff agencies, used equipment/supplies, makeup, mehendi, DJs, tent/furniture rental, valet/parking, plus v10 dhol & band, bartenders, live counters/chaat, LED & sound rental, generator/power rental, cleaning and v12 wedding cars, ghodi/baggi, fireworks/cold pyro, paan, hookah (legal-restriction notes on cards), kids entertainment, pandit, astrology/muhurat (3 each) — indicative prices, source links, category/city/budget filters + search, ?cat= deep links; Enquire prefills form. List your service" CTA (vendors ₹499/₹999, staff free) |
 | `cost-calculator.html` | Wedding/function cost calculator: guests, price/plate, decor, photo, DJ, makeup, mehendi, misc, GST toggle → itemised estimate, per-guest cost, budget band; illustrative presets; copy-ready summary |
 | `explore-delhi-ncr.html` / `-mumbai.html` / `-bengaluru.html` / `-hyderabad.html` | City explore landing pages (SEO intro + listed-card range) deep-linking to `explore.html?city=…` (comma list supported for Delhi NCR) — single source of truth stays on explore.html |
 | `empty-date-offers.html` | Owner tool: submit off-peak empty-date offers (dates, capacity, offer price, minimum guests, confidentiality) → copy-ready message |
-| `price-per-plate-benchmarks.html` | Min/median/max starting price per plate by city computed from the 246 priced Explore cards checked 2 Jan 2027 — summary of listed cards, not market statistics |
+| `price-per-plate-benchmarks.html` | Min/median/max starting price per plate by city computed from the 255 priced Explore cards checked 2 Jan 2027 — summary of listed cards, not market statistics |
 | `questions-to-ask-before-booking-banquet-hall.html` | Booking checklist guide: inclusions, taxes, minimum guests, timings, advance/cancellation (Article JSON-LD) |
 | `banquet-hall-advance-payment-safety.html` | Advance safety guide: written confirmation, receipts, staged payments, red flags (Article JSON-LD) |
-| `manifest.webmanifest`, `icon.svg` | PWA basics: manifest (standalone, maroon theme) + SVG icon; theme-color meta on every page; consistent inline SVG favicon. v20: versioned service worker (`sw.js`, CACHE_VERSION v20) + `offline.html`; HTML network-first, static cache-first. Bump CACHE_VERSION in sw.js on every release that changes css/js/index/icons |
+| `manifest.webmanifest`, `icon.svg` | PWA basics: manifest (standalone, maroon theme) + SVG icon; theme-color meta on every page; consistent inline SVG favicon. v20: versioned service worker (`sw.js`, CACHE_VERSION v21) + `offline.html`; HTML network-first, static cache-first. Bump CACHE_VERSION in sw.js on every release that changes css/js/index/icons |
 | `.htaccess` | Hostinger/Apache: HTTPS + non-www redirect, gzip, asset cache, custom 404, security headers incl. HSTS enabled v20 after SSL verified live (escape hatch noted in file) |
-| `404.html`, `sitemap.xml`, `robots.txt` | Branded 404; sitemap lists all 151 indexable URLs; robots point at banquetwala.online |
+| `404.html`, `sitemap.xml`, `robots.txt` | Branded 404; sitemap lists all 157 indexable URLs; robots point at banquetwala.online |
 | `styles.css`, `app.js` | Deep maroon + gold design, responsive mobile nav, listings/valuation/enquiry logic with element guards per page |
 
 Sample listings are clearly labelled samples everywhere — not real halls/offers.
@@ -592,6 +592,29 @@ Test on the live site after pushing: submit one form and tap each button.
 - [ ] Visit protocol agreed with seller (timing, who attends, staff cover)
 - [ ] Token/agreement only through parties' lawyers; no informal cash handling
 - [ ] Introduction log kept (who was introduced, when, seller approval) — protects the fee
+
+## v21 (white inner pages, trust strip, UP depth)
+
+- Inner-page consistency with the white canvas design: white page heroes with
+  a light dotted canvas accent, gold underline on section headers, filter
+  panels, pill filter inputs, consistent card/form spacing and focus rings.
+- Homepage: factual trust strip (source-linked cards, no-deal-no-fee,
+  confidential by design, everything in one place) — no testimonials; featured
+  venues rotated for city diversity (Noida, Delhi, Mumbai, Bengaluru,
+  Hyderabad, Jaipur).
+- Venues +12 (270 total, 61 cities): Bijnor, Moradabad, Bareilly, Jhansi
+  (3 each, WeddingBazaar/WedMeGood/WeddingWire factual cards, conflicts
+  flagged) + 4 city landings.
+- Services +6 tent/furniture rental (125 total): Jaipur, Lucknow, Hyderabad,
+  Bengaluru, Mumbai, Pune price guide. Market +6 (59 total): Barauni stake,
+  Erode sale, Warangal stake, Varanasi hotel sale, Bhubaneswar lease,
+  Perungudi Chennai sale — third-party, flags on cards.
+- Guides: wedding insurance in India; printable venue visit checklist.
+- Regenerated ItemList JSON-LD (Explore 270 / Services 125 / Market 59),
+  benchmarks (255 priced cards, 61 cities, Delhi NCR aggregate 34),
+  search index 611, sitemap 157 (offline.html + 404 excluded).
+- Service worker CACHE_VERSION bumped to v21.
+- 170 files, 159 HTML pages (157 indexable + 404 + offline).
 
 ## Hosting
 

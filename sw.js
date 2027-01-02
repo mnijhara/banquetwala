@@ -4,7 +4,7 @@
 // visitors keep the old static assets until the cache expires.
 // HTML is network-first, so page/content edits show immediately when
 // online; the cache is only an offline fallback.
-var CACHE_VERSION = "v20";
+var CACHE_VERSION = "v21";
 var STATIC_CACHE = "banquetwala-static-" + CACHE_VERSION;
 var PAGE_CACHE = "banquetwala-pages-" + CACHE_VERSION;
 var PRECACHE = [
