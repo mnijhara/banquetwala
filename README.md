@@ -23,7 +23,7 @@ sellers need confidentiality (staff/competitors must not find out).
 - **Commission:** customer bookings 5% (3% for Pro), vendor orders 5%,
   staff placement per function, equipment sales small commission.
 
-## Site (v11, multi-page, no build step)
+## Site (v12, multi-page, no build step)
 
 Static HTML/CSS/JS, system fonts only, no external requests, relative links —
 works on GitHub Pages and Hostinger as-is.
@@ -44,7 +44,13 @@ works on GitHub Pages and Hostinger as-is.
 | `how-to-increase-banquet-hall-bookings.html` | Empty dates, enquiry conversion, pricing, partnerships, reputation (Article JSON-LD) |
 | `corporate-events-guide-for-banquet-halls.html` | Corporate formats, AV/power, GST invoicing, payment terms, repeat bookings (Article JSON-LD) |
 | `hindi-sell.html` / `hindi-book.html` | Hinglish (Roman) owner sell/lease page and customer booking guide |
-| `search.html` + `search-index.js` | On-device site search over pages, guides, 120 venues, 68 services, 29 market listings (291 entries); ?q= deep link |
+| `explore-dehradun.html` / `-meerut` / `-agra` / `-varanasi` / `-ranchi` / `-bhubaneswar` / `-mysuru` / `-madurai.html` | v12 city explore landings (4 cards each) deep-linking to explore.html?city=… |
+| `wedding-muhurat-dates-2027.html` | 96 Hindu wedding muhurat dates 2027 month-wise (Drik Panchang, New Delhi) + regional/couple variation disclaimers |
+| `guest-count-estimator.html` | Invitations × people per invitation × turnout → expected attendance, buffer, likely range |
+| `menu-planner-checklist.html` | Tick menu sections + guests/budget/preference → copy-ready menu brief |
+| `free-valuation-report.html` | Owner lead magnet: free confidential indicative valuation report request form → copy-ready message |
+| `buyer-alerts.html` | Buyer lead magnet: alert signup (city/capacity/budget/frequency) → copy-ready message |
+| `search.html` + `search-index.js` | On-device site search over pages, guides, 152 venues, 92 services, 37 market listings (368 entries); ?q= deep link |
 | `faq.html` | Full FAQ (with FAQPage JSON-LD) |
 | `privacy.html` / `terms.html` | Plain-language privacy (form runs in-browser, nothing uploaded) and terms (fees in writing, no guarantees, verify title/licences) |
 | `guides.html` | Guides + city + tools index |
@@ -68,13 +74,13 @@ works on GitHub Pages and Hostinger as-is.
 | `book-a-hall.html` | Customers layer: families/corporates booking enquiry (city, date, guests, budget per plate/total, event type, food preference) → copy-ready message; empty-date deals explained honestly, no fake availability/deals |
 | `hindi.html` | Full Hinglish/Hindi (Roman script) landing page for hall owners: sell/lease/buy/partner/equipment, process, staff/vendors/customers, membership + founding offer, FAQ; linked from nav/footer/home |
 | `wedding-season-planning-for-hall-owners.html` | Owner guide: empty dates, weekday corporate events, pricing discipline, staffing/licences, cash-flow basics; auspicious dates vary by year/community (Article JSON-LD) |
-| `market-listings.html` | Market watch: 29 factual summary cards (27 individual + 2 category) of banquet halls publicly listed on SMERGERS/IndiaBizForSale/99acres/Makaan24/Instagram, checked 2 Jan 2027, with source links and city/type/budget filters. Facts only — no copied descriptions/photos/contact numbers; clearly third-party, not Banquetwala mandates; sample listings kept separate |
-| `explore.html` | Customer venue explorer: 120 factual venue cards across 30 cities (Delhi NCR to Guwahati; v11 added Chandigarh, Ludhiana, Kanpur, Vadodara, Rajkot, Visakhapatnam, Thiruvananthapuram, Guwahati × 4) (mostly WedMeGood/Shaadiwaale) with capacity, indicative price/plate, rooms, source links; filters, search, sort, shortlist/compare; Enquire prefills book-a-hall. Discovery only — no copied photos/descriptions/reviews/phones |
-| `services.html` | Services directory: 68 factual cards — caterers, decor/planners, photography/film, staff agencies, used equipment/supplies, makeup, mehendi, DJs, tent/furniture rental, valet/parking, plus v10 dhol & band, bartenders, live counters/chaat, LED & sound rental, generator/power rental and cleaning (3 each) — indicative prices, source links, category/city/budget filters + search, ?cat= deep links; Enquire prefills form. List your service" CTA (vendors ₹499/₹999, staff free) |
+| `market-listings.html` | Market watch: 37 factual summary cards (35 individual + 2 category) of banquet halls publicly listed on SMERGERS/IndiaBizForSale/99acres/Makaan24/Instagram, checked 2 Jan 2027, with source links and city/type/budget filters. Facts only — no copied descriptions/photos/contact numbers; clearly third-party, not Banquetwala mandates; sample listings kept separate |
+| `explore.html` | Customer venue explorer: 152 factual venue cards across 38 cities (v12 added Dehradun, Meerut, Agra, Varanasi, Ranchi, Bhubaneswar, Mysuru, Madurai × 4) (mostly WedMeGood/Shaadiwaale) with capacity, indicative price/plate, rooms, source links; filters, search, sort, shortlist/compare; Enquire prefills book-a-hall. Discovery only — no copied photos/descriptions/reviews/phones |
+| `services.html` | Services directory: 92 factual cards — caterers, decor/planners, photography/film, staff agencies, used equipment/supplies, makeup, mehendi, DJs, tent/furniture rental, valet/parking, plus v10 dhol & band, bartenders, live counters/chaat, LED & sound rental, generator/power rental, cleaning and v12 wedding cars, ghodi/baggi, fireworks/cold pyro, paan, hookah (legal-restriction notes on cards), kids entertainment, pandit, astrology/muhurat (3 each) — indicative prices, source links, category/city/budget filters + search, ?cat= deep links; Enquire prefills form. List your service" CTA (vendors ₹499/₹999, staff free) |
 | `cost-calculator.html` | Wedding/function cost calculator: guests, price/plate, decor, photo, DJ, makeup, mehendi, misc, GST toggle → itemised estimate, per-guest cost, budget band; illustrative presets; copy-ready summary |
 | `explore-delhi-ncr.html` / `-mumbai.html` / `-bengaluru.html` / `-hyderabad.html` | City explore landing pages (SEO intro + listed-card range) deep-linking to `explore.html?city=…` (comma list supported for Delhi NCR) — single source of truth stays on explore.html |
 | `empty-date-offers.html` | Owner tool: submit off-peak empty-date offers (dates, capacity, offer price, minimum guests, confidentiality) → copy-ready message |
-| `price-per-plate-benchmarks.html` | Min/median/max starting price per plate by city computed from the 114 priced Explore cards checked 2 Jan 2027 — summary of listed cards, not market statistics |
+| `price-per-plate-benchmarks.html` | Min/median/max starting price per plate by city computed from the 143 priced Explore cards checked 2 Jan 2027 — summary of listed cards, not market statistics |
 | `questions-to-ask-before-booking-banquet-hall.html` | Booking checklist guide: inclusions, taxes, minimum guests, timings, advance/cancellation (Article JSON-LD) |
 | `banquet-hall-advance-payment-safety.html` | Advance safety guide: written confirmation, receipts, staged payments, red flags (Article JSON-LD) |
 | `manifest.webmanifest`, `icon.svg` | PWA basics: manifest (standalone, maroon theme) + SVG icon; theme-color meta on every page; consistent inline SVG favicon. **No service worker by design pre-launch** — avoids stale-cache serving old pages/fees before the domain and contact details are final; add one after launch with a versioned cache |
@@ -160,8 +166,8 @@ continuously from `main` after launch. v8 adds:
   so the live check above is the real test. If anything loops or 500s,
   delete/rename `.htaccess` in hPanel File Manager; the site works
   without it, just without redirects/caching.)
-- **SEO:** ItemList JSON-LD on Explore (120 venues), Services (68) and
-  Market listings (29) — names + source URLs only; BreadcrumbList JSON-LD
+- **SEO:** ItemList JSON-LD on Explore (152 venues), Services (92) and
+  Market listings (37) — names + source URLs only; BreadcrumbList JSON-LD
   on guides + 9 city pages; `hreflang` en / hi-Latn / x-default between
   home and `hindi.html`; `og:image` = `https://banquetwala.in/icon.svg`
   on every page (placeholder until a proper share image is made).

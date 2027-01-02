@@ -1047,4 +1047,81 @@ var CONFIG = {
     input.addEventListener("input", function () { render(input.value); });
   })();
 
+
+  // ---- v12 lead magnets ----
+  intakeForm("valuationReportForm", "valuationReportResult", "Banquetwala — free valuation report request", [
+    ["vrCity", "City/area", true], ["vrCapacity", "Capacity", true, " guests"],
+    ["vrOwnership", "Property", true], ["vrLeaseYears", "Lease years remaining", false, " years"],
+    ["vrRevenue", "Annual revenue range", false], ["vrLicences", "Licences status", false],
+    ["vrIntent", "Considering", true], ["vrName", "Name", true], ["vrPhone", "Mobile", true],
+    ["vrNotes", "Details", false]
+  ]);
+  intakeForm("buyerAlertForm", "buyerAlertResult", "Banquetwala — buyer alert", [
+    ["baType", "I want to", true], ["baCity", "Preferred city/areas", true],
+    ["baCapacity", "Capacity needed", true, " guests"], ["baBudget", "Budget", true],
+    ["baTimeline", "Timeline", false], ["baFunds", "Funds readiness", true],
+    ["baFrequency", "Alert frequency", false], ["baName", "Name", true],
+    ["baPhone", "Mobile", true], ["baNotes", "Must-haves", false]
+  ]);
+
+  // ---- Guest-count estimator ----
+  var guestForm = document.getElementById("guestForm");
+  if (guestForm) {
+    guestForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var num = function (id) { var el = document.getElementById(id); return el ? parseFloat(el.value) : NaN; };
+      var invites = num("geInvites"), per = num("gePerInvite");
+      var turnout = parseFloat(document.getElementById("geTurnout").value) || 0.75;
+      var buffer = num("geBuffer"); if (!(buffer >= 0)) buffer = 0;
+      var box = document.getElementById("guestResult");
+      if (!(invites > 0) || !(per > 0)) {
+        box.innerHTML = "<strong>Please enter</strong> invitations sent and average people per invitation.";
+        box.classList.add("show"); return;
+      }
+      var invited = invites * per;
+      var expected = Math.round(invited * turnout);
+      var withBuffer = Math.round(expected * (1 + buffer / 100));
+      var low = Math.round(invited * Math.max(turnout - 0.1, 0.1));
+      var high = Math.round(invited * Math.min(turnout + 0.1, 1) * (1 + buffer / 100));
+      box.innerHTML = '<span class="big">Expected attendance: about ' + expected.toLocaleString("en-IN") +
+        ' guests</span><br>Invited people: ' + Math.round(invited).toLocaleString("en-IN") +
+        ' · with ' + buffer + '% walk-in buffer: <strong>' + withBuffer.toLocaleString("en-IN") + '</strong>' +
+        ' · likely range ' + low.toLocaleString("en-IN") + '–' + high.toLocaleString("en-IN") + '.' +
+        '<br><span class="muted">Book hall capacity for the high end; negotiate minimum-guarantee plates near the expected count, extras at an agreed per-plate rate. Indicative planning estimate only.</span>';
+      box.classList.add("show");
+    });
+  }
+
+  // ---- Menu planner brief ----
+  var menuForm = document.getElementById("menuForm");
+  if (menuForm) {
+    menuForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; };
+      var picked = Array.prototype.slice.call(document.querySelectorAll(".menu-check:checked")).map(function (c) { return c.value; });
+      var box = document.getElementById("menuResult");
+      if (!picked.length) {
+        box.innerHTML = "<strong>Tick at least one menu section</strong> above to build your brief.";
+        box.classList.add("show"); return;
+      }
+      var lines = ["Banquetwala — menu brief", "Sections: " + picked.join(", ")];
+      if (v("mpGuests")) lines.push("Expected guests: " + v("mpGuests"));
+      if (v("mpBudget")) lines.push("Budget per plate: ₹" + v("mpBudget"));
+      lines.push("Food preference: " + v("mpFood"));
+      if (v("mpNotes")) lines.push("Notes: " + v("mpNotes"));
+      var text = lines.join("\n");
+      box.innerHTML = "<strong>Your menu brief is ready.</strong> Copy it to caterers/halls, or send it to us." +
+        "<pre></pre>" + '<button type="button" class="btn btn-gold small" id="copyMenu">Copy menu brief</button>' +
+        contactButtons(text, "Banquetwala menu brief");
+      box.querySelector("pre").textContent = text;
+      box.classList.add("show");
+      document.getElementById("copyMenu").addEventListener("click", function (ev) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { ev.target.textContent = "Copied ✓"; },
+            function () { ev.target.textContent = "Select the text above to copy"; });
+        } else { ev.target.textContent = "Select the text above to copy"; }
+      });
+    });
+  }
+
 })();

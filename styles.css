@@ -214,3 +214,8 @@ a{overflow-wrap:break-word}
   .card{margin:0 0 .6rem;border:1px solid #bbb}
   h1{font-size:20pt} h2{font-size:14pt}
 }
+
+/* v12 menu checklist */
+.check-list{list-style:none;padding:0;display:grid;gap:.6rem}
+.check-list label{display:flex;gap:.6rem;align-items:flex-start;font-weight:400}
+.check-list input[type="checkbox"]{width:1.25rem;height:1.25rem;min-height:0;flex:none;margin-top:.15rem}
