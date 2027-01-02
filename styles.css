@@ -225,3 +225,7 @@ a{overflow-wrap:break-word}
 @media print{.pitch-sheet .notice{display:none}.pitch-sheet{font-size:10.5pt}.pitch-sheet h2{margin:.5rem 0 .25rem}.pitch-sheet .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem}}
 
 .budget-table input{width:100%;min-width:7rem}.budget-table td:first-child input{min-width:10rem}.bt-over{color:#b00020;font-weight:700}.wide-label{display:block;margin-top:1rem}.wide-label textarea{width:100%}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* v17 batch render */
+.card[hidden]{display:none!important}
+#venueShowMore{min-height:44px}

@@ -229,7 +229,8 @@ var CONFIG = {
   }
 
 
-  // ---- Explore venues: filter / search / sort ----
+  // ---- Explore venues: filter / search / sort / batch render ----
+  // All cards stay in the HTML (SEO + no-JS); JS shows them 36 at a time.
   var venueGrid = document.getElementById("venueGrid");
   if (venueGrid) {
     var vSearch = document.getElementById("venueSearch");
@@ -240,8 +241,29 @@ var CONFIG = {
     var vSort = document.getElementById("venueSort");
     var noVenues = document.getElementById("noVenues");
     var venueCount = document.getElementById("venueCount");
+    var showMoreBtn = document.getElementById("venueShowMore");
     var venueCards = Array.prototype.slice.call(venueGrid.querySelectorAll(".venue-card"));
-    function renderVenues() {
+    var VENUE_PAGE = 36;
+    var venueLimit = VENUE_PAGE;
+    var multiCities = null;
+    function applyVenueBatch(sorted, label) {
+      sorted.forEach(function (card, i) { card.hidden = i >= venueLimit; });
+      venueCards.forEach(function (card) { if (sorted.indexOf(card) === -1) card.hidden = true; });
+      sorted.forEach(function (card) { venueGrid.appendChild(card); });
+      var shown = Math.min(venueLimit, sorted.length);
+      if (noVenues) noVenues.hidden = sorted.length > 0;
+      if (venueCount) venueCount.textContent = "Showing " + shown + " of " + sorted.length +
+        (sorted.length === 1 ? " venue" : " venues") + label +
+        " — prices indicative, confirm with the venue.";
+      if (showMoreBtn) {
+        var remaining = sorted.length - shown;
+        showMoreBtn.hidden = remaining <= 0;
+        if (remaining > 0) showMoreBtn.textContent = "Show more venues (" + remaining + " remaining)";
+      }
+      return shown;
+    }
+    function renderVenues(reset) {
+      if (reset !== false) { venueLimit = VENUE_PAGE; multiCities = null; }
       var q = vSearch.value.trim().toLowerCase();
       var visible = venueCards.filter(function (card) {
         var price = card.dataset.price === "" ? null : parseFloat(card.dataset.price);
@@ -262,13 +284,18 @@ var CONFIG = {
       } else if (vSort.value === "capacityDesc") {
         sorted.sort(function (a, b) { return parseFloat(b.dataset.maxcap) - parseFloat(a.dataset.maxcap); });
       }
-      venueCards.forEach(function (card) { card.hidden = visible.indexOf(card) === -1; });
-      sorted.forEach(function (card) { venueGrid.appendChild(card); });
-      if (noVenues) noVenues.hidden = visible.length > 0;
-      if (venueCount) venueCount.textContent = visible.length + (visible.length === 1 ? " venue" : " venues") + " shown — prices indicative, confirm with the venue.";
+      applyVenueBatch(sorted, "");
+    }
+    function renderMultiCity() {
+      var visible = venueCards.filter(function (card) { return multiCities.indexOf(card.dataset.city) !== -1; });
+      applyVenueBatch(visible, " for " + multiCities.join(", ") + ". Change the city filter to see all");
     }
     [vSearch, vCity, vGuests, vBudget, vType, vSort].forEach(function (el) {
       if (el) { el.addEventListener("input", renderVenues); el.addEventListener("change", renderVenues); }
+    });
+    if (showMoreBtn) showMoreBtn.addEventListener("click", function () {
+      venueLimit += VENUE_PAGE;
+      if (multiCities) renderMultiCity(); else renderVenues(false);
     });
     // Deep link: explore.html?city=Mumbai or ?city=Delhi,Noida,Gurugram,Greater%20Noida
     var cityParam = null;
@@ -280,11 +307,8 @@ var CONFIG = {
         if (opt) vCity.value = wanted[0];
         renderVenues();
       } else if (wanted.length > 1) {
-        venueCards.forEach(function (card) { card.hidden = wanted.indexOf(card.dataset.city) === -1; });
-        var shown = venueCards.filter(function (c) { return !c.hidden; }).length;
-        if (noVenues) noVenues.hidden = shown > 0;
-        if (venueCount) venueCount.textContent = shown + (shown === 1 ? " venue" : " venues") + " shown for " + wanted.join(", ") + " — prices indicative, confirm with the venue. Change the city filter to see all.";
-        vCity.addEventListener("change", renderVenues);
+        multiCities = wanted;
+        renderMultiCity();
       } else { renderVenues(); }
     } else { renderVenues(); }
   }

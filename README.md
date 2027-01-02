@@ -23,7 +23,7 @@ sellers need confidentiality (staff/competitors must not find out).
 - **Commission:** customer bookings 5% (3% for Pro), vendor orders 5%,
   staff placement per function, equipment sales small commission.
 
-## Site (v16, multi-page, no build step)
+## Site (v17, multi-page, no build step)
 
 Static HTML/CSS/JS, system fonts only, no external requests, relative links —
 works on GitHub Pages and Hostinger as-is.
@@ -56,7 +56,7 @@ works on GitHub Pages and Hostinger as-is.
 | `vendor-join.html` / `staff-join.html` | Dedicated joining pages: vendor ₹499/₹999 + 5% routed commission explained; staff free, halls pay per-function placement; intake forms |
 | `banquet-hall-vs-hotel-vs-lawn-vs-farmhouse.html` | Venue-type comparison guide (Article JSON-LD) |
 | `destination-wedding-venues-india.html` | Udaipur/Jaipur/Goa destination guide: venue types, logistics, permissions (Article JSON-LD) |
-| `search.html` + `search-index.js` | On-device site search over pages, guides, 230 venues, 113 services, 47 market listings (509 entries); ?q= deep link |
+| `search.html` + `search-index.js` | On-device site search over pages, guides, 230 venues, 113 services, 47 market listings (512 entries); ?q= deep link |
 | `budget-tracker.html` | Wedding/function budget tracker: total budget, categories, estimated vs actual, remaining, add/remove rows, copy-ready summary; localStorage only, nothing sent |
 | `banquet-hall-insurance-guide.html` / `banquet-hall-fire-safety-checklist.html` / `banquet-hall-parking-valet-planning.html` / `dj-sound-permissions-banquet-hall.html` | v16 owner guides: insurance covers/gaps, fire safety + NOC, parking/valet flow, DJ/noise/music permissions (Article+FAQ JSON-LD, verify-locally disclaimers) |
 | `hindi-membership.html` | Hinglish (Roman) membership explainer: Hall ₹999/₹1,999, Vendor ₹499/₹999, staff/customer free, commission + founding offer |
@@ -94,7 +94,7 @@ works on GitHub Pages and Hostinger as-is.
 | `banquet-hall-advance-payment-safety.html` | Advance safety guide: written confirmation, receipts, staged payments, red flags (Article JSON-LD) |
 | `manifest.webmanifest`, `icon.svg` | PWA basics: manifest (standalone, maroon theme) + SVG icon; theme-color meta on every page; consistent inline SVG favicon. **No service worker by design pre-launch** — avoids stale-cache serving old pages/fees before the domain and contact details are final; add one after launch with a versioned cache |
 | `.htaccess` | Hostinger/Apache: HTTPS + non-www redirect, gzip, asset cache, custom 404, security headers (HSTS commented until SSL verified) |
-| `404.html`, `sitemap.xml`, `robots.txt` | Branded 404; sitemap lists all 74 indexable URLs; robots point at banquetwala.in (canonical placeholder until domain is live) |
+| `404.html`, `sitemap.xml`, `robots.txt` | Branded 404; sitemap lists all 122 indexable URLs; robots point at banquetwala.in (canonical placeholder until domain is live) |
 | `styles.css`, `app.js` | Deep maroon + gold design, responsive mobile nav, listings/valuation/enquiry logic with element guards per page |
 
 Sample listings are clearly labelled samples everywhere — not real halls/offers.
@@ -115,6 +115,42 @@ and Explore services discovery cards: facts + source link only, prices
 indicative/starting, booking confirmed only after venue/provider
 confirmation; member inventory replaces discovery cards over time.
 
+
+## v17 — quality round: link/data/SEO audits + batch render + 3 guides
+
+- **External source-link audit:** 390 card source links (367 unique) checked
+  2 Jan 2027 — 154 OK (200), 200 bot-blocked (403/429, mostly WedMeGood/
+  WeddingWire; existence unverifiable by curl), 10 timeouts (OLX/JustDial),
+  3 Facebook 400 login-wall, **0 dead (404/410/DNS)**, 3 trivial redirects
+  (hrefs made canonical). SMERGERS all 24 returned 200. Bot-blocked listings
+  still need periodic manual/browser re-checks; a removed listing there is
+  indistinguishable from a live one by status code alone.
+- **Data consistency fixes:** explore type filter gained "Venue / resort"
+  (35 cards were unreachable by type); market city filter gained Dharuhera,
+  Gurugram, Mumbai (5 cards); 3 rental-only venues `data-price="0"` → `""`
+  (were passing every budget filter / sorting cheapest); Moga + Gorakhpur
+  lease `data-budget` annualised (1→12, 8→96 lakh, matching other leases);
+  services Gurgaon → Gurugram (6 cards + filter); per-sq-ft cleaning cards
+  excluded from budget filter; Omnia by Tivoli enquire links disambiguated
+  by city; Delhi-NCR deep-link duplicate cities removed; 8 service chips
+  gained initial `aria-pressed`; 404 `noindex`; footer added to 6 pages that
+  lacked it (pitch print page excluded by design).
+- **SEO meta:** all titles ≤65 chars and descriptions ≤170 (was 34 / 30
+  over), faq/privacy/terms titles expanded, og:title/og:description synced,
+  search-index page entries refreshed from meta.
+- **Performance:** Explore batch-renders 36 venues at a time with "Show more"
+  (all 230 cards remain in HTML for SEO/no-JS; filters/search/sort/deep
+  links reset the batch; count reads "Showing X of Y"). explore.html is
+  ~294 KB raw / ~39 KB gzip; DOM-stub harness covers batch/filter/sort/
+  deep-link/no-results. Print shows the currently shown batch.
+- **Guides:** wedding photography shot list, baraat planning (route/DJ/
+  permissions/safety), haldi & mehendi home vs hall — linked from guides
+  index + footer site-wide.
+- 133 files, 123 HTML pages (122 indexable + 404), search index 512,
+  sitemap 122. Known remaining: generic category-page source URLs on
+  6 WedMeGood Delhi-NCR venues + 3 SMERGERS market cards (listing-level
+  URLs to find on next refresh); no city landings yet for Chennai/Jaipur/
+  Kolkata/Lucknow.
 
 ## v16 — budget tracker + metro depth + safety guides + Hindi membership
 
