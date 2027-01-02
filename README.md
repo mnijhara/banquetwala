@@ -23,7 +23,7 @@ sellers need confidentiality (staff/competitors must not find out).
 - **Commission:** customer bookings 5% (3% for Pro), vendor orders 5%,
   staff placement per function, equipment sales small commission.
 
-## Site (v14, multi-page, no build step)
+## Site (v15, multi-page, no build step)
 
 Static HTML/CSS/JS, system fonts only, no external requests, relative links —
 works on GitHub Pages and Hostinger as-is.
@@ -81,7 +81,7 @@ works on GitHub Pages and Hostinger as-is.
 | `hindi.html` | Full Hinglish/Hindi (Roman script) landing page for hall owners: sell/lease/buy/partner/equipment, process, staff/vendors/customers, membership + founding offer, FAQ; linked from nav/footer/home |
 | `wedding-season-planning-for-hall-owners.html` | Owner guide: empty dates, weekday corporate events, pricing discipline, staffing/licences, cash-flow basics; auspicious dates vary by year/community (Article JSON-LD) |
 | `market-listings.html` | Market watch: 37 factual summary cards (35 individual + 2 category) of banquet halls publicly listed on SMERGERS/IndiaBizForSale/99acres/Makaan24/Instagram, checked 2 Jan 2027, with source links and city/type/budget filters. Facts only — no copied descriptions/photos/contact numbers; clearly third-party, not Banquetwala mandates; sample listings kept separate |
-| `explore.html` | Customer venue explorer: 216 factual venue cards across 49 cities (v14 added Delhi NCR depth + budget Mumbai/Bengaluru/Hyderabad/Pune) (mostly WedMeGood/Shaadiwaale) with capacity, indicative price/plate, rooms, source links; filters, search, sort, shortlist/compare; Enquire prefills book-a-hall. Discovery only — no copied photos/descriptions/reviews/phones |
+| `explore.html` | Customer venue explorer: 230 factual venue cards across 49 cities (v14 Delhi NCR depth + budget top cities; v15 +14 verified budget venues Mumbai/Bengaluru/Hyderabad/Pune) (mostly WedMeGood/Shaadiwaale) with capacity, indicative price/plate, rooms, source links; filters, search, sort, shortlist/compare; Enquire prefills book-a-hall. Discovery only — no copied photos/descriptions/reviews/phones |
 | `services.html` | Services directory: 92 factual cards — caterers, decor/planners, photography/film, staff agencies, used equipment/supplies, makeup, mehendi, DJs, tent/furniture rental, valet/parking, plus v10 dhol & band, bartenders, live counters/chaat, LED & sound rental, generator/power rental, cleaning and v12 wedding cars, ghodi/baggi, fireworks/cold pyro, paan, hookah (legal-restriction notes on cards), kids entertainment, pandit, astrology/muhurat (3 each) — indicative prices, source links, category/city/budget filters + search, ?cat= deep links; Enquire prefills form. List your service" CTA (vendors ₹499/₹999, staff free) |
 | `cost-calculator.html` | Wedding/function cost calculator: guests, price/plate, decor, photo, DJ, makeup, mehendi, misc, GST toggle → itemised estimate, per-guest cost, budget band; illustrative presets; copy-ready summary |
 | `explore-delhi-ncr.html` / `-mumbai.html` / `-bengaluru.html` / `-hyderabad.html` | City explore landing pages (SEO intro + listed-card range) deep-linking to `explore.html?city=…` (comma list supported for Delhi NCR) — single source of truth stays on explore.html |
@@ -195,6 +195,36 @@ confirmation; member inventory replaces discovery cards over time.
 - Benchmarks regenerated (205 priced cards; ₹0/price-on-request excluded —
   fixes earlier ₹0 minimums), Explore ItemList 216, search index and
   sitemap regenerated.
+
+## v15 — budget depth + NCR services + rechecks + negotiation/budget/renewal guides
+
+- Venues 216 → **230** (+14 of 16 seeds verified with source URLs):
+  Mumbai Shehnai Hall (Thane), Hiravati, Golden Leaf, Flag's;
+  Bengaluru DRLS Palace, Mukhtar Manzil, MLR Convention Centre JP Nagar;
+  Hyderabad Hotel Bhadra's Grand, Chiraan Fort Club, Eshwari;
+  Pune Anantam, Balkrishna, Digambar, Occasions Lawns.
+  Skipped: Basaveshwara (multiple Bengaluru venues share the name —
+  ambiguous seed) and MBR (single unconfirmed aggregator listing).
+  Source conflicts flagged on cards.
+- Services 92 → **104** (+12 Delhi NCR depth): caterers +3
+  (Noida/Gurgaon/Faridabad), decor/planners +3 (Noida/Gurgaon/Faridabad),
+  photography +3 (Noida/Gurgaon/Faridabad), makeup +3
+  (Noida/Ghaziabad/Faridabad). Two researched duplicates of existing
+  cards (Patna Caterers, Makeup Vibes Chetali) replaced, not duplicated.
+- Flagged-card rechecks (2 Jan 2027): Kang Resort ₹800 stale →
+  ₹900/₹1,000 listed; Taj Fort Aguada capacity ~800 lawn, price still
+  on request (aggregators ₹3,300–₹3,500); Aquatica 10,000 capacity
+  typo corrected to 1,000 floating largest lawn; Jai Mahal listed
+  ₹7,000 veg (older ₹2,700–₹3,500 stale); Faridabad/Gurgaon stake
+  resolved to ₹2.5 crore for 20% with direct SMERGERS listing link;
+  Unique Palace Hyderabad ₹300/₹400 confirmed still listed.
+- Guides: `how-to-negotiate-banquet-hall-price.html`,
+  `wedding-budget-split-guide.html` (illustrative shares, labelled),
+  `banquet-hall-licence-renewal-checklist.html` (general guidance,
+  state variation + not-legal-advice framing).
+- Regenerated: benchmarks (220 priced cards, 49 cities + Delhi NCR
+  aggregate), ItemList JSON-LD (Explore 230 / Services 104 / Market 37),
+  search index (484 entries), sitemap (113 indexable URLs).
 
 ## Roadmap (next)
 
