@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wedding Budget Tracker — Estimated vs Actual | Banquetwala</title>
+<meta name="description" content="Free wedding/function budget tracker: categories, estimated vs actual spend, remaining budget and a copy-ready summary. Saved only on your device.">
+<link rel="canonical" href="https://banquetwala.in/budget-tracker.html">
+<meta name="theme-color" content="#2b0f14">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Banquetwala">
+<meta property="og:title" content="Wedding Budget Tracker — Estimated vs Actual | Banquetwala">
+<meta property="og:description" content="Free wedding/function budget tracker: categories, estimated vs actual spend, remaining budget and a copy-ready summary. Saved only on your device.">
+<meta property="og:url" content="https://banquetwala.in/budget-tracker.html">
+<meta property="og:image" content="https://banquetwala.in/og-image.svg">
+<meta property="og:image:type" content="image/svg+xml">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Banquetwala — banquet halls ka apna wala">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232b0f14'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23d4a017' font-family='Georgia'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json" data-v16="breadcrumb">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://banquetwala.in/"}, {"@type": "ListItem", "position": 2, "name": "Wedding Budget Tracker — Estimated vs Actual", "item": "https://banquetwala.in/budget-tracker.html"}]}</script><script type="application/ld+json" data-v16="faq">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my budget data sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The tracker saves only in your browser localStorage on this device. Nothing is sent to Banquetwala; copy the summary to keep a backup."}}]}</script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="mark" aria-hidden="true">B</span> Banquet<span>wala</span></a>
+  <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">☰</button>
+  <nav id="siteNav" aria-label="Main">
+      <a href="sell.html">Sell / Lease</a>
+      <a href="buy.html">Buy</a>
+      <a href="book-a-hall.html">Book a hall</a><a href="explore.html">Explore venues</a><a href="services.html">Explore services</a>
+      <a href="explore.html">Explore</a>
+      <a href="services.html">Services</a>
+      <a href="partner.html">Partner</a>
+      <a href="listings.html">Listings</a>
+      <a href="market-listings.html">Market</a>
+      <a href="staff.html">Staff</a>
+      <a href="vendors.html">Vendors</a>
+      <a href="guides.html">Guides</a>
+      <a href="membership.html">Membership</a>
+      <a href="hindi.html" lang="hi-Latn">Hindi</a>
+      <a href="search.html">Search</a>
+      <a href="faq.html">FAQ</a>
+  </nav>
+  <a class="btn btn-gold small top-cta" href="list-your-hall.html">List your hall</a>
+</header>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<main id="main">
+<section class="page-hero">
+<p class="eyebrow">Tool</p>
+<h1>Track the budget, category by category.</h1>
+<p class="sub">Set a total budget, enter estimated and actual spend per category, and see what remains — saved on this device only.</p>
+</section>
+<section class="section" id="tracker">
+<div class="notice"><strong>Private by design:</strong> your figures are saved only in this browser on this device (localStorage) — nothing is sent to Banquetwala. Clearing browser data deletes them, so copy the summary for your records.</div>
+<form id="budgetTrackerForm" class="calc" novalidate>
+<label>Total budget (₹) *<input type="number" id="btTotal" min="0" step="1000" value="1500000" required></label>
+<label>Function / wedding name<input type="text" id="btName" maxlength="80" placeholder="e.g. Reception, 14 Feb"></label>
+</form>
+<div class="table-wrap"><table class="compare-table budget-table">
+<thead><tr><th scope="col">Category</th><th scope="col">Estimated (₹)</th><th scope="col">Actual / paid (₹)</th><th scope="col">Difference</th><th scope="col"><span class="sr-only">Remove</span></th></tr></thead>
+<tbody id="btRows"></tbody>
+<tfoot><tr><th scope="row">Totals</th><td id="btEstTotal">₹0</td><td id="btActTotal">₹0</td><td id="btDiffTotal">₹0</td><td></td></tr></tfoot>
+</table></div>
+<div class="cta-row"><button type="button" class="btn btn-gold" id="btAdd">Add category</button><button type="button" class="btn btn-ghost" id="btCopy">Copy summary</button><button type="button" class="btn btn-ghost" id="btReset">Reset to defaults</button></div>
+<div id="btResult" class="result wide" role="status" aria-live="polite"></div>
+<label class="wide-label">Copy-ready summary<textarea id="btSummary" rows="10" readonly></textarea></label>
+<p class="muted small">Default categories and amounts are illustrative starting points only — edit them to your real quotes. Use the <a href="cost-calculator.html">function cost calculator</a> for a first estimate and the <a href="wedding-budget-split-guide.html">budget split guide</a> for shares. Keep a 5–10% contingency line unspent until the final week.</p>
+</section>
+<section class="section alt prose"><h2>How to track without stress</h2>
+<p><strong>Estimated</strong> is the quote you accepted; <strong>actual</strong> is what you have paid or firmly committed (advance + balance due). Update actuals the day you pay an advance, not at the end — the remaining figure is only useful while you can still change something.</p>
+<p>If a category goes over, take the extra from contingency first and note it here, instead of quietly shrinking another vendor's scope. When remaining turns negative, the tracker says so plainly — that is the moment to cut guests, functions or add-ons, not to borrow.</p>
+<p>Shortlisting venues? <a href="explore.html">Explore venues</a> with indicative price per plate, then <a href="book-a-hall.html">send one enquiry</a> with date, guests and budget.</p>
+</section>
+</main>
+<footer>
+  <nav class="foot-nav" aria-label="Footer">
+    <a href="sell.html">Sell / Lease</a><a href="buy.html">Buy</a><a href="book-a-hall.html">Book a hall</a><a href="partner.html">Partner / Invest</a><a href="listings.html">Sample listings</a><a href="market-listings.html">Market listings</a><a href="list-your-hall.html">List your hall</a><a href="buyer-requirement.html">Buyer requirement</a><a href="how-banquetwala-works.html">How Banquetwala works</a><a href="valuation.html">Valuation</a><a href="roi.html">ROI calculator</a><a href="guides.html">Guides</a><a href="membership.html">Membership</a><a href="founding-members.html">Founding members</a><a href="owner-dashboard.html">Owner dashboard (demo)</a><a href="hindi.html" lang="hi-Latn">Hindi mein</a><a href="hindi-sell.html" lang="hi-Latn">Hall bechna (Hindi)</a><a href="hindi-book.html" lang="hi-Latn">Hall book karna (Hindi)</a><a href="hindi-tools.html" lang="hi-Latn">Tools Hindi mein</a><a href="faq.html">FAQ</a>
+  </nav>
+  <nav class="foot-nav" aria-label="Marketplace">
+    <a href="staff.html">Staff</a><a href="vendors.html">Vendors</a><a href="equipment.html">Equipment</a><a href="licences-required-for-banquet-hall.html">Licences guide</a><a href="banquet-hall-lease-agreement-checklist.html">Lease checklist</a><a href="how-to-price-banquet-hall-for-sale.html">Pricing guide</a><a href="wedding-season-planning-for-hall-owners.html">Wedding-season planning</a><a href="cost-calculator.html">Function cost calculator</a><a href="empty-date-offers.html">Empty-date offers</a><a href="price-per-plate-benchmarks.html">Price benchmarks</a><a href="questions-to-ask-before-booking-banquet-hall.html">Booking questions</a><a href="banquet-hall-advance-payment-safety.html">Advance safety</a><a href="gst-on-banquet-hall-billing.html">GST billing</a><a href="fssai-food-licence-checklist-banquet-hall.html">FSSAI checklist</a><a href="how-to-hire-function-staff-banquet-hall.html">Hiring staff</a><a href="how-to-increase-banquet-hall-bookings.html">Increase bookings</a><a href="corporate-events-guide-for-banquet-halls.html">Corporate events</a><a href="search.html">Search</a><a href="wedding-muhurat-dates-2027.html">Muhurat 2027</a><a href="guest-count-estimator.html">Guest estimator</a><a href="menu-planner-checklist.html">Menu planner</a><a href="free-valuation-report.html">Free valuation report</a><a href="buyer-alerts.html">Buyer alerts</a><a href="wedding-checklist-timeline.html">Wedding checklist</a><a href="vendor-join.html">Vendor join</a><a href="staff-join.html">Staff join</a><a href="banquet-hall-vs-hotel-vs-lawn-vs-farmhouse.html">Hall vs hotel vs lawn</a><a href="destination-wedding-venues-india.html">Destination weddings</a><a href="pitch.html">Owner pitch (print)</a><a href="banquet-hall-cost-for-50-100-200-500-guests.html">Cost by guest count</a><a href="small-wedding-hall-guide.html">Small wedding halls</a><a href="birthday-party-hall-guide.html">Birthday halls</a><a href="corporate-offsite-party-guide.html">Corporate offsite</a><a href="how-to-negotiate-banquet-hall-price.html">Negotiate price</a><a href="wedding-budget-split-guide.html">Budget split</a><a href="banquet-hall-licence-renewal-checklist.html">Licence renewals</a><a href="budget-tracker.html">Budget tracker</a><a href="banquet-hall-insurance-guide.html">Insurance guide</a><a href="banquet-hall-fire-safety-checklist.html">Fire safety</a><a href="banquet-hall-parking-valet-planning.html">Parking & valet</a><a href="dj-sound-permissions-banquet-hall.html">DJ/sound permissions</a><a href="hindi-membership.html" lang="hi-Latn">Membership Hindi mein</a>
+  </nav>
+  <nav class="foot-nav" aria-label="Cities">
+    <a href="banquet-halls-for-sale-delhi-ncr.html">Delhi NCR</a><a href="banquet-halls-for-sale-mumbai.html">Mumbai</a><a href="banquet-halls-for-sale-bengaluru.html">Bengaluru</a><a href="banquet-halls-for-sale-pune.html">Pune</a><a href="banquet-halls-for-sale-hyderabad.html">Hyderabad</a><a href="banquet-halls-for-sale-chennai.html">Chennai</a><a href="banquet-halls-for-sale-kolkata.html">Kolkata</a><a href="banquet-halls-for-sale-jaipur.html">Jaipur</a><a href="banquet-halls-for-sale-lucknow.html">Lucknow</a><a href="explore-delhi-ncr.html">Explore Delhi NCR</a><a href="explore-mumbai.html">Explore Mumbai</a><a href="explore-bengaluru.html">Explore Bengaluru</a><a href="explore-hyderabad.html">Explore Hyderabad</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
+  </nav>
+  <nav class="foot-nav" aria-label="All explore cities"><a href="explore-agra.html">Agra</a><a href="explore-ahmedabad.html">Ahmedabad</a><a href="explore-amritsar.html">Amritsar</a><a href="explore-bengaluru.html">Bengaluru</a><a href="explore-bhopal.html">Bhopal</a><a href="explore-bhubaneswar.html">Bhubaneswar</a><a href="explore-chandigarh.html">Chandigarh</a><a href="explore-coimbatore.html">Coimbatore</a><a href="explore-dehradun.html">Dehradun</a><a href="explore-faridabad.html">Faridabad</a><a href="explore-ghaziabad.html">Ghaziabad</a><a href="explore-goa.html">Goa</a><a href="explore-guwahati.html">Guwahati</a><a href="explore-gwalior.html">Gwalior</a><a href="explore-hyderabad.html">Hyderabad</a><a href="explore-indore.html">Indore</a><a href="explore-jabalpur.html">Jabalpur</a><a href="explore-jalandhar.html">Jalandhar</a><a href="explore-jodhpur.html">Jodhpur</a><a href="explore-kanpur.html">Kanpur</a><a href="explore-kochi.html">Kochi</a><a href="explore-ludhiana.html">Ludhiana</a><a href="explore-madurai.html">Madurai</a><a href="explore-meerut.html">Meerut</a><a href="explore-mumbai.html">Mumbai</a><a href="explore-mysuru.html">Mysuru</a><a href="explore-nagpur.html">Nagpur</a><a href="explore-patna.html">Patna</a><a href="explore-pune.html">Pune</a><a href="explore-prayagraj.html">Prayagraj</a><a href="explore-raipur.html">Raipur</a><a href="explore-rajkot.html">Rajkot</a><a href="explore-ranchi.html">Ranchi</a><a href="explore-surat.html">Surat</a><a href="explore-thiruvananthapuram.html">Thiruvananthapuram</a><a href="explore-udaipur.html">Udaipur</a><a href="explore-vadodara.html">Vadodara</a><a href="explore-varanasi.html">Varanasi</a><a href="explore-visakhapatnam.html">Visakhapatnam</a></nav>
+  <p><strong>Banquetwala</strong> — banquet halls ka apna wala. Buy, sell, lease and run banquet halls in India.</p>
+  <p class="muted small">Sample listings illustrate format only and are not real offers. Real listings are confidential and shared only with verified buyers. Valuations, calculators and guides are general, indicative information, not a formal valuation, offer or legal advice. Verify title, licences and lease terms with your own lawyer before any transaction. Success fees are agreed in writing before work starts; no deal, no fee on sale/lease mandates.</p>
+</footer>
+<nav class="mobile-cta" aria-label="Quick actions"><a href="list-your-hall.html">List your hall</a><a href="buyer-requirement.html">Buyer requirement</a></nav>
+<script src="app.js" defer></script>
+</body>
+</html>

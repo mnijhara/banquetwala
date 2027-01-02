@@ -1181,4 +1181,99 @@ var CONFIG = {
     });
   })();
 
+  // ---- Budget tracker (localStorage only, no backend) ----
+  (function () {
+    var rowsEl = document.getElementById("btRows");
+    if (!rowsEl) return;
+    var KEY = "banquetwalaBudgetTracker";
+    var DEFAULTS = [
+      { name: "Venue + catering", est: 600000, act: 0 },
+      { name: "Decor & production", est: 150000, act: 0 },
+      { name: "Photography / film", est: 100000, act: 0 },
+      { name: "Outfits & jewellery", est: 150000, act: 0 },
+      { name: "Makeup & mehendi", est: 40000, act: 0 },
+      { name: "DJ & entertainment", est: 30000, act: 0 },
+      { name: "Invitations, gifts & misc", est: 80000, act: 0 },
+      { name: "Contingency", est: 100000, act: 0 }
+    ];
+    function inr(n) { return "₹" + Math.round(n).toLocaleString("en-IN"); }
+    function esc(t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    var state = null;
+    try { state = JSON.parse(window.localStorage.getItem(KEY) || "null"); } catch (e) { state = null; }
+    if (!state || !Array.isArray(state.rows)) state = { total: 1500000, name: "", rows: DEFAULTS.map(function (r) { return { name: r.name, est: r.est, act: r.act }; }) };
+    var totalEl = document.getElementById("btTotal");
+    var nameEl = document.getElementById("btName");
+    if (totalEl) totalEl.value = state.total;
+    if (nameEl) nameEl.value = state.name || "";
+    function save() { try { window.localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+    function render() {
+      rowsEl.innerHTML = state.rows.map(function (r, i) {
+        var diff = (Number(r.est) || 0) - (Number(r.act) || 0);
+        return '<tr><td><input type="text" data-bt="name" data-i="' + i + '" value="' + esc(r.name) + '" maxlength="60" aria-label="Category name"></td>' +
+          '<td><input type="number" data-bt="est" data-i="' + i + '" value="' + (Number(r.est) || 0) + '" min="0" step="500" aria-label="Estimated rupees"></td>' +
+          '<td><input type="number" data-bt="act" data-i="' + i + '" value="' + (Number(r.act) || 0) + '" min="0" step="500" aria-label="Actual rupees"></td>' +
+          '<td class="' + (diff < 0 ? "bt-over" : "") + '">' + (diff < 0 ? "Over by " + inr(-diff) : inr(diff) + " left") + '</td>' +
+          '<td><button type="button" class="chip" data-bt-del="' + i + '" aria-label="Remove ' + esc(r.name) + '">Remove</button></td></tr>';
+      }).join("");
+      var est = state.rows.reduce(function (s, r) { return s + (Number(r.est) || 0); }, 0);
+      var act = state.rows.reduce(function (s, r) { return s + (Number(r.act) || 0); }, 0);
+      var total = Number(state.total) || 0;
+      var remaining = total - act;
+      var set = function (id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; };
+      set("btEstTotal", inr(est)); set("btActTotal", inr(act));
+      set("btDiffTotal", (est - act < 0 ? "Over by " + inr(act - est) : inr(est - act) + " left"));
+      var pct = total > 0 ? Math.round((act / total) * 100) : 0;
+      var box = document.getElementById("btResult");
+      if (box) {
+        box.innerHTML = "<strong>Budget " + inr(total) + " · Estimated " + inr(est) + " · Actual " + inr(act) +
+          " (" + pct + "% of budget) · Remaining " + (remaining < 0 ? "−" + inr(-remaining) + " — over budget" : inr(remaining)) + ".</strong>" +
+          (est > total ? " Your estimates already exceed the total budget by " + inr(est - total) + " — trim before booking." : "") +
+          (remaining < 0 ? " Cut guests, functions or add-ons now, while changes are still cheap." : "");
+        box.classList.add("show");
+      }
+      var lines = ["Banquetwala budget tracker" + (state.name ? " — " + state.name : ""),
+        "Total budget: " + inr(total), "Estimated: " + inr(est), "Actual: " + inr(act),
+        "Remaining: " + (remaining < 0 ? "-" + inr(-remaining) + " (over budget)" : inr(remaining)), ""];
+      state.rows.forEach(function (r) {
+        lines.push("- " + r.name + ": estimated " + inr(Number(r.est) || 0) + ", actual " + inr(Number(r.act) || 0));
+      });
+      var sum = document.getElementById("btSummary");
+      if (sum) sum.value = lines.join("\n");
+      save();
+    }
+    rowsEl.addEventListener("input", function (e) {
+      var t = e.target; if (!t.dataset || !t.dataset.bt) return;
+      var i = Number(t.dataset.i);
+      state.rows[i][t.dataset.bt] = t.dataset.bt === "name" ? t.value : (Number(t.value) || 0);
+      render();
+      // restore focus after re-render
+      var sel = rowsEl.querySelector('[data-bt="' + t.dataset.bt + '"][data-i="' + i + '"]');
+      if (sel) { sel.focus(); if (sel.setSelectionRange && t.dataset.bt === "name") { var v = sel.value; sel.setSelectionRange(v.length, v.length); } }
+    });
+    rowsEl.addEventListener("click", function (e) {
+      var t = e.target; if (!t.dataset || t.dataset.btDel === undefined) return;
+      state.rows.splice(Number(t.dataset.btDel), 1); render();
+    });
+    if (totalEl) totalEl.addEventListener("input", function () { state.total = Number(totalEl.value) || 0; render(); });
+    if (nameEl) nameEl.addEventListener("input", function () { state.name = nameEl.value; render(); });
+    var add = document.getElementById("btAdd");
+    if (add) add.addEventListener("click", function () { state.rows.push({ name: "New category", est: 0, act: 0 }); render(); });
+    var reset = document.getElementById("btReset");
+    if (reset) reset.addEventListener("click", function () {
+      state = { total: 1500000, name: "", rows: DEFAULTS.map(function (r) { return { name: r.name, est: r.est, act: r.act }; }) };
+      if (totalEl) totalEl.value = state.total; if (nameEl) nameEl.value = "";
+      render();
+    });
+    var copy = document.getElementById("btCopy");
+    if (copy) copy.addEventListener("click", function () {
+      var sum = document.getElementById("btSummary");
+      var text = sum ? sum.value : "";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { copy.textContent = "Copied ✓"; },
+          function () { copy.textContent = "Select the summary to copy"; });
+      } else if (sum) { sum.select(); copy.textContent = "Select the summary to copy"; }
+    });
+    render();
+  })();
+
 })();
