@@ -1,4 +1,4 @@
-// Banquetwala v11 — static site, no backend, no external requests.
+// Banquetwala v18 — static site, no backend, no external requests.
 // Sample listings illustrate format only; real listings are confidential.
 // ============================================================
 // CONTACT CONFIG — EDIT ONLY THIS BLOCK when contact details are ready.
@@ -202,18 +202,34 @@ var CONFIG = {
     var mCity = document.getElementById("marketCity");
     var mBudget = document.getElementById("marketBudget");
     var noMarket = document.getElementById("noMarket");
-    function renderMarket() {
-      var visible = 0;
+    var marketCount = document.getElementById("marketCount");
+    var marketShowMore = document.getElementById("marketShowMore");
+    var MARKET_PAGE = 36;
+    var marketLimit = MARKET_PAGE;
+    function renderMarket(reset) {
+      if (reset !== false) marketLimit = MARKET_PAGE;
+      var matched = [];
       marketGrid.querySelectorAll(".market-card").forEach(function (card) {
         var budget = card.dataset.budget === "" ? null : parseFloat(card.dataset.budget);
         var show = (mType === "all" || card.dataset.type === mType) &&
           (mCity.value === "all" || card.dataset.city === mCity.value) &&
           (mBudget.value === "all" || (budget !== null && budget <= parseFloat(mBudget.value)));
-        card.hidden = !show;
-        if (show) visible++;
+        if (show) matched.push(card);
+        card.hidden = true;
       });
-      if (noMarket) noMarket.hidden = visible > 0;
+      matched.forEach(function (card, i) { card.hidden = i >= marketLimit; });
+      var shown = Math.min(marketLimit, matched.length);
+      if (noMarket) noMarket.hidden = matched.length > 0;
+      if (marketCount) marketCount.textContent = "Showing " + shown + " of " + matched.length + (matched.length === 1 ? " listing" : " listings") + " — third-party summaries, verify on the source.";
+      if (marketShowMore) {
+        var remaining = matched.length - shown;
+        marketShowMore.hidden = remaining <= 0;
+        if (remaining > 0) marketShowMore.textContent = "Show more listings (" + remaining + " remaining)";
+      }
     }
+    if (marketShowMore) marketShowMore.addEventListener("click", function () {
+      marketLimit += MARKET_PAGE; renderMarket(false);
+    });
     document.querySelectorAll("[data-mfilter]").forEach(function (chip) {
       chip.addEventListener("click", function () {
         document.querySelectorAll("[data-mfilter]").forEach(function (c) {
@@ -322,9 +338,13 @@ var CONFIG = {
     var sBudget = document.getElementById("serviceBudget");
     var noServices = document.getElementById("noServices");
     var serviceCount = document.getElementById("serviceCount");
-    function renderServices() {
+    var serviceShowMore = document.getElementById("serviceShowMore");
+    var SERVICE_PAGE = 36;
+    var serviceLimit = SERVICE_PAGE;
+    function renderServices(reset) {
+      if (reset !== false) serviceLimit = SERVICE_PAGE;
       var q = sSearch.value.trim().toLowerCase();
-      var visible = 0;
+      var matched = [];
       serviceGrid.querySelectorAll(".service-card").forEach(function (card) {
         var price = card.dataset.price === "" ? null : parseFloat(card.dataset.price);
         var cats = card.dataset.cat.split(" ");
@@ -332,12 +352,22 @@ var CONFIG = {
           (!q || card.dataset.search.indexOf(q) !== -1) &&
           (sCity.value === "all" || card.dataset.city === sCity.value) &&
           (sBudget.value === "all" || (price !== null && price <= parseFloat(sBudget.value)));
-        card.hidden = !show;
-        if (show) visible++;
+        if (show) matched.push(card);
+        card.hidden = true;
       });
-      if (noServices) noServices.hidden = visible > 0;
-      if (serviceCount) serviceCount.textContent = visible + (visible === 1 ? " service" : " services") + " shown — prices indicative, confirm with the provider.";
+      matched.forEach(function (card, i) { card.hidden = i >= serviceLimit; });
+      var shown = Math.min(serviceLimit, matched.length);
+      if (noServices) noServices.hidden = matched.length > 0;
+      if (serviceCount) serviceCount.textContent = "Showing " + shown + " of " + matched.length + (matched.length === 1 ? " service" : " services") + " — prices indicative, confirm with the provider.";
+      if (serviceShowMore) {
+        var remaining = matched.length - shown;
+        serviceShowMore.hidden = remaining <= 0;
+        if (remaining > 0) serviceShowMore.textContent = "Show more services (" + remaining + " remaining)";
+      }
     }
+    if (serviceShowMore) serviceShowMore.addEventListener("click", function () {
+      serviceLimit += SERVICE_PAGE; renderServices(false);
+    });
     function setServiceFilter(type) {
       sType = type;
       document.querySelectorAll("[data-sfilter]").forEach(function (c) {
@@ -1296,6 +1326,109 @@ var CONFIG = {
         navigator.clipboard.writeText(text).then(function () { copy.textContent = "Copied ✓"; },
           function () { copy.textContent = "Select the summary to copy"; });
       } else if (sum) { sum.select(); copy.textContent = "Select the summary to copy"; }
+    });
+    render();
+  })();
+
+
+  // ---- Owner monthly P&L tracker (localStorage only, no backend) ----
+  (function () {
+    var revEl = document.getElementById("plRevRows");
+    var costEl = document.getElementById("plCostRows");
+    if (!revEl || !costEl) return;
+    var KEY = "banquetwalaOwnerPL";
+    var DEF_REV = ["Hall rental / venue fees","Catering (in-house)","Decor & production","Rooms","Other income"].map(function (n) { return { name: n, amt: 0 }; });
+    var DEF_COST = ["Rent / EMI","Salaries & wages","Food & beverage cost","Utilities (power, water, DG)","Marketing & commissions","Maintenance & repairs","Licences, insurance & other"].map(function (n) { return { name: n, amt: 0 }; });
+    function inr(n) { return (n < 0 ? "−₹" : "₹") + Math.round(Math.abs(n)).toLocaleString("en-IN"); }
+    function esc(t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    var state = null;
+    try { state = JSON.parse(window.localStorage.getItem(KEY) || "null"); } catch (e) { state = null; }
+    if (!state || !Array.isArray(state.rev) || !Array.isArray(state.cost)) {
+      state = { month: "", functions: 0, guests: 0, rev: DEF_REV.slice(), cost: DEF_COST.slice() };
+    }
+    var monthEl = document.getElementById("plMonth");
+    var fnEl = document.getElementById("plFunctions");
+    var guestEl = document.getElementById("plGuests");
+    if (monthEl) monthEl.value = state.month || "";
+    if (fnEl) fnEl.value = state.functions || 0;
+    if (guestEl) guestEl.value = state.guests || 0;
+    function save() { try { window.localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+    function rowsHtml(rows, kind) {
+      return rows.map(function (r, i) {
+        return '<tr><td><input type="text" data-pl="' + kind + '" data-field="name" data-i="' + i + '" value="' + esc(r.name) + '" maxlength="60" aria-label="Line name"></td>' +
+          '<td><input type="number" data-pl="' + kind + '" data-field="amt" data-i="' + i + '" value="' + (Number(r.amt) || 0) + '" min="0" step="500" aria-label="Amount in rupees"></td>' +
+          '<td><button type="button" class="chip" data-pl-del="' + kind + '" data-i="' + i + '" aria-label="Remove ' + esc(r.name) + '">Remove</button></td></tr>';
+      }).join("");
+    }
+    function sum(rows) { return rows.reduce(function (s, r) { return s + (Number(r.amt) || 0); }, 0); }
+    function render() {
+      revEl.innerHTML = rowsHtml(state.rev, "rev");
+      costEl.innerHTML = rowsHtml(state.cost, "cost");
+      var rev = sum(state.rev), cost = sum(state.cost), profit = rev - cost;
+      var margin = rev > 0 ? (profit / rev) * 100 : 0;
+      var fns = Number(state.functions) || 0, guests = Number(state.guests) || 0;
+      var set = function (id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; };
+      set("plRevTotal", inr(rev)); set("plCostTotal", inr(cost));
+      var box = document.getElementById("plResult");
+      if (box) {
+        box.innerHTML = "<strong>Revenue " + inr(rev) + " · Costs " + inr(cost) + " · Operating " +
+          (profit < 0 ? "loss " + inr(profit) : "profit " + inr(profit)) +
+          (rev > 0 ? " · Margin " + margin.toFixed(1) + "%" : "") +
+          (fns > 0 ? " · Revenue/function " + inr(rev / fns) : "") +
+          (guests > 0 ? " · Revenue/guest " + inr(rev / guests) : "") + ".</strong>" +
+          (rev > 0 && profit < 0 ? " Costs exceed revenue this month — check fixed costs against functions held, and fill empty dates before cutting quality." : "") +
+          (rev === 0 ? " Enter this month's revenue and costs to see profit and margin." : "");
+        box.classList.add("show");
+      }
+      var lines = ["Banquetwala owner P&L" + (state.month ? " — " + state.month : ""),
+        "Functions: " + fns + " · Guests: " + guests, "", "Revenue:"];
+      state.rev.forEach(function (r) { lines.push("- " + r.name + ": " + inr(Number(r.amt) || 0)); });
+      lines.push("Total revenue: " + inr(rev), "", "Costs:");
+      state.cost.forEach(function (r) { lines.push("- " + r.name + ": " + inr(Number(r.amt) || 0)); });
+      lines.push("Total costs: " + inr(cost),
+        "Operating " + (profit < 0 ? "loss" : "profit") + ": " + inr(profit) + (rev > 0 ? " (margin " + margin.toFixed(1) + "%)" : ""));
+      if (fns > 0) lines.push("Revenue per function: " + inr(rev / fns));
+      if (guests > 0) lines.push("Revenue per guest: " + inr(rev / guests));
+      var sumEl = document.getElementById("plSummary");
+      if (sumEl) sumEl.value = lines.join("\n");
+      save();
+    }
+    function onInput(e) {
+      var t = e.target; if (!t.dataset || !t.dataset.pl) return;
+      var rows = state[t.dataset.pl], i = Number(t.dataset.i);
+      if (!rows[i]) return;
+      rows[i][t.dataset.field] = t.dataset.field === "name" ? t.value : (Number(t.value) || 0);
+      render();
+      var sel = document.querySelector('[data-pl="' + t.dataset.pl + '"][data-field="' + t.dataset.field + '"][data-i="' + i + '"]');
+      if (sel) { sel.focus(); if (sel.setSelectionRange && t.dataset.field === "name") { var v = sel.value; sel.setSelectionRange(v.length, v.length); } }
+    }
+    revEl.addEventListener("input", onInput); costEl.addEventListener("input", onInput);
+    function onClick(e) {
+      var t = e.target; if (!t.dataset || !t.dataset.plDel) return;
+      state[t.dataset.plDel].splice(Number(t.dataset.i), 1); render();
+    }
+    revEl.addEventListener("click", onClick); costEl.addEventListener("click", onClick);
+    if (monthEl) monthEl.addEventListener("input", function () { state.month = monthEl.value; render(); });
+    if (fnEl) fnEl.addEventListener("input", function () { state.functions = Number(fnEl.value) || 0; render(); });
+    if (guestEl) guestEl.addEventListener("input", function () { state.guests = Number(guestEl.value) || 0; render(); });
+    var addRev = document.getElementById("plAddRev");
+    if (addRev) addRev.addEventListener("click", function () { state.rev.push({ name: "New revenue line", amt: 0 }); render(); });
+    var addCost = document.getElementById("plAddCost");
+    if (addCost) addCost.addEventListener("click", function () { state.cost.push({ name: "New cost line", amt: 0 }); render(); });
+    var reset = document.getElementById("plReset");
+    if (reset) reset.addEventListener("click", function () {
+      state = { month: "", functions: 0, guests: 0, rev: DEF_REV.map(function (r) { return { name: r.name, amt: 0 }; }), cost: DEF_COST.map(function (r) { return { name: r.name, amt: 0 }; }) };
+      if (monthEl) monthEl.value = ""; if (fnEl) fnEl.value = 0; if (guestEl) guestEl.value = 0;
+      render();
+    });
+    var copy = document.getElementById("plCopy");
+    if (copy) copy.addEventListener("click", function () {
+      var sumEl = document.getElementById("plSummary");
+      var text = sumEl ? sumEl.value : "";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { copy.textContent = "Copied ✓"; },
+          function () { copy.textContent = "Select the summary to copy"; });
+      } else if (sumEl) { sumEl.select(); copy.textContent = "Select the summary to copy"; }
     });
     render();
   })();

@@ -23,7 +23,7 @@ sellers need confidentiality (staff/competitors must not find out).
 - **Commission:** customer bookings 5% (3% for Pro), vendor orders 5%,
   staff placement per function, equipment sales small commission.
 
-## Site (v17, multi-page, no build step)
+## Site (v18, multi-page, no build step)
 
 Static HTML/CSS/JS, system fonts only, no external requests, relative links —
 works on GitHub Pages and Hostinger as-is.
@@ -56,7 +56,10 @@ works on GitHub Pages and Hostinger as-is.
 | `vendor-join.html` / `staff-join.html` | Dedicated joining pages: vendor ₹499/₹999 + 5% routed commission explained; staff free, halls pay per-function placement; intake forms |
 | `banquet-hall-vs-hotel-vs-lawn-vs-farmhouse.html` | Venue-type comparison guide (Article JSON-LD) |
 | `destination-wedding-venues-india.html` | Udaipur/Jaipur/Goa destination guide: venue types, logistics, permissions (Article JSON-LD) |
-| `search.html` + `search-index.js` | On-device site search over pages, guides, 230 venues, 113 services, 47 market listings (512 entries); ?q= deep link |
+| `search.html` + `search-index.js` | On-device site search over pages, guides, 230 venues, 113 services, 47 market listings (522 entries); ?q= deep link |
+| `owner-pl-tracker.html` | Owner monthly P&L tracker: editable revenue/cost lines, operating profit, margin, revenue per function/guest, copy-ready summary; localStorage only |
+| `explore-chennai.html` / `-jaipur` / `-kolkata` / `-lucknow` / `-greater-noida.html` | v18 city explore landings from listed cards, deep-linking to explore.html?city=… |
+| `sangeet-planning-guide.html` / `reception-planning-guide.html` / `wedding-day-emergency-kit.html` / `vendor-payment-schedule-guide.html` | v18 wedding guides (Article+FAQ JSON-LD) |
 | `budget-tracker.html` | Wedding/function budget tracker: total budget, categories, estimated vs actual, remaining, add/remove rows, copy-ready summary; localStorage only, nothing sent |
 | `banquet-hall-insurance-guide.html` / `banquet-hall-fire-safety-checklist.html` / `banquet-hall-parking-valet-planning.html` / `dj-sound-permissions-banquet-hall.html` | v16 owner guides: insurance covers/gaps, fire safety + NOC, parking/valet flow, DJ/noise/music permissions (Article+FAQ JSON-LD, verify-locally disclaimers) |
 | `hindi-membership.html` | Hinglish (Roman) membership explainer: Hall ₹999/₹1,999, Vendor ₹499/₹999, staff/customer free, commission + founding offer |
@@ -94,7 +97,7 @@ works on GitHub Pages and Hostinger as-is.
 | `banquet-hall-advance-payment-safety.html` | Advance safety guide: written confirmation, receipts, staged payments, red flags (Article JSON-LD) |
 | `manifest.webmanifest`, `icon.svg` | PWA basics: manifest (standalone, maroon theme) + SVG icon; theme-color meta on every page; consistent inline SVG favicon. **No service worker by design pre-launch** — avoids stale-cache serving old pages/fees before the domain and contact details are final; add one after launch with a versioned cache |
 | `.htaccess` | Hostinger/Apache: HTTPS + non-www redirect, gzip, asset cache, custom 404, security headers (HSTS commented until SSL verified) |
-| `404.html`, `sitemap.xml`, `robots.txt` | Branded 404; sitemap lists all 122 indexable URLs; robots point at banquetwala.in (canonical placeholder until domain is live) |
+| `404.html`, `sitemap.xml`, `robots.txt` | Branded 404; sitemap lists all 132 indexable URLs; robots point at banquetwala.in (canonical placeholder until domain is live) |
 | `styles.css`, `app.js` | Deep maroon + gold design, responsive mobile nav, listings/valuation/enquiry logic with element guards per page |
 
 Sample listings are clearly labelled samples everywhere — not real halls/offers.
@@ -115,6 +118,38 @@ and Explore services discovery cards: facts + source link only, prices
 indicative/starting, booking confirmed only after venue/provider
 confirmation; member inventory replaces discovery cards over time.
 
+
+## v18 — city landings complete + listing URLs + batch render everywhere
+
+- **City landings:** Chennai, Jaipur, Kolkata, Lucknow and Greater Noida
+  explore landings created from their listed cards (counts + price ranges
+  computed from explore.html). Every city with ≥4 cards now has a landing,
+  except Delhi and Noida, which are covered by `explore-delhi-ncr.html`
+  (with Gurugram, 3 cards); Palwal/Rewari (1 card each) have no landing.
+- **Listing-level source URLs:** the 6 WedMeGood Delhi-NCR venues that
+  pointed at a generic category page now link to exact listings
+  (Jubilee Banquets, Saffron by City Stay, Royale Palace by Khanak,
+  Le Luxe Banquet & Farm on WedMeGood; Moon Cloud on VenueLook and
+  The Acura BMK on VenueMonk, where no WedMeGood listing page surfaced —
+  source name and card facts updated to match those listings: Royale
+  ₹2,200+/2 rooms, Moon Cloud ₹1,499/₹1,599, Acura ₹900/₹1,400,
+  50–120 guests/89 rooms). SMERGERS generic links replaced with exact
+  listings: Hyderabad private theatre (asking updated ₹2.5 Cr → ₹2 Cr as
+  currently listed), Sahakar Nagar Bengaluru, Wardha stake, plus Haridwar
+  3-hall rent. Card hrefs and ItemList JSON-LD updated; benchmarks
+  regenerated for the three price changes.
+- **Batch rendering:** Services (113) and Market (47) now show 36 cards at
+  a time with "Show more" and "Showing X of Y" counts, like Explore;
+  filters/search/chips reset the batch. All cards remain in HTML for
+  SEO/no-JS.
+- **Guides:** sangeet planning, reception planning, wedding-day emergency
+  kit, vendor payment schedule (Article+FAQ JSON-LD), linked from guides
+  index + footer site-wide.
+- **Owner tool:** `owner-pl-tracker.html` — monthly revenue/cost lines
+  (add/remove), operating profit, margin, revenue per function/guest,
+  copy-ready summary, localStorage only (`banquetwalaOwnerPL`).
+- 143 files, 133 HTML pages (132 indexable + 404), search index 522,
+  sitemap 132. Cards unchanged: 230 venues / 113 services / 47 market.
 
 ## v17 — quality round: link/data/SEO audits + batch render + 3 guides
 
