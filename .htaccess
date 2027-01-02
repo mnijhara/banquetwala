@@ -1,0 +1,59 @@
+# Banquetwala — Hostinger / Apache launch config (v8)
+# Canonical host: https://banquetwala.in (non-www). Verify after deploy:
+# http://, https://www. and http://www. should all land on https://banquetwala.in/
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Force HTTPS + non-www in one redirect (avoids chains).
+  # X-Forwarded-Proto check keeps this safe behind Hostinger's proxy/SSL
+  # termination so it cannot redirect-loop when HTTPS is already on.
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L,NE]
+</IfModule>
+
+# Custom 404 (branded page at site root)
+ErrorDocument 404 /404.html
+
+# Compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml text/plain application/xml
+</IfModule>
+
+# Cache: static assets 30 days, HTML revalidated so price/content edits show fast
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 30 days"
+  ExpiresByType application/javascript "access plus 30 days"
+  ExpiresByType text/javascript "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType application/manifest+json "access plus 7 days"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|svg)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+
+  # Security headers (safe for a static site; no CSP so inline JSON-LD
+  # and the inline SVG favicon keep working)
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set X-Frame-Options "SAMEORIGIN"
+  # HSTS: enable only AFTER https://banquetwala.in is verified working
+  # with a valid certificate — uncomment the next line then.
+  # Header set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+</IfModule>
+
+# Don't list directories; block dotfiles except ACME/SSL validation
+Options -Indexes
+<FilesMatch "^\.(?!well-known)">
+  Require all denied
+</FilesMatch>

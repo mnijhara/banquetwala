@@ -23,7 +23,7 @@ sellers need confidentiality (staff/competitors must not find out).
 - **Commission:** customer bookings 5% (3% for Pro), vendor orders 5%,
   staff placement per function, equipment sales small commission.
 
-## Site (v7, multi-page, no build step)
+## Site (v8, multi-page, no build step)
 
 Static HTML/CSS/JS, system fonts only, no external requests, relative links —
 works on GitHub Pages and Hostinger as-is.
@@ -62,6 +62,7 @@ works on GitHub Pages and Hostinger as-is.
 | `explore.html` | Customer venue explorer: 56 factual venue cards — Delhi NCR 21 (12 Tivoli-group, 6 WedMeGood, 2 Sea of Seats, 1 Instagram) + Mumbai 5, Pune 5, Kolkata 5, Bengaluru 4, Hyderabad 4, Chennai 4, Jaipur 4, Lucknow 4 (mostly WedMeGood; Chowmahalla Palace omitted — ceremony permission/capacity/rent conflicted across sources) with capacity, indicative price/plate, rooms, source links; filters city/guests/budget/type, search, sort price/capacity; "Enquire to book" prefills book-a-hall form via ?venue= (copy-ready, no fake instant booking). Discovery only — no copied photos/descriptions/reviews/phones |
 | `services.html` | Services directory for every category: 50 factual cards — caterers 3, decor/planners 2 (DJ included in packages, labelled), photography/film 5, staff agencies 4, used equipment/supplies 6, makeup artists 6, mehendi artists 6, standalone DJs 6, tent/furniture rental 6, valet/parking 6 — indicative prices, source links, category/city/budget filters + search, ?cat= deep links from staff/vendors/equipment pages; "Enquire" prefills the relevant form via ?service=. "List your service" CTA (vendors ₹499/₹999, staff free) |
 | `manifest.webmanifest`, `icon.svg` | PWA basics: manifest (standalone, maroon theme) + SVG icon; theme-color meta on every page; consistent inline SVG favicon. **No service worker by design pre-launch** — avoids stale-cache serving old pages/fees before the domain and contact details are final; add one after launch with a versioned cache |
+| `.htaccess` | Hostinger/Apache: HTTPS + non-www redirect, gzip, asset cache, custom 404, security headers (HSTS commented until SSL verified) |
 | `404.html`, `sitemap.xml`, `robots.txt` | Branded 404; sitemap lists all 40 indexable URLs; robots point at banquetwala.in (canonical placeholder until domain is live) |
 | `styles.css`, `app.js` | Deep maroon + gold design, responsive mobile nav, listings/valuation/enquiry logic with element guards per page |
 
@@ -82,6 +83,83 @@ cards rather than copying new listing content. Same rule for Explore venues
 and Explore services discovery cards: facts + source link only, prices
 indicative/starting, booking confirmed only after venue/provider
 confirmation; member inventory replaces discovery cards over time.
+
+## v8 — launch readiness (site goes live before it is "finished")
+
+Mitesh will purchase Hostinger and link GitHub; improvements keep deploying
+continuously from `main` after launch. v8 adds:
+
+- **Single contact config** — see below.
+- **`.htaccess`** (Hostinger/Apache): HTTPS + non-www canonical redirect
+  (`https://banquetwala.in`), gzip, 30-day cache for CSS/JS/SVG, HTML
+  no-cache so edits show fast, custom 404, security headers
+  (nosniff / Referrer-Policy / X-Frame-Options). HSTS line is present but
+  commented out — enable it only after HTTPS is verified working.
+  **Verify after deploy:** `http://banquetwala.in`, `http://www.…` and
+  `https://www.…` all land on `https://banquetwala.in/` with no loop,
+  a missing URL shows the branded 404, and pages/forms still work.
+  (Locally only syntax/structure could be checked — no Apache here —
+  so the live check above is the real test. If anything loops or 500s,
+  delete/rename `.htaccess` in hPanel File Manager; the site works
+  without it, just without redirects/caching.)
+- **SEO:** ItemList JSON-LD on Explore (56 venues), Services (50) and
+  Market listings (11) — names + source URLs only; BreadcrumbList JSON-LD
+  on guides + 9 city pages; `hreflang` en / hi-Latn / x-default between
+  home and `hindi.html`; `og:image` = `https://banquetwala.in/icon.svg`
+  on every page (placeholder until a proper share image is made).
+
+### Contact config — where to paste WhatsApp number / email
+
+Open **`app.js`** and edit only the clearly-marked `CONFIG` block at the
+very top of the file:
+
+```js
+var CONFIG = {
+  whatsappNumber: "",   // e.g. "919999999999" — country code + number, digits only
+  email: ""             // e.g. "hello@banquetwala.in"
+};
+```
+
+That is the only change needed. While both are empty, every form stays
+copy-only and no send buttons or broken links appear. Once filled, all
+enquiry / booking / intake forms and the shortlist automatically gain
+**Send on WhatsApp** (`wa.me` link, message prefilled) and
+**Send by email** (`mailto:`, subject + body prefilled) buttons.
+Invalid values (too-short number, malformed email) are ignored safely.
+Test on the live site after pushing: submit one form and tap each button.
+
+### Launch checklist
+
+1. **Domain** — buy `banquetwala.in` on Hostinger (was available
+   2027-01-01; consider `.online`/`.co.in` defensively later; `.com` is
+   parked/for sale). Canonical URLs, sitemap, robots, OG and JSON-LD
+   already assume `https://banquetwala.in/` — if a different domain is
+   chosen, find-replace it everywhere before launch.
+2. **Hostinger website + Git connect** — hPanel → Websites → Add website
+   (domain above) → Git: connect GitHub, repository
+   `mnijhara/banquetwala`, branch `main`, root directory = site root
+   (`public_html`, no subfolder, no build command — static files deploy
+   as-is, including `.htaccess`). Enable auto-deploy on push if offered.
+   Confirm the first deploy completes and the homepage loads.
+3. **SSL** — hPanel → SSL: install/activate the free certificate for
+   `banquetwala.in` **and** `www`, force HTTPS if hPanel offers it, then
+   run the `.htaccess` verification above. Only then uncomment HSTS.
+4. **Contact config** — paste WhatsApp number/email into `CONFIG` in
+   `app.js` (above), push, and test one enquiry end-to-end on a phone.
+5. **Google Search Console** — add property `banquetwala.in` (domain
+   property + DNS TXT, or URL-prefix + HTML file), submit
+   `https://banquetwala.in/sitemap.xml`, request indexing for home,
+   Explore, Services and Market listings. Add Bing Webmaster Tools too
+   (can import from Search Console).
+6. **Analytics decision** — none installed by design (zero external
+   requests). Decide: none / privacy-friendly (Plausible/Umami) /
+   GA4. If added, update `privacy.html` to disclose it first.
+7. **First member onboarding** — founding halls via chacha's network
+   (internal scripts above): list real halls confidentially, replace
+   discovery/sample prominence with member inventory over time, and
+   re-check or remove stale discovery cards (checked 2 Jan 2027).
+8. **Before first deal** — legal entity/GST, written mandate +
+   confidentiality template, success-fee agreement (see Open inputs).
 
 ## INTERNAL ONLY — outreach templates (do NOT publish on the site)
 
@@ -157,8 +235,8 @@ confirmation; member inventory replaces discovery cards over time.
 3. **Pushing** — v3 was pushed to `mnijhara/banquetwala` main
    (commit 25c060a, 2027-01-01). Per Mitesh's standing instruction that night
    ("don't ask push always"), tested improvements are pushed directly to main
-   without asking each time; v7 is built locally for the parent to push
-   (v6 was pushed as commit 884a0c41526297691078dd9d83b3bc98b7645685, 48 files).
+   without asking each time; v8 is built locally for the parent to push
+   (v7 was pushed as commit 85fcb7e6124234c27801b144891bb540a5114405, 48 files).
 4. **First real listings** — 5–10 confidential seller/lease listings or buyer
    requirements via chacha's network (city, capacity, owned/leased, expected
    price/rent, revenue range) to replace/augment the sample format.

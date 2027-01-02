@@ -1,5 +1,20 @@
-// Banquetwala v7 — static site, no backend, no external requests.
+// Banquetwala v8 — static site, no backend, no external requests.
 // Sample listings illustrate format only; real listings are confidential.
+// ============================================================
+// CONTACT CONFIG — EDIT ONLY THIS BLOCK when contact details are ready.
+// Paste the public WhatsApp number (country code + number, digits only,
+// e.g. "919999999999") and/or public email between the quotes below.
+// While both are empty, every form stays copy-only and no send buttons
+// or broken links appear. Once filled, all enquiry / booking / intake /
+// shortlist forms automatically gain "Send on WhatsApp" and
+// "Send by email" buttons with the message prefilled. Nothing else
+// in this file needs to change.
+// ============================================================
+var CONFIG = {
+  whatsappNumber: "",
+  email: ""
+};
+
 (function () {
   "use strict";
 
@@ -12,6 +27,25 @@
       toggle.setAttribute("aria-expanded", String(open));
       toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     });
+  }
+
+
+  // ---- Contact send buttons (driven by CONFIG at top of file) ----
+  function contactConfigured() {
+    var wa = String(CONFIG.whatsappNumber || "").replace(/[^0-9]/g, "");
+    var em = String(CONFIG.email || "").trim();
+    return { wa: /^[0-9]{10,15}$/.test(wa) ? wa : "",
+             email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em) ? em : "" };
+  }
+  function contactButtons(text, subject) {
+    var c = contactConfigured(), out = "";
+    if (c.wa) out += ' <a class="btn btn-gold small" target="_blank" rel="noopener noreferrer" href="https://wa.me/' + c.wa + "?text=" + encodeURIComponent(text) + '">Send on WhatsApp</a>';
+    if (c.email) out += ' <a class="btn btn-ghost small" href="mailto:' + c.email + "?subject=" + encodeURIComponent(subject || "Banquetwala enquiry") + "&body=" + encodeURIComponent(text) + '">Send by email</a>';
+    return out;
+  }
+  function readyIntro(copyText, sendText) {
+    var c = contactConfigured();
+    return (c.wa || c.email) ? sendText : copyText;
   }
 
   // ---- Sample listings (home page only) ----
@@ -405,8 +439,12 @@
       ].filter(Boolean);
       var text = lines.join("\n");
       var box = document.getElementById("enquiryResult");
-      box.innerHTML = "<strong>Your enquiry is ready.</strong> Copy it and send it to us on WhatsApp/email once our contact details are published here — founding enquiries are handled personally and kept confidential.<pre></pre>" +
-        '<button type="button" class="btn btn-gold small" id="copyEnquiry">Copy enquiry</button>';
+      box.innerHTML = "<strong>Your enquiry is ready.</strong> " +
+        readyIntro("Copy it and send it to us on WhatsApp/email once our contact details are published here — founding enquiries are handled personally and kept confidential.",
+                   "Send it to us using a button below, or copy it — founding enquiries are handled personally and kept confidential.") +
+        "<pre></pre>" +
+        '<button type="button" class="btn btn-gold small" id="copyEnquiry">Copy enquiry</button>' +
+        contactButtons(text, "Banquetwala enquiry");
       box.querySelector("pre").textContent = text;
       box.classList.add("show");
       document.getElementById("copyEnquiry").addEventListener("click", function (ev) {
@@ -462,8 +500,12 @@
       }
       var text = lines.join("\n");
       var copyId = resultId + "Copy";
-      box.innerHTML = "<strong>Your message is ready.</strong> Copy it and send it to us on WhatsApp/email once our contact details are published here — it stays confidential and nothing was uploaded.<pre></pre>" +
-        '<button type="button" class="btn btn-gold small" id="' + copyId + '">Copy message</button>';
+      box.innerHTML = "<strong>Your message is ready.</strong> " +
+        readyIntro("Copy it and send it to us on WhatsApp/email once our contact details are published here — it stays confidential and nothing was uploaded.",
+                   "Send it to us using a button below, or copy it — it stays confidential and nothing was uploaded.") +
+        "<pre></pre>" +
+        '<button type="button" class="btn btn-gold small" id="' + copyId + '">Copy message</button>' +
+        contactButtons(text, heading);
       box.querySelector("pre").textContent = text;
       box.classList.add("show");
       document.getElementById(copyId).addEventListener("click", function (ev) {
@@ -687,7 +729,10 @@
             return "<tr><th scope=\"row\">" + row[0] + "</th>" + venues.map(function (v) { return "<td>" + esc(v[row[1]] || "On request") + "</td>"; }).join("") + "</tr>";
           }).join("") + "</tbody></table></div><p class=\"muted small\">Prices indicative/starting as publicly stated — confirm with each venue.</p>";
       }
+      var shortlistText = "Banquetwala — my shortlist enquiry\nPlease confirm availability and final quote for each:\n" +
+        list.map(function (x, i) { return (i + 1) + ". " + x.name + " (" + x.kind + ", " + x.city + ") — " + x.price + " [indicative]"; }).join("\n");
       html += "<div class=\"cta-row\"><a class=\"btn btn-gold\" href=\"book-a-hall.html?shortlist=1\">Send one enquiry for my shortlist</a>" +
+        contactButtons(shortlistText, "Banquetwala — shortlist enquiry") +
         "<button type=\"button\" class=\"btn btn-ghost\" id=\"clearShortlist\">Clear shortlist</button></div>" + recentHtml();
       box.innerHTML = html;
       box.querySelectorAll("[data-remove]").forEach(function (b) {
