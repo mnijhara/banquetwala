@@ -1,5 +1,5 @@
 {
-  "name": "Banquetwala \u2014 Banquet halls ka apna wala",
+  "name": "Banquetwala — Banquet halls ka apna wala",
   "short_name": "Banquetwala",
   "description": "Buy, sell, lease and run banquet halls in India: confidential deals, customers, staff, vendors and supplies.",
   "lang": "en-IN",
@@ -12,6 +12,18 @@
     {
       "src": "icon.svg",
       "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    },
+    {
+      "src": "og-image.svg",
+      "sizes": "1200x630",
       "type": "image/svg+xml",
       "purpose": "any"
     }

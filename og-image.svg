@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#2b0f14"/>
+  <rect x="36" y="36" width="1128" height="558" rx="28" fill="none" stroke="#d4a017" stroke-width="3"/>
+  <circle cx="600" cy="168" r="72" fill="#d4a017"/>
+  <text x="600" y="196" font-family="Georgia, serif" font-size="92" text-anchor="middle" fill="#2b0f14">B</text>
+  <text x="600" y="330" font-family="Georgia, serif" font-size="96" text-anchor="middle" fill="#fdf6e0">Banquet<tspan fill="#d4a017">wala</tspan></text>
+  <text x="600" y="398" font-family="Georgia, serif" font-size="40" font-style="italic" text-anchor="middle" fill="#e8d9b0">Banquet halls ka apna wala</text>
+  <text x="600" y="478" font-family="Arial, sans-serif" font-size="34" text-anchor="middle" fill="#ffffff">Buy · Sell · Lease · Book banquet halls in India</text>
+  <text x="600" y="532" font-family="Arial, sans-serif" font-size="28" text-anchor="middle" fill="#cbb98a">Customers · Staff · Vendors · Confidential deals</text>
+</svg>

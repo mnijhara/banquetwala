@@ -219,3 +219,7 @@ a{overflow-wrap:break-word}
 .check-list{list-style:none;padding:0;display:grid;gap:.6rem}
 .check-list label{display:flex;gap:.6rem;align-items:flex-start;font-weight:400}
 .check-list input[type="checkbox"]{width:1.25rem;height:1.25rem;min-height:0;flex:none;margin-top:.15rem}
+
+/* v14 pitch one-pager */
+.pitch-sheet .notice{border:1px dashed var(--gold);padding:.6rem .8rem}
+@media print{.pitch-sheet .notice{display:none}.pitch-sheet{font-size:10.5pt}.pitch-sheet h2{margin:.5rem 0 .25rem}.pitch-sheet .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem}}
