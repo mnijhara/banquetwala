@@ -23,7 +23,7 @@ sellers need confidentiality (staff/competitors must not find out).
 - **Commission:** customer bookings 5% (3% for Pro), vendor orders 5%,
   staff placement per function, equipment sales small commission.
 
-## Site (v9, multi-page, no build step)
+## Site (v10, multi-page, no build step)
 
 Static HTML/CSS/JS, system fonts only, no external requests, relative links —
 works on GitHub Pages and Hostinger as-is.
@@ -34,7 +34,9 @@ works on GitHub Pages and Hostinger as-is.
 | `sell.html` | Confidential sale/lease/partner guide, process, documents & licences checklist, what moves price up |
 | `buy.html` | Buyer/operator/investor process + due-diligence checklist (money, property/lease, licences, operations) |
 | `valuation.html` | Indicative calculator: revenue, margin, owned/leased, lease years, capacity, city type → value range, per-guest value, 1–2% fee estimate; what moves value |
-| `membership.html` | Plans + full commission table + why membership + commission |
+| `membership.html` | Plans + comparison table (Hall Member ₹999 / Pro ₹1,999 / Vendor ₹499 / Vendor Pro ₹999) + illustrative one-extra-booking-covers-membership ROI maths + commission table |
+| `owner-dashboard.html` | Owner dashboard DEMO (sample data labelled everywhere): sample enquiries, empty dates, membership status mock UI showing what membership gives; no real numbers presented as actuals |
+| `explore-ahmedabad.html` / `-surat` / `-indore` / `-bhopal` / `-patna` / `-kochi` / `-coimbatore` / `-nagpur.html` | v10 city explore landings (4 cards each) deep-linking to explore.html?city=… |
 | `faq.html` | Full FAQ (with FAQPage JSON-LD) |
 | `privacy.html` / `terms.html` | Plain-language privacy (form runs in-browser, nothing uploaded) and terms (fees in writing, no guarantees, verify title/licences) |
 | `guides.html` | Guides + city + tools index |
@@ -58,18 +60,18 @@ works on GitHub Pages and Hostinger as-is.
 | `book-a-hall.html` | Customers layer: families/corporates booking enquiry (city, date, guests, budget per plate/total, event type, food preference) → copy-ready message; empty-date deals explained honestly, no fake availability/deals |
 | `hindi.html` | Full Hinglish/Hindi (Roman script) landing page for hall owners: sell/lease/buy/partner/equipment, process, staff/vendors/customers, membership + founding offer, FAQ; linked from nav/footer/home |
 | `wedding-season-planning-for-hall-owners.html` | Owner guide: empty dates, weekday corporate events, pricing discipline, staffing/licences, cash-flow basics; auspicious dates vary by year/community (Article JSON-LD) |
-| `market-listings.html` | Market watch: 11 factual summary cards (9 individual + 2 category) of banquet halls publicly listed on SMERGERS/Makaan24/99acres/Instagram, checked 2 Jan 2027, with source links and city/type/budget filters. Facts only — no copied descriptions/photos/contact numbers; clearly third-party, not Banquetwala mandates; sample listings kept separate |
-| `explore.html` | Customer venue explorer: 56 factual venue cards — Delhi NCR 21 (12 Tivoli-group, 6 WedMeGood, 2 Sea of Seats, 1 Instagram) + Mumbai 5, Pune 5, Kolkata 5, Bengaluru 4, Hyderabad 4, Chennai 4, Jaipur 4, Lucknow 4 (mostly WedMeGood; Chowmahalla Palace omitted — ceremony permission/capacity/rent conflicted across sources) with capacity, indicative price/plate, rooms, source links; filters city/guests/budget/type, search, sort price/capacity; "Enquire to book" prefills book-a-hall form via ?venue= (copy-ready, no fake instant booking). Discovery only — no copied photos/descriptions/reviews/phones |
-| `services.html` | Services directory for every category: 50 factual cards — caterers 3, decor/planners 2 (DJ included in packages, labelled), photography/film 5, staff agencies 4, used equipment/supplies 6, makeup artists 6, mehendi artists 6, standalone DJs 6, tent/furniture rental 6, valet/parking 6 — indicative prices, source links, category/city/budget filters + search, ?cat= deep links from staff/vendors/equipment pages; "Enquire" prefills the relevant form via ?service=. "List your service" CTA (vendors ₹499/₹999, staff free) |
+| `market-listings.html` | Market watch: 29 factual summary cards (27 individual + 2 category) of banquet halls publicly listed on SMERGERS/IndiaBizForSale/99acres/Makaan24/Instagram, checked 2 Jan 2027, with source links and city/type/budget filters. Facts only — no copied descriptions/photos/contact numbers; clearly third-party, not Banquetwala mandates; sample listings kept separate |
+| `explore.html` | Customer venue explorer: 88 factual venue cards across Delhi NCR, Mumbai, Bengaluru, Hyderabad, Pune, Chennai, Kolkata, Jaipur, Lucknow, Ahmedabad, Surat, Indore, Bhopal, Patna, Kochi, Coimbatore and Nagpur (mostly WedMeGood/Shaadiwaale) with capacity, indicative price/plate, rooms, source links; filters, search, sort, shortlist/compare; Enquire prefills book-a-hall. Discovery only — no copied photos/descriptions/reviews/phones |
+| `services.html` | Services directory: 68 factual cards — caterers, decor/planners, photography/film, staff agencies, used equipment/supplies, makeup, mehendi, DJs, tent/furniture rental, valet/parking, plus v10 dhol & band, bartenders, live counters/chaat, LED & sound rental, generator/power rental and cleaning (3 each) — indicative prices, source links, category/city/budget filters + search, ?cat= deep links; Enquire prefills form. List your service" CTA (vendors ₹499/₹999, staff free) |
 | `cost-calculator.html` | Wedding/function cost calculator: guests, price/plate, decor, photo, DJ, makeup, mehendi, misc, GST toggle → itemised estimate, per-guest cost, budget band; illustrative presets; copy-ready summary |
 | `explore-delhi-ncr.html` / `-mumbai.html` / `-bengaluru.html` / `-hyderabad.html` | City explore landing pages (SEO intro + listed-card range) deep-linking to `explore.html?city=…` (comma list supported for Delhi NCR) — single source of truth stays on explore.html |
 | `empty-date-offers.html` | Owner tool: submit off-peak empty-date offers (dates, capacity, offer price, minimum guests, confidentiality) → copy-ready message |
-| `price-per-plate-benchmarks.html` | Min/median/max starting price per plate by city computed from the 53 priced Explore cards checked 2 Jan 2027 — summary of listed cards, not market statistics |
+| `price-per-plate-benchmarks.html` | Min/median/max starting price per plate by city computed from the 84 priced Explore cards checked 2 Jan 2027 — summary of listed cards, not market statistics |
 | `questions-to-ask-before-booking-banquet-hall.html` | Booking checklist guide: inclusions, taxes, minimum guests, timings, advance/cancellation (Article JSON-LD) |
 | `banquet-hall-advance-payment-safety.html` | Advance safety guide: written confirmation, receipts, staged payments, red flags (Article JSON-LD) |
 | `manifest.webmanifest`, `icon.svg` | PWA basics: manifest (standalone, maroon theme) + SVG icon; theme-color meta on every page; consistent inline SVG favicon. **No service worker by design pre-launch** — avoids stale-cache serving old pages/fees before the domain and contact details are final; add one after launch with a versioned cache |
 | `.htaccess` | Hostinger/Apache: HTTPS + non-www redirect, gzip, asset cache, custom 404, security headers (HSTS commented until SSL verified) |
-| `404.html`, `sitemap.xml`, `robots.txt` | Branded 404; sitemap lists all 49 indexable URLs; robots point at banquetwala.in (canonical placeholder until domain is live) |
+| `404.html`, `sitemap.xml`, `robots.txt` | Branded 404; sitemap lists all 58 indexable URLs; robots point at banquetwala.in (canonical placeholder until domain is live) |
 | `styles.css`, `app.js` | Deep maroon + gold design, responsive mobile nav, listings/valuation/enquiry logic with element guards per page |
 
 Sample listings are clearly labelled samples everywhere — not real halls/offers.
@@ -89,6 +91,24 @@ cards rather than copying new listing content. Same rule for Explore venues
 and Explore services discovery cards: facts + source link only, prices
 indicative/starting, booking confirmed only after venue/provider
 confirmation; member inventory replaces discovery cards over time.
+
+## v10 — exhaustive discovery expansion + owner dashboard demo
+
+- Market listings 11 → 29 cards (+18: Tirupati convention centre ₹11 Cr,
+  Hyderabad wedding-resort investment ₹2 Cr, Keesara venue, Chennai
+  Arumbakkam, Bengaluru Sahakar Nagar/Carmelaram/KR Puram, Wardha stake,
+  Haridwar rent, Kolkata Tangra/Nayabad, Chennai Egmore) — facts only,
+  exact source URLs, checked 2 Jan 2027.
+- Explore venues 56 → 88 (+32: Ahmedabad, Surat, Indore, Bhopal, Patna,
+  Kochi, Coimbatore, Nagpur × 4) + 8 new city explore landings.
+- Services 50 → 68 (+18: dhol & band, bartenders, live counters/chaat,
+  LED & sound rental, generator/power rental, cleaning × 3).
+- Owner dashboard demo page (sample-labelled), membership comparison
+  table + illustrative ROI, home audience router, FAQ 7 → 11.
+- Benchmarks recomputed from 84 priced cards; ItemList/FAQ JSON-LD
+  regenerated from actual cards/questions; sitemap 58 indexable URLs;
+  67 files / 59 HTML pages total. Built locally; parent pushes incl.
+  `.htaccess`.
 
 ## v9 — calculator, venue details, city landings, owner tools
 
@@ -132,7 +152,7 @@ continuously from `main` after launch. v8 adds:
   so the live check above is the real test. If anything loops or 500s,
   delete/rename `.htaccess` in hPanel File Manager; the site works
   without it, just without redirects/caching.)
-- **SEO:** ItemList JSON-LD on Explore (56 venues), Services (50) and
+- **SEO:** ItemList JSON-LD on Explore (88 venues), Services (68) and
   Market listings (11) — names + source URLs only; BreadcrumbList JSON-LD
   on guides + 9 city pages; `hreflang` en / hi-Latn / x-default between
   home and `hindi.html`; `og:image` = `https://banquetwala.in/icon.svg`
