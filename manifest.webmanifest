@@ -1,0 +1,19 @@
+{
+  "name": "Banquetwala \u2014 Banquet halls ka apna wala",
+  "short_name": "Banquetwala",
+  "description": "Buy, sell, lease and run banquet halls in India: confidential deals, customers, staff, vendors and supplies.",
+  "lang": "en-IN",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#2b0f14",
+  "theme_color": "#2b0f14",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

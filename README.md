@@ -23,7 +23,7 @@ sellers need confidentiality (staff/competitors must not find out).
 - **Commission:** customer bookings 5% (3% for Pro), vendor orders 5%,
   staff placement per function, equipment sales small commission.
 
-## Site (v5, multi-page, no build step)
+## Site (v6, multi-page, no build step)
 
 Static HTML/CSS/JS, system fonts only, no external requests, relative links —
 works on GitHub Pages and Hostinger as-is.
@@ -55,7 +55,14 @@ works on GitHub Pages and Hostinger as-is.
 | `licences-required-for-banquet-hall.html` | General licences guide (fire NOC, FSSAI, trade, excise, music, pollution) with verify-locally disclaimer |
 | `banquet-hall-lease-agreement-checklist.html` | Lease checklist: term, escalation, deposit, licence consent, exit/renewal |
 | `how-to-price-banquet-hall-for-sale.html` | Pricing guide: property vs business, EBITDA multiple, asking-range discipline |
-| `404.html`, `sitemap.xml`, `robots.txt` | Branded 404; sitemap lists all 34 indexable URLs; robots point at banquetwala.in (canonical placeholder until domain is live) |
+| `book-a-hall.html` | Customers layer: families/corporates booking enquiry (city, date, guests, budget per plate/total, event type, food preference) → copy-ready message; empty-date deals explained honestly, no fake availability/deals |
+| `hindi.html` | Full Hinglish/Hindi (Roman script) landing page for hall owners: sell/lease/buy/partner/equipment, process, staff/vendors/customers, membership + founding offer, FAQ; linked from nav/footer/home |
+| `wedding-season-planning-for-hall-owners.html` | Owner guide: empty dates, weekday corporate events, pricing discipline, staffing/licences, cash-flow basics; auspicious dates vary by year/community (Article JSON-LD) |
+| `market-listings.html` | Market watch: 11 factual summary cards (9 individual + 2 category) of banquet halls publicly listed on SMERGERS/Makaan24/99acres/Instagram, checked 2 Jan 2027, with source links and city/type/budget filters. Facts only — no copied descriptions/photos/contact numbers; clearly third-party, not Banquetwala mandates; sample listings kept separate |
+| `explore.html` | Customer venue explorer: 21 factual venue cards (12 Tivoli-group, 6 WedMeGood Delhi NCR, 2 Sea of Seats, 1 Instagram) with capacity, indicative price/plate, rooms, source links; filters city/guests/budget/type, search, sort price/capacity; "Enquire to book" prefills book-a-hall form via ?venue= (copy-ready, no fake instant booking). Discovery only — no copied photos/descriptions/reviews/phones |
+| `services.html` | Services directory for every category: 20 factual cards — caterers 3, decor/planners 2 (DJ included in packages, labelled), photography/film 5, staff agencies 4, used equipment/supplies 6 — indicative prices, source links, category/city/budget filters + search, ?cat= deep links from staff/vendors/equipment pages; "Enquire" prefills the relevant form via ?service=. "List your service" CTA (vendors ₹499/₹999, staff free) |
+| `manifest.webmanifest`, `icon.svg` | PWA basics: manifest (standalone, maroon theme) + SVG icon; theme-color meta on every page; consistent inline SVG favicon. **No service worker by design pre-launch** — avoids stale-cache serving old pages/fees before the domain and contact details are final; add one after launch with a versioned cache |
+| `404.html`, `sitemap.xml`, `robots.txt` | Branded 404; sitemap lists all 40 indexable URLs; robots point at banquetwala.in (canonical placeholder until domain is live) |
 | `styles.css`, `app.js` | Deep maroon + gold design, responsive mobile nav, listings/valuation/enquiry logic with element guards per page |
 
 Sample listings are clearly labelled samples everywhere — not real halls/offers.
@@ -63,6 +70,17 @@ Real listings stay confidential; city pages claim no inventory counts. Guide
 figures are labelled illustrative, not market statistics. Enquiry/intake forms
 build copy-ready messages in the browser with required-field validation
 (no backend yet, no contact details published yet).
+
+v6 polish: sticky mobile CTA bar (List your hall / Buyer requirement), card
+hover/focus lift, dark footer, print stylesheet, reduced-motion respect,
+44px+ tap targets, aria-invalid + aria-live form errors, `app.js` deferred.
+Market listings are third-party public facts with source links (the only
+external hrefs on that page, rel=noopener) — never present them as
+Banquetwala inventory or mandates, and re-check/refresh or remove stale
+cards rather than copying new listing content. Same rule for Explore venues
+and Explore services discovery cards: facts + source link only, prices
+indicative/starting, booking confirmed only after venue/provider
+confirmation; member inventory replaces discovery cards over time.
 
 ## INTERNAL ONLY — outreach templates (do NOT publish on the site)
 
@@ -138,8 +156,8 @@ build copy-ready messages in the browser with required-field validation
 3. **Pushing** — v3 was pushed to `mnijhara/banquetwala` main
    (commit 25c060a, 2027-01-01). Per Mitesh's standing instruction that night
    ("don't ask push always"), tested improvements are pushed directly to main
-   without asking each time; v5 is built locally for the parent to push
-   (v4 was pushed as commit 979362296bb2eece16e8ff29b765a795b7870338, 31 files).
+   without asking each time; v6 is built locally for the parent to push
+   (v5 was pushed as commit 129e7b6e8a2bdb9fa5d6f55ad14a3bbcba2318d2, 40 files).
 4. **First real listings** — 5–10 confidential seller/lease listings or buyer
    requirements via chacha's network (city, capacity, owned/leased, expected
    price/rent, revenue range) to replace/augment the sample format.

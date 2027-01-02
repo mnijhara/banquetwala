@@ -1,4 +1,4 @@
-// Banquetwala v5 — static site, no backend, no external requests.
+// Banquetwala v6 — static site, no backend, no external requests.
 // Sample listings illustrate format only; real listings are confidential.
 (function () {
   "use strict";
@@ -160,6 +160,161 @@
     renderPageListings();
   }
 
+
+  // ---- Market listings filters (third-party summary cards) ----
+  var marketGrid = document.getElementById("marketGrid");
+  if (marketGrid) {
+    var mType = "all";
+    var mCity = document.getElementById("marketCity");
+    var mBudget = document.getElementById("marketBudget");
+    var noMarket = document.getElementById("noMarket");
+    function renderMarket() {
+      var visible = 0;
+      marketGrid.querySelectorAll(".market-card").forEach(function (card) {
+        var budget = card.dataset.budget === "" ? null : parseFloat(card.dataset.budget);
+        var show = (mType === "all" || card.dataset.type === mType) &&
+          (mCity.value === "all" || card.dataset.city === mCity.value) &&
+          (mBudget.value === "all" || (budget !== null && budget <= parseFloat(mBudget.value)));
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      if (noMarket) noMarket.hidden = visible > 0;
+    }
+    document.querySelectorAll("[data-mfilter]").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        document.querySelectorAll("[data-mfilter]").forEach(function (c) {
+          c.classList.remove("active"); c.setAttribute("aria-pressed", "false");
+        });
+        chip.classList.add("active"); chip.setAttribute("aria-pressed", "true");
+        mType = chip.dataset.mfilter;
+        renderMarket();
+      });
+    });
+    [mCity, mBudget].forEach(function (sel) { if (sel) sel.addEventListener("change", renderMarket); });
+    renderMarket();
+  }
+
+
+  // ---- Explore venues: filter / search / sort ----
+  var venueGrid = document.getElementById("venueGrid");
+  if (venueGrid) {
+    var vSearch = document.getElementById("venueSearch");
+    var vCity = document.getElementById("venueCity");
+    var vGuests = document.getElementById("venueGuests");
+    var vBudget = document.getElementById("venueBudget");
+    var vType = document.getElementById("venueType");
+    var vSort = document.getElementById("venueSort");
+    var noVenues = document.getElementById("noVenues");
+    var venueCount = document.getElementById("venueCount");
+    var venueCards = Array.prototype.slice.call(venueGrid.querySelectorAll(".venue-card"));
+    function renderVenues() {
+      var q = vSearch.value.trim().toLowerCase();
+      var visible = venueCards.filter(function (card) {
+        var price = card.dataset.price === "" ? null : parseFloat(card.dataset.price);
+        var guests = vGuests.value === "all" ? null : parseFloat(vGuests.value);
+        return (!q || card.dataset.search.indexOf(q) !== -1) &&
+          (vCity.value === "all" || card.dataset.city === vCity.value) &&
+          (vType.value === "all" || card.dataset.type === vType.value) &&
+          (guests === null || (parseFloat(card.dataset.mincap) <= guests && guests <= parseFloat(card.dataset.maxcap))) &&
+          (vBudget.value === "all" || (price !== null && price <= parseFloat(vBudget.value)));
+      });
+      var sorted = visible.slice();
+      if (vSort.value === "priceAsc" || vSort.value === "priceDesc") {
+        sorted.sort(function (a, b) {
+          var pa = a.dataset.price === "" ? Infinity : parseFloat(a.dataset.price);
+          var pb = b.dataset.price === "" ? Infinity : parseFloat(b.dataset.price);
+          return vSort.value === "priceAsc" ? pa - pb : (pb === Infinity ? -1 : pa === Infinity ? 1 : pb - pa);
+        });
+      } else if (vSort.value === "capacityDesc") {
+        sorted.sort(function (a, b) { return parseFloat(b.dataset.maxcap) - parseFloat(a.dataset.maxcap); });
+      }
+      venueCards.forEach(function (card) { card.hidden = visible.indexOf(card) === -1; });
+      sorted.forEach(function (card) { venueGrid.appendChild(card); });
+      if (noVenues) noVenues.hidden = visible.length > 0;
+      if (venueCount) venueCount.textContent = visible.length + (visible.length === 1 ? " venue" : " venues") + " shown — prices indicative, confirm with the venue.";
+    }
+    [vSearch, vCity, vGuests, vBudget, vType, vSort].forEach(function (el) {
+      if (el) { el.addEventListener("input", renderVenues); el.addEventListener("change", renderVenues); }
+    });
+    renderVenues();
+  }
+
+  // ---- Explore services: category / city / budget / search ----
+  var serviceGrid = document.getElementById("serviceGrid");
+  if (serviceGrid) {
+    var sType = "all";
+    var sSearch = document.getElementById("serviceSearch");
+    var sCity = document.getElementById("serviceCity");
+    var sBudget = document.getElementById("serviceBudget");
+    var noServices = document.getElementById("noServices");
+    var serviceCount = document.getElementById("serviceCount");
+    function renderServices() {
+      var q = sSearch.value.trim().toLowerCase();
+      var visible = 0;
+      serviceGrid.querySelectorAll(".service-card").forEach(function (card) {
+        var price = card.dataset.price === "" ? null : parseFloat(card.dataset.price);
+        var cats = card.dataset.cat.split(" ");
+        var show = (sType === "all" || cats.indexOf(sType) !== -1) &&
+          (!q || card.dataset.search.indexOf(q) !== -1) &&
+          (sCity.value === "all" || card.dataset.city === sCity.value) &&
+          (sBudget.value === "all" || (price !== null && price <= parseFloat(sBudget.value)));
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      if (noServices) noServices.hidden = visible > 0;
+      if (serviceCount) serviceCount.textContent = visible + (visible === 1 ? " service" : " services") + " shown — prices indicative, confirm with the provider.";
+    }
+    function setServiceFilter(type) {
+      sType = type;
+      document.querySelectorAll("[data-sfilter]").forEach(function (c) {
+        var on = c.dataset.sfilter === type;
+        c.classList[on ? "add" : "remove"]("active");
+        c.setAttribute("aria-pressed", String(on));
+      });
+      renderServices();
+    }
+    document.querySelectorAll("[data-sfilter]").forEach(function (chip) {
+      chip.addEventListener("click", function () { setServiceFilter(chip.dataset.sfilter); });
+    });
+    [sSearch, sCity, sBudget].forEach(function (el) {
+      if (el) { el.addEventListener("input", renderServices); el.addEventListener("change", renderServices); }
+    });
+    var catParam = null;
+    try { catParam = new URLSearchParams(window.location.search).get("cat"); } catch (e) { catParam = null; }
+    if (catParam && ["caterers", "decor", "photography", "dj", "staff", "equipment"].indexOf(catParam) !== -1) {
+      setServiceFilter(catParam);
+    } else {
+      renderServices();
+    }
+  }
+
+  // ---- Enquiry prefill from Explore / Services (?venue= / ?service=) ----
+  (function () {
+    var params;
+    try { params = new URLSearchParams(window.location.search); } catch (e) { return; }
+    var venue = params.get("venue");
+    var service = params.get("service");
+    if (!venue && !service) return;
+    var name = venue || service;
+    var noteIds = ["bkNotes", "stNotes", "eqNotes", "vdNotes"];
+    for (var i = 0; i < noteIds.length; i++) {
+      var notes = document.getElementById(noteIds[i]);
+      if (notes && !notes.value) {
+        notes.value = (venue ? "Venue I am interested in: " : "Service I am interested in: ") + name +
+          " (seen on Banquetwala Explore — please confirm availability and final quote).";
+        break;
+      }
+    }
+    var notice = document.getElementById(venue ? "venuePrefill" : "servicePrefill") ||
+                 document.getElementById("venuePrefill") || document.getElementById("servicePrefill");
+    if (notice) {
+      notice.innerHTML = "<strong>Enquiring about " + name.replace(/</g, "&lt;") + ".</strong> " +
+        "Complete the form below — your message will name this " + (venue ? "venue" : "service") +
+        ". Availability and final quote are confirmed by the " + (venue ? "venue" : "provider") + ", not instantly here.";
+      notice.hidden = false;
+    }
+  })();
+
   // ---- Indicative valuation ----
   // Business value = EBITDA x multiple. Multiple depends on lease length,
   // adjusted for city type. Owned property value is separate, on top.
@@ -288,6 +443,16 @@
       if (phoneEl && phoneEl.value.trim() && !/^[0-9+ -]{10,15}$/.test(phoneEl.value.trim())) {
         missing.push("valid mobile number");
       }
+      fields.forEach(function (f) {
+        var el2 = document.getElementById(f[0]);
+        if (el2) {
+          if (f[2] && !el2.value.trim()) el2.setAttribute("aria-invalid", "true");
+          else el2.removeAttribute("aria-invalid");
+        }
+      });
+      if (phoneEl && phoneEl.value.trim() && !/^[0-9+ -]{10,15}$/.test(phoneEl.value.trim())) {
+        phoneEl.setAttribute("aria-invalid", "true");
+      }
       if (missing.length) {
         box.innerHTML = "<strong>Please complete:</strong> " + missing.join(", ") + ".";
         box.classList.add("show");
@@ -406,6 +571,22 @@
     ["fmName", "Name", true],
     ["fmPhone", "Mobile", true],
     ["fmNotes", "Details", false]
+  ]);
+
+
+  intakeForm("bookingForm", "bookingResult", "Banquetwala — hall booking enquiry", [
+    ["bkWho", "Booking for", true],
+    ["bkEvent", "Event type", true],
+    ["bkCity", "City/areas", true],
+    ["bkDate", "Function date", true],
+    ["bkAltDates", "Alternative dates", false],
+    ["bkGuests", "Expected guests", true],
+    ["bkBudget", "Budget", true],
+    ["bkFood", "Food preference", false],
+    ["bkHallType", "Hall type", false],
+    ["bkName", "Name", true],
+    ["bkPhone", "Mobile", true],
+    ["bkNotes", "Details", false]
   ]);
 
   // ---- ROI / lease-vs-buy ----
